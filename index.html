@@ -4061,7 +4061,9 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy/c0.w-.5)*2.;f
  // objetivo: 50 fps o mas. Solo baja calidad por debajo de 50, en medio segundo; sube despacio y espera el doble cada vez que subir provoca otra bajada.
  // si bajar no mejora nada (pantalla a 30/50 Hz, ahorro de bateria o limite de CPU) devuelve la calidad y acepta ese ritmo
  let drsS=1,dAcc=0,dN=0,dCool=1.5,dLast=0,dTg=60,dOk=0,dWait=4,dUp=99,dRef=0,dRt=60,dRn=0;
- const setS=s=>{if(Math.abs(s-drsS)<.001)return;drsS=s;SHARP=Math.min(1,.6+(1-s)*1.2);ren.setPixelRatio(basePR()*s);if(POST)POST.size()};
+ // recuerda la nitidez que aguanta este móvil para no empezar cada partida a tirones
+ try{const s=+localStorage.getItem('esqdrs');if(!RFX&&s>=.3&&s<1)drsS=Math.min(1,s+.04)}catch(_){}
+ const setS=s=>{if(Math.abs(s-drsS)<.001)return;drsS=s;try{localStorage.setItem('esqdrs',s.toFixed(2))}catch(_){}SHARP=Math.min(1,.6+(1-s)*1.2);ren.setPixelRatio(basePR()*s);if(POST)POST.size()};
  function drs(now){const dt=(now-dLast)/1000;dLast=now;if(!running||paused||dt>.25||dt<=0){dAcc=dN=0;return}dAcc+=dt;dN++;dCool-=dt;dUp+=dt;if(dTg<57&&(dRn+=dt)>dRt){dRn=0;dRt=Math.min(480,dRt*2);dTg=60;dRef=0}if(dAcc<.5)return;
   const fps=dN/dAcc,el=dAcc,mn=RFX?1:Math.min(1,.9/basePR());dAcc=dN=0;if(dCool>0)return;if(fps>dTg*1.08)dTg=Math.min(60,fps);
   const r=fps/dTg;
@@ -4072,7 +4074,7 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy/c0.w-.5)*2.;f
   else{if(drsS===1&&!ECON)dRef=0;if(r>=.965||fps>=55){dOk+=el;if(dOk>=dWait&&(drsS<1||ECON>0)){dOk=0;dUp=0;if(drsS<1)setS(Math.min(1,drsS+.08));else ECON--;dCool=.6}}else dOk=0}}
  window.__drs={tick:drs,get s(){return[+drsS.toFixed(2),ECON,Math.round(dTg)]}};
  const f=new THREE.Vector3();let shA=false,shT=0;
- function drsReset(){drsS=1;ECON=0;SHARP=.6;dAcc=0;dN=0;dCool=2;dTg=60;dWait=4;dRef=dOk=0}
+ function drsReset(){drsS=1;try{localStorage.removeItem('esqdrs')}catch(_){}ECON=0;SHARP=.6;dAcc=0;dN=0;dCool=2;dTg=60;dWait=4;dRef=dOk=0}
  function frame(ref){
   if(!navigator.webdriver)drs(performance.now());
   // --- shadows framed on what the camera sees
@@ -4108,7 +4110,7 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy/c0.w-.5)*2.;f
 
 // ---------- render ----------
 let vw=1,vh=1,hdpr=1,SA={t:0,r:0,b:0,l:0};
-function resize(){const r=$('frame').getBoundingClientRect();vw=Math.max(1,r.width);vh=Math.max(1,r.height);RSH=Math.min(vw,vh);ren.setPixelRatio(basePR()*LX.s());ren.setSize(vw,vh,false);camera.aspect=vw/vh;camera.updateProjectionMatrix();hdpr=Math.min(2,devicePixelRatio||1);if(POST)POST.size();hud.width=Math.round(vw*hdpr);hud.height=Math.round(vh*hdpr);
+function resize(){const r=$('frame').getBoundingClientRect();vw=Math.max(1,r.width);vh=Math.max(1,r.height);RSH=Math.min(vw,vh);ren.setPixelRatio(basePR()*(RFX?1:LX.s()));ren.setSize(vw,vh,false);camera.aspect=vw/vh;camera.updateProjectionMatrix();hdpr=Math.min(2,devicePixelRatio||1);if(POST)POST.size();hud.width=Math.round(vw*hdpr);hud.height=Math.round(vh*hdpr);
   const cs=getComputedStyle($('probe'));SA={t:parseFloat(cs.paddingTop)||0,r:parseFloat(cs.paddingRight)||0,b:parseFloat(cs.paddingBottom)||0,l:parseFloat(cs.paddingLeft)||0};checkRot()}
 const RO=new ResizeObserver(resize);RO.observe($('frame'));addEventListener('orientationchange',()=>setTimeout(resize,300));
 const cam={x:0,y:30,z:0,h:0};
@@ -4231,7 +4233,9 @@ for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventL
 
 let last=0,dErr=0;
 // el reloj del navegador tiembla ~1 ms: si el paso casi coincide con un multiplo de 1/120 s se usa ese, y el error se devuelve poco a poco
-function loop(t){let dt=Math.min(.1,Math.max(0,(t-last)/1000||0));last=t;{const q=Math.max(1,Math.round(dt*120))/120,d=dt-q;if(dt<.045&&Math.abs(d)<.0012){dErr=clamp(dErr+d,-.01,.01);const k=clamp(dErr,-.0002,.0002);dErr-=k;dt=q+k}}
+let rawT=0;// pantallas de 120 Hz o más: se dibuja a 60 estables en vez de ir a tirones entre 60 y 120, y el móvil se calienta menos
+function loop(t){{const rw=t-rawT;rawT=t;if(rw>0&&rw<9.5&&t-last<12.5&&t>last){requestAnimationFrame(loop);return}}
+  let dt=Math.min(.1,Math.max(0,(t-last)/1000||0));last=t;{const q=Math.max(1,Math.round(dt*120))/120,d=dt-q;if(dt<.045&&Math.abs(d)<.0012){dErr=clamp(dErr+d,-.01,.01);const k=clamp(dErr,-.0002,.0002);dErr-=k;dt=q+k}}
   if(running&&!paused){const n=Math.max(1,Math.ceil(dt/.026));for(let i=0;i<n;i++)update(dt/n);audioTick(dt,NF)}if(!window.__noR)render(dt);requestAnimationFrame(loop)}
 
 try{const sv=JSON.parse(localStorage.getItem('esq3d')||'null');if(sv&&typeof sv.money==='number'){S.money=sv.money;S.done=Array.isArray(sv.done)?sv.done:[]}}catch(e){}
