@@ -32,7 +32,7 @@ button{font:800 17px Inter,sans-serif;border:0;border-radius:10px;cursor:pointer
 .big:disabled{opacity:.45;cursor:wait}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #top{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;gap:8px;z-index:3}
-.playing #top{display:flex}
+.playing #top{display:flex}#top [hidden]{display:none}#mn{display:none}@media (pointer:coarse){#mn{display:block}#top:not(.open) button:not(#mn):not(#full){display:none}#top.open{flex-wrap:wrap;justify-content:center;width:min(430px,56vw);padding:8px;border-radius:12px;background:rgba(31,26,23,.72)}}#top button{white-space:nowrap}
 @media (pointer:fine) and (max-width:860px){#top{left:auto;right:8px;transform:none;top:44px;gap:4px}#top button{font-size:11px!important;padding:4px 8px!important;min-height:28px!important}}
 #top button{background:rgba(31,26,23,.6);color:#fff3dc;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid rgba(255,243,220,.35)}
 #touch{position:absolute;inset:auto 0 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none}
@@ -70,7 +70,7 @@ a{color:inherit}
   <canvas id="c" aria-label="Esquivias en 3D"></canvas>
   <canvas id="h"></canvas>
   <div id="probe"></div>
-  <div id="top"><button id="snd">Sonido: sí</button><button id="cambtn">Cámara</button><button id="gfx">Gráficos</button><button id="exit">Salir</button></div>
+  <div id="top"><button id="mn" aria-expanded="false" aria-controls="top">Menú</button><button id="snd">Sonido: sí</button><button id="cambtn">Cámara</button><button id="gfx">Gráficos</button><button id="res">1080p</button><button id="full" hidden>Pantalla completa</button><button id="exit">Salir</button></div>
   <div id="touch">
     <div id="stick" aria-label="Joystick para girar y andar"><b><i></i></b></div>
     <div class="g">
@@ -161,7 +161,9 @@ let GFX=localStorage.getItem('esqgfx')||'alto';
 const cv=$('c'),hud=$('h'),hc=hud.getContext('2d');
 const ren=new THREE.WebGLRenderer({canvas:cv,antialias:!(isMobile&&GFX==='alto'&&+(localStorage.getItem('esqpost')||0)<3),powerPreference:'high-performance'});
 let ULTRA=GFX==='alto'&&localStorage.getItem('esqultra')==='1',ECON=0,SHARP=.6;
-const basePR=()=>GFX!=='alto'?1:ULTRA?Math.min(2,Math.max(1.5,devicePixelRatio||1)):Math.min(isMobile?1.6:2,devicePixelRatio||1);
+// 1080 líneas reales en el lado corto de la pantalla. "auto" no pasa de los píxeles que tiene la pantalla y baja si no llega a 50 fps; "fija" dibuja siempre 1080p
+let RSH=390,RFX=localStorage.getItem('esqres')==='fija';
+const basePR=()=>{const d=devicePixelRatio||1,k=1080/RSH;return GFX!=='alto'?1:ULTRA?Math.max(k,Math.min(2,Math.max(1.5,d))):RFX?k:Math.min(d,k)};
 const shSize=()=>ULTRA&&GFX==='alto'?Math.min(isMobile?2048:4096,ren.capabilities.maxTextureSize||2048):(GFX!=='alto'?1024:isMobile?2048:3072);
 ren.setPixelRatio(basePR());
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -3357,6 +3359,7 @@ K.sx=0;K.sy=0;
   g.addEventListener('pointerdown',e=>{gx=e.clientX;gy=e.clientY});g.addEventListener('pointermove',e=>{if(K.up&&P.car)set(gy-e.clientY>38||gx-e.clientX>42)});for(const n of ['pointerup','pointercancel'])g.addEventListener(n,()=>set(false));
   addEventListener('touchstart',()=>document.documentElement.classList.add('coarse'),{once:true,passive:true})}
 $('cambtn').addEventListener('click',()=>{camMode=(camMode+1)%3});
+const resLbl=()=>$('res').textContent='1080p '+(RFX?'fija':'auto');resLbl();$('res').addEventListener('click',()=>{RFX=!RFX;try{localStorage.setItem('esqres',RFX?'fija':'auto')}catch(_){}resLbl();LX.drsReset();resize();say(RFX?'1080p fija: máxima nitidez aunque bajen los fps':'1080p automática: baja un poco solo si el juego cae de 50 fps',2.6)});
 const gfxLbl=()=>$('gfx').textContent='Gráficos: '+(GFX==='alto'&&ULTRA?'ultra':GFX);gfxLbl();$('gfx').addEventListener('click',()=>{if(GFX==='bajo'){GFX='alto';ULTRA=false}else if(!ULTRA)ULTRA=true;else{GFX='bajo';ULTRA=false}localStorage.setItem('esqgfx',GFX);localStorage.setItem('esqultra',ULTRA?'1':'0');gfxLbl();chkN=0;LX.drsReset();LX.setShadow();ren.setPixelRatio(basePR());resize()});
 function horn(){if(P.car){tone(392,.45,'triangle',.05);tone(494,.45,'triangle',.04)}}
 function action(){
@@ -3847,9 +3850,11 @@ let PLV=+(localStorage.getItem('esqpost')||0);const mkPOST=()=>{if(PLV>2)return 
      gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
   const pass=(m,tg)=>{quad.material=m;ren.setRenderTarget(tg);ren.render(sc2,cam2)};
   const sz=new THREE.Vector2(),tmp=new THREE.Vector3(),fwd=new THREE.Vector3();
-  function size(){ren.getDrawingBufferSize(sz);const W=Math.max(2,sz.x|0),H=Math.max(2,sz.y|0);sceneRT.setSize(W,H);bright.setSize(W>>1,H>>1);
+  function size(){ren.getDrawingBufferSize(sz);let W=Math.max(2,sz.x|0),H=Math.max(2,sz.y|0);sceneRT.setSize(W,H);mComp.uniforms.res.value.set(W,H);
+    {const q=Math.min(1,(isMobile?640:1080)/Math.min(W,H));W=W*q|0;H=H*q|0}bright.setSize(W>>1,H>>1);// el resplandor no necesita 1080p: así cuesta igual y conserva su tamaño
+
     for(let i=0;i<NL;i++){const k=isMobile&&!i?2:i+1,w=Math.max(1,W>>k),h=Math.max(1,H>>k);bA[i].setSize(w,h);bB[i].setSize(w,h)}
-    rayA.setSize(Math.max(1,W>>2),Math.max(1,H>>2));rayB.setSize(Math.max(1,W>>2),Math.max(1,H>>2));mComp.uniforms.res.value.set(W,H);mMask.uniforms.asp.value=W/H}
+    rayA.setSize(Math.max(1,W>>2),Math.max(1,H>>2));rayB.setSize(Math.max(1,W>>2),Math.max(1,H>>2));mMask.uniforms.asp.value=W/H}
   function render(){
     ren.setRenderTarget(sceneRT);ren.render(scene,camera);
     mBright.uniforms.t.value=sceneRT.texture;pass(mBright,bright);
@@ -3965,7 +3970,7 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy/c0.w-.5)*2.;f
  let drsS=1,dAcc=0,dN=0,dCool=1.5,dLast=0,dTg=60,dOk=0,dWait=4,dUp=99,dRef=0,dRt=60,dRn=0;
  const setS=s=>{if(Math.abs(s-drsS)<.001)return;drsS=s;SHARP=Math.min(1,.6+(1-s)*1.2);ren.setPixelRatio(basePR()*s);if(POST)POST.size()};
  function drs(now){const dt=(now-dLast)/1000;dLast=now;if(!running||paused||dt>.25||dt<=0){dAcc=dN=0;return}dAcc+=dt;dN++;dCool-=dt;dUp+=dt;if(dTg<57&&(dRn+=dt)>dRt){dRn=0;dRt=Math.min(480,dRt*2);dTg=60;dRef=0}if(dAcc<.5)return;
-  const fps=dN/dAcc,el=dAcc,mn=Math.min(1,.9/basePR());dAcc=dN=0;if(dCool>0)return;if(fps>dTg*1.08)dTg=Math.min(60,fps);
+  const fps=dN/dAcc,el=dAcc,mn=RFX?1:Math.min(1,.9/basePR());dAcc=dN=0;if(dCool>0)return;if(fps>dTg*1.08)dTg=Math.min(60,fps);
   const r=fps/dTg;
   if(r<.93&&fps<49.5){dOk=0;if(dUp<5){dWait=Math.min(64,dWait*2);dUp=99}
    if(!dRef&&drsS===1&&!ECON)dRef=fps;
@@ -4005,12 +4010,12 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy/c0.w-.5)*2.;f
   if(pc){const fv=pc.vx*Math.cos(pc.a)+pc.vz*Math.sin(pc.a);const ub=pc.mesh.userData.body;if(ub)ub.userData.br.value=((K.down&&fv>.3)||K.hb)?1:0;tlB.emissiveIntensity=tlMat.emissiveIntensity+(((K.down&&fv>.3)||K.hb)?2.4:0)}
  }
  window.__esqR=ren;
- return{frame,U,far,drsReset,setShadow};
+ return{frame,U,far,drsReset,setShadow,s:()=>drsS};
 })();
 
 // ---------- render ----------
 let vw=1,vh=1,hdpr=1,SA={t:0,r:0,b:0,l:0};
-function resize(){const r=$('frame').getBoundingClientRect();vw=Math.max(1,r.width);vh=Math.max(1,r.height);ren.setSize(vw,vh,false);camera.aspect=vw/vh;camera.updateProjectionMatrix();hdpr=Math.min(2,devicePixelRatio||1);if(POST)POST.size();hud.width=Math.round(vw*hdpr);hud.height=Math.round(vh*hdpr);
+function resize(){const r=$('frame').getBoundingClientRect();vw=Math.max(1,r.width);vh=Math.max(1,r.height);RSH=Math.min(vw,vh);ren.setPixelRatio(basePR()*LX.s());ren.setSize(vw,vh,false);camera.aspect=vw/vh;camera.updateProjectionMatrix();hdpr=Math.min(2,devicePixelRatio||1);if(POST)POST.size();hud.width=Math.round(vw*hdpr);hud.height=Math.round(vh*hdpr);
   const cs=getComputedStyle($('probe'));SA={t:parseFloat(cs.paddingTop)||0,r:parseFloat(cs.paddingRight)||0,b:parseFloat(cs.paddingBottom)||0,l:parseFloat(cs.paddingLeft)||0};checkRot()}
 const RO=new ResizeObserver(resize);RO.observe($('frame'));addEventListener('orientationchange',()=>setTimeout(resize,300));
 const cam={x:0,y:30,z:0,h:0};
@@ -4111,21 +4116,25 @@ function drawHUD(){
 // ---------- fullscreen / rotation ----------
 let paused=false;
 function checkRot(){const port=isMobile&&running&&innerHeight>innerWidth*1.05;$('rot').style.display=port?'grid':'none';if(port!==paused&&AC&&running)(port?AC.suspend():AC.resume()).catch(()=>{});paused=port}
-function goFull(){
-  const fr=$('frame'),rq=fr.requestFullscreen||fr.webkitRequestFullscreen;
-  document.documentElement.classList.add('playing');
-  if(rq&&!document.fullscreenElement&&!document.webkitFullscreenElement){try{const pr=rq.call(fr,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}}
-  setTimeout(resize,250);
-}
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,fsOk=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&($('frame').requestFullscreen||$('frame').webkitRequestFullscreen));
+let fsBad=false,fsTold=false;
+const lockLand=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}};
+function fsNo(){fsBad=true;fsBtn();if(!fsTold){fsTold=true;say(isMobile?'Aquí no se pueden ocultar las barras. Abre el juego en el navegador para verlo a pantalla completa':'Aquí no se puede poner a pantalla completa. Prueba con F11',5)}}
+function fsBtn(){$('full').hidden=!running||!!fsEl()||fsBad}
+function askFull(){if(fsEl()||fsBad)return;if(!fsOk())return fsNo();const fr=$('frame'),rq=fr.requestFullscreen||fr.webkitRequestFullscreen;
+  try{const pr=rq.call(fr,{navigationUI:'hide'});if(pr&&pr.then)pr.then(()=>{lockLand();fsBtn()}).catch(e=>{if(e&&e.name==='TypeError'&&navigator.userActivation&&!navigator.userActivation.isActive)return;fsNo()});else setTimeout(()=>{lockLand();fsBtn()},300)}catch(_){fsNo()}}
+function goFull(){document.documentElement.classList.add('playing');askFull();setTimeout(()=>{resize();fsBtn()},250)}
+$('full').addEventListener('click',askFull);
+const mnSet=o=>{$('top').classList.toggle('open',o);$('mn').setAttribute('aria-expanded',o);$('mn').textContent=o?'Cerrar':'Menú'};$('mn').addEventListener('click',()=>mnSet(!$('top').classList.contains('open')));
 function exitFull(){
   document.documentElement.classList.remove('playing');running=false;
   try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(_){}
   try{screen.orientation.unlock()}catch(_){}
-  $('ov').style.display='grid';playBtn.textContent='Seguir jugando';statusEl.textContent='Pausa';$('rot').style.display='none';
+  $('ov').style.display='grid';mnSet(false);fsBtn();playBtn.textContent='Seguir jugando';statusEl.textContent='Pausa';$('rot').style.display='none';
   for(const k in K)K[k]=k==='sx'||k==='sy'?0:false;if(AC)AC.suspend().catch(()=>{});setTimeout(resize,250);
 }
 $('exit').addEventListener('click',exitFull);
-document.addEventListener('fullscreenchange',()=>{setTimeout(resize,200);if(!document.fullscreenElement&&running&&!isMobile){/* keep playing in page */}});
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{setTimeout(resize,200);fsBtn()});
 
 let last=0,dErr=0;
 // el reloj del navegador tiembla ~1 ms: si el paso casi coincide con un multiplo de 1/120 s se usa ese, y el error se devuelve poco a poco
