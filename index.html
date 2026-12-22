@@ -7,6 +7,9 @@
 <meta name="claude:search" content="Juego de mundo abierto en 3D por las calles reales de un pueblo de La Sagra (Toledo), construido con cartografía abierta: casas con ventanas y tejados, iglesia, plaza de toros, farolas y campos de olivos. Conduces un compacto deportivo, robas coches y escapas de la policía, con sonido de motor, ciclo de día y noche y pantalla completa en el móvil en horizontal. Al estilo de los juegos de conducción y persecuciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f1a17">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3e6c8,#1c1613);--ink:light-dark(#241a14,#f3e6c8);--terra:#b5482f;--ochre:#e8b04a;--deep:#1f1a17;--card:light-dark(#fff8e8,#2a211c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -71,6 +74,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #touch>.g{margin-left:auto}
 #touch button.hb,#hbk{background:rgba(150,28,22,.62);border:2px solid rgba(255,190,175,.75);color:#fff;line-height:1}
 #touch button.hb{width:76px;height:76px;font-size:24px}
+@media (max-height:310px) and (pointer:coarse){
+#touch{padding-bottom:max(6px,env(safe-area-inset-bottom))}#touch .g,#touch .col{gap:7px}
+#touch button{width:58px;height:58px;font-size:21px}#touch button.s{width:44px;height:44px;font-size:14px}#touch button.gas{width:72px;height:72px}#touch button.hb{width:62px;height:62px;font-size:19px}
+#stick b{width:108px;height:108px;left:calc(max(14px,env(safe-area-inset-left)) + 2px);bottom:calc(max(6px,env(safe-area-inset-bottom)) + 4px)}#stick i{left:27px;top:27px;width:50px;height:50px}
+#gpb{bottom:62px;min-height:40px;padding:6px 16px}#top button{padding:5px 12px}}
 #hbk{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:112px;width:84px;height:84px;border-radius:50%;font-size:26px;display:none;z-index:3;touch-action:none}
 #hbk small,#touch button.hb small{display:block;font:800 10px Inter,sans-serif;opacity:1;margin-top:3px}
 .playing.incar:not(.coarse) #hbk{display:block}
@@ -149,6 +157,7 @@ a{color:inherit}
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+try{localStorage.getItem('x')}catch(_){try{const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=''+v},removeItem:k=>{delete m[k]}}})}catch(_){}}
 {
 const $=id=>document.getElementById(id);
 const statusEl=$('status'),playBtn=$('play');
@@ -4360,7 +4369,7 @@ function gpTick(dt){const ref=P.car||P,c=P.car,sp=c?Math.hypot(c.vx,c.vz):0;
   for(let i=GP.trash.length-1;i>=0;i--){const t=GP.trash[i],j=cars.indexOf(t);if(j<0||t===P.car){GP.trash.splice(i,1);continue}const d=gpD(t,ref);if(d>300||d>130&&!pedInView(t.x,t.z)){removeCar(j);GP.trash.splice(i,1)}}
   gpUI()}
 // columna izquierda: cada fila pide su hueco, así nada se pisa
-let HY=0;const hRow=h=>{const y=HY;HY+=h+4;return y},hCalm=()=>!gpBusy()&&wanted===0&&(!P.car||Math.hypot(P.car.vx,P.car.vz)<4);
+let HY=0;const hRow=h=>{const y=HY;if(isMobile&&vh<430&&y+h>vh-158)return-999;HY+=h+4;return y},hCalm=()=>!gpBusy()&&wanted===0&&(!P.car||Math.hypot(P.car.vx,P.car.vz)<4);
 function gpHUD(blip,T0){const e=GP.ev,m=mission,c=GP.ch,r=P.car||P,q=(y,t,col)=>{hc.font='700 14px Inter,sans-serif';hc.textAlign='center';const mw=vw-(isMobile?430:480),W=Math.min(mw,hc.measureText(t).width+24);hc.fillStyle='rgba(31,26,23,.8)';rr(vw/2-W/2,y,W,28,8);hc.fill();hc.fillStyle=col;hc.fillText(t,vw/2,y+19,W-14)};
   if(!gpBusy()){let b=null,bd=1e9;for(const g of GPCH){const o=gpMed(g,S.med[g.id])===3,d=gpD(g,r);blip(g.x,g.z,o?'#c9a227':'#ff8a1a',3.2,false);if(!o&&d<bd){bd=d;b=g}}if(b)blip(b.x,b.z,'#ff8a1a',3.8,true)}
   if(m&&m.it)for(const o of m.it)if(!o.got)blip(o.x,o.z,'#ffc21a',3.4,true);
@@ -4842,11 +4851,13 @@ const RMk=.5,RM=document.createElement('canvas');RM.width=RM.height=2*LIM*RMk;
  for(const [c,,p] of D.roads){r.strokeStyle=DRV.has(c)?'#f4ecda':'#d9c49a';r.lineWidth=Math.max(1.6,(WID[c]||5)*RMk*1.3);r.beginPath();r.moveTo(f(p[0]),f(p[1]));for(let i=2;i<p.length;i+=2)r.lineTo(f(p[i]),f(p[i+1]));r.stroke()}}
 function rr(x,y,w,h,r){hc.beginPath();hc.moveTo(x+r,y);hc.arcTo(x+w,y,x+w,y+h,r);hc.arcTo(x+w,y+h,x,y+h,r);hc.arcTo(x,y+h,x,y,r);hc.arcTo(x,y,x+w,y,r);hc.closePath()}
 function star(x,y,r,on){hc.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;hc.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}hc.closePath();hc.fillStyle=on?'#ffd24a':'rgba(255,255,255,.25)';hc.fill();hc.strokeStyle='rgba(40,25,10,.8)';hc.lineWidth=1.5;hc.stroke()}
-function drawHUD(){
-  hc.setTransform(hdpr,0,0,hdpr,0,0);hc.clearRect(0,0,vw,vh);
+// en pantallas bajas todo el marcador se dibuja a escala, con las mismas proporciones
+function drawHUD(){const k=isMobile?clamp(vh/330,.7,1):1,a=vw,b=vh,s=SA;if(k<1){vw=a/k;vh=b/k;SA={t:s.t/k,r:s.r/k,b:s.b/k,l:s.l/k}}try{drawHUD1(k)}finally{vw=a;vh=b;SA=s}}
+function drawHUD1(hk){
+  hc.setTransform(hdpr*hk,0,0,hdpr*hk,0,0);hc.clearRect(0,0,vw,vh);
   const L0=10+SA.l,T0=10+SA.t,R0=vw-10-SA.r,small=vh<500;
   hc.textAlign='left';hc.textBaseline='alphabetic';
-  const gl=gpLine(),bh=gl?gl[3]===undefined?80:88:46;HY=T0+bh+(isMobile?18:6);hc.fillStyle='rgba(31,26,23,.72)';rr(L0,T0,200,bh,10);hc.fill();
+  const gl=gpLine(),bh=gl?gl[3]===undefined?80:88:46;HY=T0+bh+6;hc.fillStyle='rgba(31,26,23,.72)';rr(L0,T0,200,bh,10);hc.fill();
   hc.fillStyle='#ffd24a';hc.font='400 22px "Alfa Slab One",Georgia,serif';hc.fillText(S.money.toLocaleString('es-ES')+' €',L0+12,T0+30);
   hc.fillStyle='#fff3dc';hc.font='700 13px Inter,sans-serif';hc.textAlign='right';hc.fillText(clock(),L0+188,T0+29);hc.textAlign='left';
   {const lv=gpLv(),a=GPL[lv-1],b=GPL[lv];hc.textAlign='right';hc.font='800 12px Inter,sans-serif';hc.fillStyle='#e8b04a';hc.fillText('Nv '+lv,L0+142,T0+28);hc.textAlign='left';hc.fillStyle='rgba(255,243,220,.2)';hc.fillRect(L0+12,T0+38,176,3);hc.fillStyle='#e8b04a';hc.fillRect(L0+12,T0+38,176*(b?clamp((S.xp-a)/(b-a),0,1):1),3)}
@@ -4869,8 +4880,9 @@ function drawHUD(){
   // street + speed
   hc.textAlign='right';hc.lineWidth=4;hc.strokeStyle='rgba(31,26,23,.85)';
   if(coarse){let y=ry+R+22;if(street){hc.font='400 15px "Alfa Slab One",Georgia,serif';hc.strokeText(street,R0,y,R*2+60);hc.fillStyle='#fff3dc';hc.fillText(street,R0,y,R*2+60);y+=22}
-    if(P.car){const kmh=Math.round(Math.hypot(P.car.vx,P.car.vz)*3.6);hc.font='400 20px "Alfa Slab One",Georgia,serif';hc.strokeText(kmh+' km/h',R0,y);hc.fillStyle='#ffd24a';hc.fillText(kmh+' km/h',R0,y);
-      hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(R0-80,y+8,80,6);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(R0-80,y+8,80*(1-P.car.dmg/100),6)}}
+    // velocidad abajo en el centro: lejos de los pulgares
+    if(P.car){const kmh=Math.round(Math.hypot(P.car.vx,P.car.vz)*3.6),x=vw*.47,by=vh-34-SA.b;hc.textAlign='center';hc.font='400 28px "Alfa Slab One",Georgia,serif';hc.strokeText(kmh,x,by);hc.fillStyle='#ffd24a';hc.fillText(kmh,x,by);hc.lineWidth=3;hc.font='700 11px Inter,sans-serif';hc.strokeText('km/h',x,by+13);hc.fillStyle='#fff3dc';hc.fillText('km/h',x,by+13);
+      hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(x-40,by+18,80,5);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(x-40,by+18,80*(1-P.car.dmg/100),5);hc.textAlign='right'}}
   else{const by=vh-16-SA.b;
     if(street){hc.font='400 19px "Alfa Slab One",Georgia,serif';const sy=P.car?by-38:by;hc.strokeText(street,R0,sy);hc.fillStyle='#fff3dc';hc.fillText(street,R0,sy)}
     if(P.car){const kmh=Math.round(Math.hypot(P.car.vx,P.car.vz)*3.6);hc.font='400 30px "Alfa Slab One",Georgia,serif';hc.lineWidth=5;hc.strokeText(kmh+' km/h',R0,by);hc.fillStyle='#ffd24a';hc.fillText(kmh+' km/h',R0,by);
@@ -4882,14 +4894,15 @@ function drawHUD(){
     hc.fillStyle=i===0?'#ffd24a':'#fff3dc';hc.fillText(m.t,vw/2,y,vw-50);hc.globalAlpha=1}
   if(!P.car&&!GP.open&&cars.some(c=>(c.x-P.x)**2+(c.z-P.z)**2<4.2*4.2)){hc.font='700 14px Inter,sans-serif';const t=coarse?'Pulsa E para subir':'E para subir';hc.fillStyle='rgba(31,26,23,.78)';rr(vw/2-95,vh-(coarse?130:54)-SA.b,190,32,8);hc.fill();hc.fillStyle='#fff3dc';hc.fillText(t,vw/2,vh-(coarse?109:33)-SA.b)}
   if(bust>0){hc.font='400 24px "Alfa Slab One",Georgia,serif';hc.fillStyle='#ff6b5a';hc.fillText('¡Te están deteniendo!',vw/2,vh*.62)}
-  hc.textAlign='left';hc.font='600 10px Inter,sans-serif';hc.fillStyle='rgba(255,255,255,.7)';hc.fillText('© OpenStreetMap',coarse?L0:rx+R+10,coarse?T0+bh+16:vh-6-SA.b);
+  hc.textAlign='left';hc.font='600 10px Inter,sans-serif';hc.fillStyle='rgba(255,255,255,.7)';hc.textAlign=coarse?'center':'left';hc.fillText('© OpenStreetMap',coarse?vw*.47:rx+R+10,vh-3-SA.b);hc.textAlign='left';
   drawRadio();
 }
 
 // ---------- fullscreen / rotation ----------
 let paused=false;
 function checkRot(){const port=isMobile&&running&&innerHeight>innerWidth*1.05;$('rot').style.display=port?'grid':'none';if(port!==paused&&AC&&running)(port?AC.suspend():AC.resume()).catch(()=>{});paused=port||GP.open}
-const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,fsOk=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&($('frame').requestFullscreen||$('frame').webkitRequestFullscreen));
+// en la app de Android la ventana ya ocupa toda la pantalla
+const APP=/EsquiviasApp/.test(navigator.userAgent),fsEl=()=>APP||document.fullscreenElement||document.webkitFullscreenElement,fsOk=()=>!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&($('frame').requestFullscreen||$('frame').webkitRequestFullscreen));
 let fsBad=false,fsTold=false;
 const lockLand=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}};
 function fsNo(){fsBad=true;fsBtn();if(!fsTold){fsTold=true;say(isMobile?'Aquí no se pueden ocultar las barras. Abre el juego en el navegador para verlo a pantalla completa':'Aquí no se puede poner a pantalla completa. Prueba con F11',5)}}
