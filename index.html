@@ -142,6 +142,7 @@ a{color:inherit}
       <li><kbd>G</kbd>: garaje, con coches, pintura, mejoras y medallas · <kbd>X</kbd>: abandonar · <kbd>Y</kbd>: reintentar. En el móvil, desde Menú</li>
       <li>Haces azules: misiones. Haces naranjas: retos con medalla de contrarreloj, derrapes y conos. Al entrar en el haz sale un botón para hacerla (<kbd>J</kbd>); si no lo pulsas, sigues a lo tuyo</li>
       <li>Con la policía detrás, que no te vean: callejones, cambio de coche, taller de pintura o la iglesia a pie</li>
+      <li>Cámara: arrastra el dedo (o el ratón) por la parte libre de la pantalla para mirar alrededor. Al conducir vuelve sola detrás</li>
       <li><kbd>H</kbd> claxon · <kbd>C</kbd> cámara · <kbd>M</kbd> sonido · <kbd>T</kbd> adelantar una hora · <kbd>F</kbd> pantalla completa</li>
       <li>En el móvil, gíralo en horizontal: joystick a la izquierda para girar o andar</li>
       <li>Derrapar: gira y toca el freno de mano sin soltar el gas. En el móvil basta con deslizar el pulgar del gas hacia arriba</li>
@@ -4652,6 +4653,17 @@ K.sx=0;K.sy=0;
 {const TW=['auto','sol','nubes','lluvia','tormenta','niebla'],TH=[['auto',null],['amanecer',6.9],['mediodía',13],['atardecer',19.6],['noche',23]];let hi=0;
  $('wxb').addEventListener('click',()=>{const k=TW[(TW.indexOf(WX.mode)+1)%TW.length];WX.set(k);$('wxb').textContent='Tiempo: '+k});
  $('hrb').addEventListener('click',()=>{hi=(hi+1)%TH.length;const q=TH[hi];WX.hfix=q[1];if(q[1]!==null)hour=q[1];$('hrb').textContent='Hora: '+q[0]})}
+// girar la cámara arrastrando un dedo (o el ratón) por la pantalla libre: oy giro, op altura. Vuelve sola detrás al conducir
+const ORB={id:null,x:0,y:0,oy:0,op:0,t:0};window.__orb=ORB;
+{const z=$('c');z.style.touchAction='none';
+ z.addEventListener('pointerdown',e=>{if(!running||ORB.id!==null||e.button>0)return;e.preventDefault();ORB.id=e.pointerId;ORB.x=e.clientX;ORB.y=e.clientY;try{z.setPointerCapture(e.pointerId)}catch(_){}});
+ z.addEventListener('pointermove',e=>{if(e.pointerId!==ORB.id)return;const k=4.2/Math.max(320,z.clientWidth);ORB.oy+=(e.clientX-ORB.x)*k;ORB.op=clamp(ORB.op+(e.clientY-ORB.y)*k*.8,-.5,1.1);if(Math.abs(ORB.oy)>Math.PI)ORB.oy-=Math.sign(ORB.oy)*6.28318;ORB.x=e.clientX;ORB.y=e.clientY;ORB.t=1.3});
+ const up=e=>{if(e.pointerId===ORB.id)ORB.id=null};for(const n of ['pointerup','pointercancel','lostpointercapture'])z.addEventListener(n,up);addEventListener('blur',()=>{ORB.id=null})}
+function orbTick(dt,sp){const o=ORB;if(o.id!==null)return;if(!o.oy&&!o.op)return;
+ const go=P.car?sp>2.5:(P.sp||0)>.3||K.up||Math.abs(K.sy||0)>.2;if(!go)return;// parado se queda donde la dejes
+ if(!P.car){const d=o.oy*Math.min(1,dt*7);P.a+=d;cam.b+=d;o.oy-=d;o.op*=Math.exp(-dt*2)}// a pie, al andar la persona se gira hacia donde miras
+ else if((o.t-=dt)<=0){const k=Math.exp(-dt*3);o.oy*=k;o.op*=k}
+ if(Math.abs(o.oy)<.002)o.oy=0;if(Math.abs(o.op)<.002)o.op=0}
 $('cambtn').addEventListener('click',()=>{camMode=(camMode+1)%3});
 const resLbl=()=>$('res').textContent='1080p '+(RFX?'fija':'auto');resLbl();$('res').addEventListener('click',()=>{RFX=!RFX;try{localStorage.setItem('esqres',RFX?'fija':'auto')}catch(_){}resLbl();LX.drsReset();resize();say(RFX?'1080p fija: máxima nitidez aunque bajen los fps':'1080p automática: baja un poco solo si el juego cae de 50 fps',2.6)});
 const gfxLbl=()=>$('gfx').textContent='Gráficos: '+(GFX==='alto'?ULTRA?'ultra':LITE?'medio':'alto':GFX);gfxLbl();
@@ -5780,17 +5792,19 @@ function render(dt){
   syncMeshes(dt);
   vegTick();farTick();
   const ref=P.car||P,heading=P.car?P.car.a:P.a;
-  cam.h+=angDiff(cam.h,heading+(P.car&&!P.car.drift&&P.car.pf>4?(P.car.steer||0)*.13:0)+(P.car&&P.car.drift?angDiff(heading,Math.atan2(P.car.vz,P.car.vx))*.35:0))*Math.min(1,dt*(P.car?3.2:5));
+  if(cam.b===undefined)cam.b=cam.h;orbTick(dt,P.car?Math.hypot(P.car.vx,P.car.vz):0);
+  cam.b+=angDiff(cam.b,heading+(P.car&&!P.car.drift&&P.car.pf>4?(P.car.steer||0)*.13:0)+(P.car&&P.car.drift?angDiff(heading,Math.atan2(P.car.vz,P.car.vx))*.35:0))*Math.min(1,dt*(P.car?3.2:5));cam.h=cam.b+ORB.oy;
   const sp=P.car?Math.hypot(P.car.vx,P.car.vz):0,sF=Math.min(1,sp/45);
   let dist,hgt;
   if(camMode===1){dist=P.car?15:9;hgt=P.car?7:5}else if(camMode===2){dist=4;hgt=55}else{const wq=cam.wq=(cam.wq||0)+((P.car&&P.car.moto?P.car.wh||0:0)-(cam.wq||0))*Math.min(1,dt*4);dist=P.car?(P.car.moto?4.5+.55*Math.abs(wq):6.3)+Math.min(.9,sp*.022):4.4;hgt=P.car?(P.car.moto?2.2-.3*wq:2.45)+sp*.008:2.3}
+  if(ORB.op&&camMode!==2){hgt=Math.max(.45,hgt+dist*Math.sin(ORB.op));dist*=Math.cos(ORB.op)}
   let tx=ref.x-Math.cos(cam.h)*dist,tz=ref.z-Math.sin(cam.h)*dist;
   if(camMode!==2){const t=camBlocked(ref.x,ref.z,tx,tz);if(t<1){tx=ref.x+(tx-ref.x)*t*.85;tz=ref.z+(tz-ref.z)*t*.85;hgt+=4*(1-t)}}
-  const camK=8;// suaviza la posición relativa al coche: no se aleja con la velocidad
-  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*6);
+  const camK=ORB.id!==null?26:8;// suaviza la posición relativa al coche: no se aleja con la velocidad
+  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*(ORB.id!==null?22:6));
   const sh=shake*.3;
   cam.up=(cam.up||0)+((P.car?(P.car.air||0)+(P.car.rh||0):0)-(cam.up||0))*Math.min(1,dt*7);camera.position.set(cam.x+(Math.random()-.5)*sh,cam.y+cam.up*.75+hAt(cam.x,cam.z)+(Math.random()-.5)*sh,cam.z+(Math.random()-.5)*sh);
-  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+cam.up*.85+hAt(lx,lz),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.045-(cam.rl||0))*Math.min(1,dt*6);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
+  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+Math.max(0,-ORB.op)*6+cam.up*.85+hAt(lx,lz),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.045-(cam.rl||0))*Math.min(1,dt*6);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
   camera.fov+=((62+Math.min(11,sp*.26))-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();
   sun.target.position.set(ref.x,0,ref.z);
   dayNight(ref);LX.frame(ref);
@@ -5897,7 +5911,7 @@ function loop(t){requestAnimationFrame(loop);{const rw=t-rawT;rawT=t;if(rw>0&&rw
 try{const sv=JSON.parse(localStorage.getItem('esq3d')||'null');if(sv&&typeof sv.money==='number'){S.money=sv.money;S.done=Array.isArray(sv.done)?sv.done:[]}}catch(e){}
 const hd0=window.claude?.hot?.data;if(hd0&&typeof hd0.money==='number'){S.money=hd0.money;S.done=Array.isArray(hd0.done)?hd0.done:[];if(typeof hd0.hour==='number')hour=hd0.hour}
 window.claude?.hot?.snapshot?.(()=>({money:S.money,done:S.done,pages:S.pages,hour}));
-reset();inStart=MISSIONS[0];renderList();resize();cam.h=P.a;cam.x=P.x-Math.cos(P.a)*5;cam.z=P.z-Math.sin(P.a)*5;
+reset();inStart=MISSIONS[0];renderList();resize();cam.h=cam.b=P.a;cam.x=P.x-Math.cos(P.a)*5;cam.z=P.z-Math.sin(P.a)*5;
 await paso(91);
 // ---------- rendimiento: mallas de todo el mapa troceadas en baldosas e instancias agrupadas por zona, para que el recorte de camara, sombra y reflejos funcione ----------
 // ---------- solares del pueblo con uso: huertos, aparcamientos de tierra, solares vallados, corrales y obras; siempre con hueco de entrada y sin pisar calles ni aceras ----------
