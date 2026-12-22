@@ -105,6 +105,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Rendimiento | `---------- rendimiento:`, `const FAR`, `function farTick`, `class FA`, `function slim` | Trocea mallas, recorta por distancia y ahorra memoria | Calidad |
 | Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`) | `edges[].ow` |
 | Buscar código y probar | `herramientas/ver.py`, `herramientas/pruebas/probar.sh`, `.claude/skills/esquivias` | Ver definiciones sueltas y lanzar pruebas | — |
+| Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
+| Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |

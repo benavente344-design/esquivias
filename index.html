@@ -4182,8 +4182,9 @@ function drawDriftHUD(){
   hc.restore()}
 
 // ---------- physics ----------
-const vW=c=>c.moto?.5:1.05,vL=c=>c.moto?.62:1,vO=c=>c.moto?.62:1.1,vR=c=>c.moto?.45:1.05;// medio ancho, alargamiento y círculos de choque
-function carWall(c){let hit=0;const ca=Math.cos(c.a),sa=Math.sin(c.a);for(const o of [vO(c),-vO(c)]){const x0=c.x+ca*o,z0=c.z+sa*o,t={x:x0,z:z0,vx:c.vx,vz:c.vz};hit=Math.max(hit,collide(t,vR(c)));c.x+=t.x-x0;c.z+=t.z-z0;c.vx=t.vx;c.vz=t.vz}return hit}
+const vW=c=>c.moto?.5:1.05,vL=c=>c.moto?.62:1,vR=c=>c.moto?.45:CB[c.car]?CB[c.car].W+.08:1.05,vO=c=>c.moto?.62:CB[c.car]?CB[c.car].L/2+.05-vR(c):1.1;// medio ancho, alargamiento y círculos de choque, a la medida de cada coche
+const vCC={};function vC(c){const k=c.moto?'_m':c.car||'_';let l=vCC[k];if(!l){const o=vO(c);l=vCC[k]=o>1.25?[o,-o,0]:[o,-o]}return l}// las furgonetas largas llevan otro círculo en medio
+function carWall(c){let hit=0;const ca=Math.cos(c.a),sa=Math.sin(c.a);for(const o of vC(c)){const x0=c.x+ca*o,z0=c.z+sa*o,t={x:x0,z:z0,vx:c.vx,vz:c.vz};hit=Math.max(hit,collide(t,vR(c)));c.x+=t.x-x0;c.z+=t.z-z0;c.vx=t.vx;c.vz=t.vz}return hit}
 // conduccion del jugador: agarre limitado por velocidad, marchas, inercia de giro, derrape con angulo controlado y suspension
 // caída de la moto: el piloto sale despedido, rueda y se levanta
 // k: 1 resbalón de lado · 2 latigazo (sale despedido hacia arriba) · 3 por encima del manillar · 4 de espaldas desde el caballito
@@ -4198,21 +4199,27 @@ function roadAim(c){const l=rgrid.get(cellKey(Math.floor(c.x/CS),Math.floor(c.z/
 // max m/s · acc · g agarre · br frenada · m masa (t) · st dirección · tr tracción trasera · lo soltura de la zaga (0-1)
 const PHY={golf:{max:60,acc:11.5,g:1.12,br:22,m:1.4,st:1.05,tr:0,lo:.6},leon:{max:52,acc:9.2,g:1.05,br:21,m:1.35,st:1,tr:0,lo:.5},focus:{max:50,acc:8.8,g:1.04,br:21,m:1.35,st:1.02,tr:0,lo:.65},megane:{max:50,acc:8.7,g:1,br:21,m:1.35,st:1,tr:0,lo:.45},c4:{max:48,acc:8.2,g:.96,br:20,m:1.35,st:.96,tr:0,lo:.3},
  p208:{max:46,acc:8.4,g:1.02,br:21,m:1.15,st:1.05,tr:0,lo:.65},ibiza:{max:46,acc:8.4,g:1.02,br:21,m:1.15,st:1.05,tr:0,lo:.6},clio:{max:46,acc:8.3,g:1,br:21,m:1.15,st:1.04,tr:0,lo:.6},sandero:{max:43,acc:7.6,g:.95,br:20,m:1.15,st:.98,tr:0,lo:.4},
- berlingo:{max:41,acc:7,g:.88,br:18.5,m:1.55,st:.9,tr:0,lo:.45},kangoo:{max:41,acc:6.9,g:.88,br:18.5,m:1.55,st:.9,tr:0,lo:.45},transporter:{max:42,acc:6.6,g:.84,br:17.5,m:2.1,st:.84,tr:0,lo:.4},master:{max:38,acc:5.6,g:.78,br:16,m:2.7,st:.76,tr:0,lo:.35},seat600:{max:30,acc:5,g:.86,br:16,m:.65,st:1.08,tr:1,lo:1}},PHD={max:44,acc:8.2,g:1,br:21,m:1.3,st:1,tr:0,lo:.5},PHM={g:1,br:18,m:.32,st:1};
-// suspensión: f frecuencia (Hz), z amortiguación, k balanceo por m/s² lateral, p cabeceo por m/s² de frenada o gas
-const SUS={golf:[2.3,.42,.0042,.0026],leon:[2.1,.4,.0046,.0028],seat600:[1.75,.22,.0085,.0046],berlingo:[1.55,.27,.0084,.004],kangoo:[1.5,.26,.0088,.0042],transporter:[1.45,.27,.0088,.0038],master:[1.35,.25,.01,.0038]},SUSD=[1.85,.33,.0058,.0033];
-// altura del suelo bajo cada rueda: bordillo, adoquín, parches y ondulación del campo (el relieve grande ya lo pone el terreno)
-function whG(x,z,sf){const l=rgrid.get(cellKey(Math.floor(x/CS),Math.floor(z/CS)));let d=9;if(l)for(const s of l)if(s[6]){const q=Math.sqrt(segD2(x,z,s))-s[4]/2;if(q<d)d=q}
-  const n=Math.sin(x*1.9+z*.7)*Math.sin(z*1.7-x*.6);if(d<=0)return n*.004+(Math.sin(x*.83)*Math.sin(z*.91)>.93?-.018:0);if(d<.4)return .055;if(d<1.75)return .03+n*.004;
-  return n*.034+Math.sin(x*5.1+z*1.3)*Math.sin(z*4.3)*.016}
-function susp(c,t,ws,dt){const Q=c.sq||(c.sq={w:[0,0,0,0],v:[0,0,0,0],g:[0,0,0,0],y:0,vy:0,n:0}),S=SUS[c.gti?'golf':c.car]||SUSD,ca=Math.cos(c.a),sa=Math.sin(c.a),air=(c.air||0)>.05,isP=c===P.car,sp=Math.hypot(c.vx,c.vz);
-  const X0=ws[0].position.x,X1=ws[2].position.x,W=Math.abs(ws[0].position.z);if(sp>.05||!Q.n){Q.n=1;for(let i=0;i<4;i++){const lx=ws[i].position.x,lz=ws[i].position.z;Q.g[i]=whG(c.x+ca*lx-sa*lz,c.z+sa*lx+ca*lz)}}
+ berlingo:{max:41,acc:7,g:.88,br:19.8,m:1.55,st:.9,tr:0,lo:.45},kangoo:{max:41,acc:6.9,g:.88,br:19.8,m:1.55,st:.9,tr:0,lo:.45},transporter:{max:42,acc:6.6,g:.84,br:19.6,m:2.1,st:.84,tr:0,lo:.4},master:{max:38,acc:5.6,g:.78,br:19.7,m:2.7,st:.76,tr:0,lo:.35},seat600:{max:30,acc:5,g:.86,br:19.4,m:.65,st:1.08,tr:1,lo:1}},PHD={max:44,acc:8.2,g:1,br:21,m:1.3,st:1,tr:0,lo:.5},PHM={g:1,br:18,m:.32,st:1};
+// suspensión: f frecuencia (Hz), z amortiguación, k balanceo por m/s² lateral, p cabeceo por m/s² de frenada o gas. GTI firme y plano; furgonetas altas y lentas; el 600 blando y botón
+const SUS={golf:[2.2,.42,.0025,.0018],leon:[2.05,.4,.0031,.0022],seat600:[1.55,.17,.0076,.0046],berlingo:[1.4,.26,.0066,.0038],kangoo:[1.35,.24,.007,.004],transporter:[1.35,.27,.0068,.0036],master:[1.2,.24,.0076,.0036]},SUSD=[1.75,.33,.0043,.0028];
+// suelo bajo cada rueda. WHR es lo que se ve (asfalto, bordillo, acera, tierra) y la función devuelve además lo que se nota sin verse: adoquín, baches y roderas (el relieve grande ya lo pone el terreno)
+let WHR=0;function whG(x,z,cob){const l=rgrid.get(cellKey(Math.floor(x/CS),Math.floor(z/CS)));let d=9;if(l)for(const s of l)if(s[6]){const q=Math.sqrt(segD2(x,z,s))-s[4]/2;if(q<d)d=q}
+  const n=Math.sin(x*1.9+z*.7)*Math.sin(z*1.7-x*.6);if(d<=0){WHR=.067;return WHR+n*.004+(cob?Math.sin(x*11.3+z*3.1)*Math.sin(z*12.7-x*2.3)*.013:0)+(Math.sin(x*.83)*Math.sin(z*.91)>.93?-.02:0)}
+  if(d<.4){WHR=.085;return .125}if(d<1.75){WHR=.045;return .05+n*.004}
+  WHR=.045+Math.max(-.008,n*.014);return .05+n*.034+Math.sin(x*5.1+z*1.3)*Math.sin(z*4.3)*.016}
+function susp(c,t,ws,dt){const Q=c.sq||(c.sq={w:[0,0,0,0],v:[0,0,0,0],g:[.07,.07,.07,.07],h:[.07,.07,.07,.07],y:0,vy:0,n:0,ac:0}),S=SUS[c.gti?'golf':c.car]||SUSD,ca=Math.cos(c.a),sa=Math.sin(c.a),air=(c.air||0)>.05,isP=c===P.car,sp=Math.hypot(c.vx,c.vz),gy=c.gy||0;
+  const X0=ws[0].position.x,X1=ws[2].position.x,W=Math.abs(ws[0].position.z);if(sp>.05||!Q.n||Q.s!==c.a){Q.n=1;Q.s=c.a;for(let i=0;i<4;i++){const lx=ws[i].position.x,lz=ws[i].position.z;Q.g[i]=whG(c.x+ca*lx-sa*lz,c.z+sa*lx+ca*lz,isP&&c.cob);Q.h[i]=WHR}}
   if(c.imp){Q.vy=c.imp*.75;c.imp=0}
-  const ay=isP?(c.yr||0)*(c.pf||0)+(c.drift||c.jt?(c.lat||0)*1.6:0):(c.lat||0)*2.4,aR=clamp(-ay*S[2],-.13,.13),aP=clamp((c.acc||0)*S[3],-.085,.06),w0=6.2832*S[0],w2=w0*w0,cd=2*S[1]*w0,h=Math.min(dt,.05)/3;
-  for(let k=0;k<3;k++){let fy=0,fp=0,fr=0;for(let i=0;i<4;i++){const lx=i<2?X0:X1,lz=ws[i].position.z>0?W:-W,cy=Q.y+lx*c.pitch-lz*c.roll,tg=air?cy-.085:Q.g[i],o=Q.w[i];Q.w[i]+=(tg-o)*Math.min(1,h*(air?14:55));const wv=(Q.w[i]-o)/h,s=clamp(Q.w[i]-cy,-.1,.1),sv=wv-(Q.vy+lx*(c.pv||0)-lz*(c.rv||0)),b=s>.065?(s-.065)*4:0,f=air?0:(s+b)*w2+clamp(sv,-3,3)*cd;fy+=f;fp+=f/lx;fr-=f/lz}
-    Q.vy+=(fy/4-(air?Q.y*30+Q.vy*4:0))*h;Q.y=clamp(Q.y+Q.vy*h,-.1,.1);if(Math.abs(Q.y)>=.1)Q.vy*=-.15;
-    c.pv=(c.pv||0)+(fp/4+(air?-c.pitch*20-(c.pv||0)*3:aP*w2))*h;c.pitch=clamp(c.pitch+c.pv*h,-.09,.09);if(Math.abs(c.pitch)>=.09)c.pv=0;c.rv=(c.rv||0)+(fr/4+(air?-c.roll*20-(c.rv||0)*3:aR*w2))*h;c.roll=clamp(c.roll+c.rv*h,-.14,.14);if(Math.abs(c.roll)>=.14)c.rv=0}
-  t.rotation.x=c.roll;t.rotation.z=c.pitch;t.position.y=Q.y;for(let i=0;i<4;i++){const w=ws[i];if(w.userData.y0===undefined)w.userData.y0=w.position.y;w.position.y=w.userData.y0+Q.w[i]*.8}}
+  // cambio de rasante: el suelo sube o se inclina y la carrocería, que pesa, llega un poco tarde
+  if(c.dvA){if(!air)Q.vy-=clamp(c.dvA*.8,-1.6,1.6);c.dvA=0}if(c.dpA){if(!air)c.pitch=(c.pitch||0)-clamp(c.dpA*.6,-.05,.05);c.dpA=0}
+  Q.ac+=((c.acc||0)-Q.ac)*Math.min(1,dt*18);
+  const ay=isP?c.ay||0:(c.lat||0)*2.4,aR=clamp(-ay*S[2],-.15,.15),aP=clamp(Q.ac*S[3],-.085,.06),w0=6.2832*S[0],w2=w0*w0,cd=2*S[1]*w0,h=Math.min(dt,.05)/3;
+  for(let k=0;k<3;k++){let fy=0,fp=0,fr=0;for(let i=0;i<4;i++){const lx=i<2?X0:X1,lz=ws[i].position.z>0?W:-W,cy=Q.y+lx*c.pitch-lz*c.roll,tg=air?cy-.085:Q.g[i]-gy,o=Q.w[i];Q.w[i]+=(tg-o)*Math.min(1,h*(air?14:60));const wv=(Q.w[i]-o)/h,s=clamp(Q.w[i]-cy,-.1,.1),sv=wv-(Q.vy+lx*(c.pv||0)-lz*(c.rv||0)),b=s>.06?(s-.06)*6:0,f=air?0:(s+b)*w2+clamp(sv,-3,3)*cd*(sv<0?1.25:.85);fy+=f;fp+=f/lx;fr-=f/lz}// el amortiguador frena más al estirarse que al comprimirse
+    Q.vy+=(fy/4-(air?Q.y*30+Q.vy*4:0))*h;Q.y=clamp(Q.y+Q.vy*h,-.1,.1);if(Math.abs(Q.y)>=.1)Q.vy*=-.25;
+    c.pv=(c.pv||0)+(fp/4+(air?-c.pitch*20-(c.pv||0)*3:aP*w2))*h;c.pitch=clamp(c.pitch+c.pv*h,-.095,.095);if(Math.abs(c.pitch)>=.095)c.pv=0;c.rv=(c.rv||0)+(fr/4+(air?-c.roll*20-(c.rv||0)*3:aR*w2))*h;c.roll=clamp(c.roll+c.rv*h,-.15,.15);if(Math.abs(c.roll)>=.15)c.rv=0}
+  t.rotation.x=c.roll;t.rotation.z=c.pitch;t.position.y=Q.y;
+  // cada rueda pisa el suelo que se ve: nunca lo atraviesa, y solo cuelga si el coche vuela. Se inclina con la carrocería, menos que ella
+  for(let i=0;i<4;i++){const w=ws[i];if(w.userData.y0===undefined)w.userData.y0=w.position.y;const H=Q.h[i]-gy;Q.v[i]=air?Q.w[i]:H+clamp(Q.w[i]-H,0,.03);w.position.y+=(w.userData.y0+Q.v[i]-w.position.y)*Math.min(1,dt*45);w.rotation.x=c.roll*(i<2?.5:.3)}}
 const phy=c=>c.moto?MOTO_DEF[c.car]||PHM:PHY[c.car]||PHD;
 // choque entre dos vehículos: cajas orientadas (SAT), punto de contacto real, impulso con giro y rozamiento. El que recibe patina con las ruedas y se para solo
 const hL=c=>c.moto?.98:CB[c.car]?CB[c.car].L*.485:2.05,hW=c=>c.moto?.36:CB[c.car]?CB[c.car].W*.95:.86;
@@ -4496,11 +4503,70 @@ function mStep(e,o,gas,thr,brk,v,slip,fr,dt){const D=o.D,V=o.V,n=D.n,w=Math.abs(
  const z=Math.min(1,w/o.mx);return 1+((.42+.58*f)*o.k-1)*(1-z*z*z)}
 function mtr(c,gas,brk,v,slip,fr,dt){const o=mCar(c);let e=c.eg;if(!e||e.o!==o){e=c.eg=mNew(o);e.o=o}return mStep(e,o,gas,c.thr||0,brk,v,slip,fr,dt)}
 for(const k in PHY)mCar({car:k,gti:k==='golf'});// las fichas se ajustan durante la carga
+// ---------- coche: modelo de bicicleta con dos ejes, círculo de fricción y reparto del peso ----------
+// cada eje tiene un tope de agarre (peso que lleva encima × goma × suelo) que se reparte entre frenar o tirar y girar. La goma da su máximo a 'ap' radianes de deriva y pasado ese punto cede poco a poco.
+// La dirección pide fuerza lateral, no ángulo: con el volante recto las ruedas siguen a la trayectoria, así que el contravolante sale solo. Con la zaga ya suelta (c.dA) el ángulo lo gobierna el volante
+const CDY={},ESQ={x:0,z:0};
+function carK(c){const k=c.gti?'golf':c.car||'_';let o=CDY[k];if(o)return o;const p=phy(c),B=CB[c.car],L=B?B.kd[4]-B.kd[1]:2.5,ws=.36,a=L*.64,b=L*.36,R={seat600:3.05,golf:3.2,berlingo:3.85,kangoo:3.85,transporter:4.2,master:4.6}[k]||3.6;
+  return CDY[k]={L,ws,a,b,k2:a*b*(1+.22*Math.max(0,p.m-1.2)),R,lock:Math.atan(L/R),us:p.tr?-.05:Math.max(.02,.16-.2*p.lo+.06*Math.max(0,p.m-1.35)),ap:.08+.08*clamp((1.15-p.g)/.37,0,1)}}
+const tyF=q=>q<1?q*(2-q):Math.max(.8,1-.07*(q-1)),tyI=q=>q<1?1-Math.sqrt(1-q):1+(q-1)*1.6;// goma: agarre según la deriva, y al revés
+function carDyn(c,inp,dt,ph,gas,push,S,sf,off,air,sH,fwd,lat,broken,gx,gz,mx){// sH pendiente hacia delante, gx y gz tirón de la cuesta
+  // ayuda discreta en calles estrechas: si a un cuarto de segundo de aquí la carrocería va a morder una esquina, el volante se abre lo justo
+  if(sH!==undefined&&!air&&!c.drift&&!inp.hb&&fwd>4&&fwd<14){const q=ESQ,v=Math.min(1.1,14/fwd)*.25,ca=Math.cos(c.a),sa=Math.sin(c.a),X=c.x+c.vx*v+ca*vO(c),Z=c.z+c.vz*v+sa*vO(c);q.x=X;q.z=Z;const den=insideB(X,Z);if(!den)collide(q,vR(c)+.2);const l=(q.z-Z)*ca-(q.x-X)*sa;c.esq=(c.esq||0)+(clamp(l*4,-1,1)-(c.esq||0))*Math.min(1,dt*22);const S2=clamp(S+c.esq,-1,1);S=S2*S<.02?clamp(S2,-.3,.3):S2}else c.esq=0;
+  const D=carK(c),lo=ph.lo===undefined?.5:ph.lo,aS=Math.abs(S),wet=WX.wet||0,cob=window.__isCob&&sf>.8&&(c.cbT=(c.cbT||0)+dt)>.1?(c.cbT=0,c.cob=__isCob(c.x,c.z)?1:0):c.cob||0,G=22.5*ph.g*(.42+.58*sf)*(cob?.95-.12*wet:1);
+  let r=c.yr||0,sp=Math.hypot(fwd,lat),fu=c.fu||0;const lt=inp.down?c.lt||0:Math.max(-.45,c.lt||0),kS=c.kS>0?.4:1,rec=c.rec||0,wC=c.cT>0?1-.95*clamp(1.4-sp/5,0,1):1;// rozando un muro despacio las gomas ceden: el coche resbala a lo largo en vez de clavarse
+  // la zaga se va cediendo, no de golpe: volantazo de lado a lado, o volante a tope con gas un rato
+  const lkM=clamp(.62-.24*lo-.16*wet-.22*off-(ph.tr?.12:0)-(c.fkG>0?.3:0)+.16*(ph.m-1.3),.1,.9),sl=clamp((c.lk-lkM)*1.8,0,1);
+  const nf=1-.26*lt,nr=1+(.22+.12*lo)*lt;
+  // reparto a lo largo: tracción delante (detrás en el 600), freno más delante, freno de mano solo detrás
+  const brk=inp.down&&!broken&&fwd>0,bA=brk?ph.br*c.bk:0,uB=Math.min(.86,bA/(1.3*G)),uG=gas&&fwd>-1?Math.min(.8,push/(1.5*G)):0,uf=Math.max(uB,ph.tr?0:uG),ur=Math.max(uB*(.62+.3*lo),ph.tr?Math.min(.8,uG*2.2):0),hb=inp.hb&&!air&&sp>.3;
+  const cf=G*D.ws*nf*(1-D.us)*Math.sqrt(1-uf*uf)*kS*wC,cr=G*(1-D.ws)*nr*Math.sqrt(1-ur*ur)*kS*wC*(1-.34*sl-(c.fkG>0?.14:0))*(1-.5*rec);
+  const tch=c.cT>0&&(gas||inp.down)&&Math.abs(fwd)<5,asi=!S&&!inp.hb&&Math.abs(fwd)>5?clamp(roadAim(c)*2.6,-.42,.42):0;
+  const n=Math.max(1,Math.ceil(dt/.0085)),h=dt/n;let fx=Math.cos(c.a),fz=Math.sin(c.a),vr=0,vh=c.vh||0,pb=0,F1=0,F2=0;const ox=fx,oz=fz;
+  const aL=G*.98*(hb||c.dA?1:Math.min(1,cr*D.b/(cf*D.a)*(1+.14*lo)));
+  for(let i=0;i<n;i++){const X0=fx*fwd-fz*lat,Z0=fz*fwd+fx*lat;
+    // a lo largo
+    if(!air){fwd+=(gx*fx+gz*fz)*h;lat+=(gz*fx-gx*fz)*h;
+      if(gas)fwd=fwd<-.3?fwd+26*h:Math.max(0,fwd)+push*(c.dA?1-(ph.tr?0:.2)*c.dA:Math.sqrt(1-Math.min(.6,fu*fu*(ph.tr?.3:.45))))*h;
+      else if(inp.down&&!broken){if(fwd>.2){fwd=Math.max(0,fwd-bA*(fwd<2.2?.5+.5*fwd/2.2:1)*h);c.stT=.22}else if((c.stT=Math.max(0,(c.stT||0)-h))<=0)fwd=Math.min(0,fwd)-8*h;else if(fwd>-1)fwd=0}
+      else{fwd*=1-Math.min(1,.34*c.eg.eb*h);if(Math.abs(fwd)<.7&&Math.abs(sH)<.3){fwd-=Math.sign(fwd)*Math.min(Math.abs(fwd),9*h)}}}// frenado por el motor; ya parado, se queda puesto el freno
+    fwd=fwd<-9?Math.min(-9,fwd+12*h):fwd>mx?Math.max(mx,fwd-14*h):fwd;
+    sp=Math.hypot(fwd,lat);const u=Math.max(Math.abs(fwd),2.5),sg=fwd<0?-1:1,v2=sp*sp;
+    // ruedas delanteras: despacio mandan por ángulo (radio de giro real); deprisa, por la fuerza que se les pide
+    const wk=clamp((sp-7)/5,0,1),ad=clamp(asi*sp+S*(1+.35*(1-aS)*wk)*(hb||c.dA||S*lat>0?1:1-clamp((Math.abs(lat)/u-.1-(ph.tr?.08:.05*lo))*3.2,0,.85))*Math.min(v2/D.R,aL)+(c.dA?c.dA*c.drift*G*(inp.hb?.3:.5):0),-aL,aL),vF=lat+D.a*r,qd=Math.abs(ad)*D.ws/Math.max(cf,1);
+    let dl=S*D.lock;if(wk>0){const df=clamp(Math.atan2(vF,u)*sg,-.7,.7)*(fwd<0?0:1)+Math.sign(ad)*Math.min(1.5,tyI(qd))*D.ap;dl=fwd<0?dl*(1-.45*wk):dl+(df-dl)*wk}dl=clamp(dl,-.78,.78);c.dl=(c.dl||0)+(dl-(c.dl||0))*Math.min(1,h*26);
+    let ay=0,ax=0,dr=0;
+    if(!air){const cd=Math.cos(c.dl),sd=Math.sin(c.dl),sF=vF*cd-fwd*sd,vR=lat-D.b*r,sR=vR;
+      // cada eje empuja contra lo que resbala, nunca más de lo que haría falta para dejar de resbalar
+      F1=-Math.sign(sF)*Math.min(Math.abs(sF)*.8/(h*(1+D.a*D.a/D.k2)),cf*tyF(Math.abs(Math.atan2(sF,u))/D.ap));
+      if(hb&&!c.dA){const q=Math.hypot(fwd,vR)||1,m=Math.min(q*.8/h,G*(1-D.ws)*nr*.8*kS);F2=-m*vR/q;ax-=m*fwd/q*(c.bo?0:1.15)}
+      else{F2=-Math.sign(sR)*Math.min(Math.abs(sR)*.8/(h*(1+D.b*D.b/D.k2)),cr*tyF(Math.abs(Math.atan2(sR,u))/D.ap));if(hb)ax-=fwd*.3}
+      fu=Math.min(1,Math.abs(F1)/Math.max(cf,1));ay=F1*cd+F2;ax-=F1*sd*.35;dr=(F1*cd*D.a-F2*D.b)/D.k2;
+      // ayuda discreta: si la zaga se mueve más de lo que pide el volante, la calma (el 600 casi no la lleva)
+      if(!c.dA&&!hb&&sp>1.5&&fwd>0)dr-=(r-ad/sp)*(ph.tr?3:7-2.5*lo+4*(1-wk))*(1-rec*.7);
+      if(c.dA){const d=c.drift||c.dD,b=Math.atan2(-lat*d,Math.max(fwd,.01)),bp=d*(r-vh),s=S*d;
+        c.nT=inp.hb?0:aS<.31?(c.nT||0)+h:0;const tg=c.drift&&(gas||inp.hb)?s<-.55?0:Math.max(0,clamp(.35+.06*lo-.07*(ph.m-1.3)+.42*s+(inp.hb?.14:0)+(inp.down?.08:0)+off*.08,.05,1.02)-Math.min(.38,Math.max(0,c.nT-.3)*.42)):0;
+        const dp=d*((tg-b)*(gas?13+5*lo:20)-bp*(6.6+(gas?0:1.6)));dr+=(dp-dr)*c.dA;pb=b;const e=((ph.tr?.01:.035)+(ph.tr?.04:.09)*Math.max(0,b))*sp+Math.min(0,(ax*fwd+ay*lat)/Math.max(sp,1))*.5;ax-=e*c.dA*fwd/Math.max(sp,1);ay-=e*c.dA*lat/Math.max(sp,1)}
+      if(tch){const nl=(c.wnx||0)*fx+(c.wnz||0)*fz,nr=(c.wnz||0)*fx-(c.wnx||0)*fz,g=gas?1:-1;dr=((nl*g<-.12&&(aS<.85||S*nr>0)?Math.sign(Math.abs(nr)<.25&&aS>.1?S:nr)*g*1.5:aS>.2?S*g*1.6:0)-r)*12}
+      // despacio las gomas no patinan
+      }else dr=-r*.25;
+    const wx=fx*fwd-fz*lat,wz=fz*fwd+fx*lat,vx=wx+(fx*ax-fz*ay)*h,vz=wz+(fz*ax+fx*ay)*h;vh=sp>2?clamp((X0*vz-Z0*vx)/Math.max(v2,1)/h,-4,4):0;
+    r=clamp(r+dr*h,-4.5,4.5);c.a+=r*h;fx=Math.cos(c.a);fz=Math.sin(c.a);fwd=vx*fx+vz*fz;lat=vz*fx-vx*fz;
+    c.dA=clamp((c.dA||0)+(c.drift?6:-5)*h,0,1);if(c.drift)c.dD=c.drift}
+  // ¿va cruzado? se entra cuando la zaga resbala de verdad y se sale cuando se endereza
+  vr=lat-D.b*r;sp=Math.hypot(fwd,lat);const b=Math.atan2(-lat,Math.max(fwd,.01)),aR=Math.abs(Math.atan2(vr,Math.max(fwd,1)));
+  if(!c.drift){if(!air&&sp>6.5&&fwd>0&&aR>.17&&Math.abs(b)>.1&&r*b>0&&rec<.5&&(inp.hb||gas&&(sl>0||c.fkG>0||ph.tr)&&S*b>0||brk&&S*b>0&&aS>.5)){c.drift=b>0?1:-1;c.dT=0;c.nT=0}}
+  else{const s=S*c.drift,bd=b*c.drift;c.dT+=dt;if(fwd<=0&&sp>2||sp<4||bd<.07&&c.dT>.3){if(s<-.35&&gas&&sp>9&&fwd>0){c.drift=-c.drift;c.dT=0;c.dA=.35;c.fkG=.4}else{c.drift=0;c.rec=Math.max(rec,.35)}}}// contravolante: enlaza al otro lado
+  if(!gas&&!inp.down&&sp<.06&&Math.abs(sH)<.3){fwd=lat=r=0}
+  c.b=c.drift?b*c.drift:0;c.vh=vh;c.fu=fu;c.yr=r;c.vr=vr;c.us=fu>.97&&aS>.5?Math.min(1,(c.us||0)+dt*3):Math.max(0,(c.us||0)-dt*5);
+  c.ay=(c.ay||0)+((air?0:F1+F2)-(c.ay||0))*Math.min(1,dt*14);
+  c.rec=Math.max(0,rec-dt*2.2);c.kS=Math.max(0,(c.kS||0)-dt);
+  c.vx=fx*fwd-fz*lat;c.vz=fz*fwd+fx*lat;return fwd}
 function driveP(c,inp,dt){
   const ni=inp.nitro?1.3:1,mo=c.moto?MOTO_DEF[c.car]:null,ph=WX.phy(phy(c)),max=(mo?mo.max:ph.max)*ni,acc=(mo?mo.acc:ph.acc)+(inp.nitro?mo?9:14:0),broken=c.dmg>=100,gas=(inp.up||inp.nitro)&&!broken;c.thr=gas?Math.min(1,(c.thr||0)+dt*(inp.nitro?9:2.6)):Math.max(0,(c.thr||0)-dt*7);
   let fx=Math.cos(c.a),fz=Math.sin(c.a),fwd=c.vx*fx+c.vz*fz,lat=-c.vx*fz+c.vz*fx,sp=Math.hypot(fwd,lat);
-  const air=(c.air||0)>.04,sF=Math.min(1,sp/max);
-  const sl=(hAt(c.x+fx*2,c.z+fz*2)-hAt(c.x-fx*2,c.z-fz*2))/4,gr=Math.abs(fwd)>1||gas?sl*9.8*dt*.6:0;
+  const air=(c.air||0)>(mo?.04:.09),sF=Math.min(1,sp/max);
+  const sl=(hAt(c.x+fx*2,c.z+fz*2)-hAt(c.x-fx*2,c.z-fz*2))/4,gr=Math.abs(fwd)>1||gas?sl*9.8*dt*.6:0,sn=mo?0:(hAt(c.x-fz*1.2,c.z+fx*1.2)-hAt(c.x+fz*1.2,c.z-fx*1.2))/2.4;
   // superficie: en tierra agarra menos, frena mas y la suspension trabaja
   const onR=nearRoad(c.x,c.z,1.7);c.sf=(c.sf===undefined?1:c.sf)+((onR?1:mo&&mo.dirt?.96:.58)-(c.sf===undefined?1:c.sf))*Math.min(1,dt*6);const off=1-(c.sf-.58)/.42,sf=Math.min(1,c.sf*(mo?1:c.ld||1));
   if(off>.3&&sp>3&&!air){c.sv=(c.sv||0)+(Math.random()-.5)*Math.min(1,sp/18)*off*9*dt*7;sp-=sp*.16*off*dt;fwd-=fwd*.16*off*dt}
@@ -4511,38 +4577,29 @@ function driveP(c,inp,dt){
   {const kb=nearRoad(c.x,c.z,.15);if(c.kb!==undefined&&kb!==c.kb&&sp>5&&!air){const k=Math.min(1,sp/24)*(mo?.6:1);c.sv=(c.sv||0)+(kb?-.35:.5)*k;if(!c.drift){fwd-=fwd*.025*k;c.vx*=1-.025*k;c.vz*=1-.025*k;c.rec=Math.max(c.rec||0,.22*k)}}c.kb=kb}
   // direccion: analogica con joystick, progresiva con teclado
   const an=K.sx||0,st=an?an:(inp.right?1:0)-(inp.left?1:0);
-  c.steer=(c.steer||0)+(st-(c.steer||0))*Math.min(1,dt*(an?15:8.5-3.5*sF));const S=clamp(c.steer+(!mo&&c.dmg>55&&sp>5?(c.dmg-55)/45*.07*(c.dmS||(c.dmS=Math.random()<.5?-1:1)):0),-1,1),aS=Math.abs(S);
+  c.steer=(c.steer||0)+(st-(c.steer||0))*Math.min(1,dt*(an?mo?15:12:8.5-3.5*sF));const S=clamp(c.steer+(!mo&&c.dmg>55&&sp>5?(c.dmg-55)/45*.07*(c.dmS||(c.dmS=Math.random()<.5?-1:1)):0),-1,1),aS=Math.abs(S);
   // marchas: pequeno corte de empuje al cambiar
   let mM=1;if(mo){let gear=1;for(const r of [.17,.31,.47,.64,.82])if(sp>r*60)gear++;if(gear!==c.gear){if(c.gear&&gear>c.gear)c.shift=.13;c.gear=gear}c.shift=Math.max(0,(c.shift||0)-dt);mM=c.shift>0?.35:1}
   {const sl=c.drift?.1+.3*Math.max(0,c.b||0):gas&&fwd<7&&acc>9&&(c.lnT||0)>0&&(c.lnT||0)<.6?.25:0,q=mtr(c,gas,inp.down?1:0,fwd<0?fwd:Math.max(fwd,c.drift?sp:0),sl,air||c.bo>0?1:0,dt);if(!mo){mM=inp.nitro?.5+.5*q:q;c.gear=c.eg.g;c.shift=Math.max(0,c.eg.sh)}}// en las motos solo mueve el sonido
-  const push=acc*Math.max(.07,1-Math.pow(Math.max(0,fwd)/max,1.6))*mM*(.55+.45*sf)*(.3+.7*c.thr)*(c.drift?1:1-aS*aS*(.3+.35*Math.min(1,sp/18)));// pedal progresivo y control de tracción en curva
+  const push=acc*Math.max(.07,1-Math.pow(Math.max(0,fwd)/max,1.6))*mM*(.55+.45*sf)*(.3+.7*c.thr)*(mo?1-aS*aS*(.3+.35*Math.min(1,sp/18)):1);// pedal progresivo y control de tracción en curva
   // entrar en derrape: freno de mano + giro, frenar girando fuerte, o volante a tope con gas medio segundo
   if(mo){motoWh(c,inp,dt,gas,air,fwd,sl);if(P.car!==c)return 0}else c.wly=false;
   // latigazo: cambiar el volante de lado a lado con velocidad descoloca la zaga
   if(Math.abs(st)>.75&&sp>12){const d=Math.sign(st);if(c.fk&&c.fk!==d&&c.fkT>0)c.fkG=.4;c.fk=d;c.fkT=.38}c.fkT=(c.fkT||0)-dt;c.fkG=(c.fkG||0)-dt;
-  c.lk=gas&&aS>.9&&sp>12.5?(c.lk||0)+dt:0;const lkM=clamp(.62-.24*lo-.16*WX.wet-.22*off-(ph.tr?.12:0)-(c.fkG>0?.3:0)+.12*(ph.m-1.3),.1,.75);
-  if(!mo&&!c.drift&&!air&&sp>6.5&&fwd>0&&((inp.hb&&aS>.15)||(inp.down&&aS>.6&&sp>12)||c.lk>lkM)){c.drift=S>0?1:-1;c.dT=0;c.b=Math.max(.05,angDiff(Math.atan2(c.vz,c.vx),c.a)*c.drift);c.bv=inp.hb?1.6:.7}
+  c.lk=gas&&aS>.9&&sp>12.5?(c.lk||0)+dt:Math.max(0,(c.lk||0)-dt*3);
   // giro en J: marcha atrás rápido + freno de mano + volante; el coche da media vuelta y sale de frente sin perder la inercia
-  if(!mo&&!air&&!c.jt&&inp.hb&&fwd<-5.5&&aS>.35){c.jt={d:-Math.sign(S),l:Math.PI};c.drift=0}
+  if(!mo&&!air&&!c.jt&&inp.hb&&fwd<-5.5&&aS>.35){c.jt={d:-Math.sign(S),l:Math.PI};c.drift=0;c.dA=0}
   // trompos y quemada: gas y freno de mano casi parado; con el volante girado da vueltas sobre las ruedas delanteras
-  c.bo=!mo&&!air&&!c.jt&&inp.hb&&gas&&sp<(c.bo?7:4.5)&&fwd>-1?(c.bo||0)+dt:0;if(c.bo)c.drift=0;else if(c.boP>.6&&gas&&!inp.hb&&!mo){fwd+=3.2*sf;const q=fx*fwd-fz*lat,w=fz*fwd+fx*lat;c.vx=q;c.vz=w}c.boP=c.bo;if(!c.bo)c.boY=0;
+  c.bo=!mo&&!air&&!c.jt&&inp.hb&&gas&&sp<(c.bo?7:4.5)&&fwd>-1?(c.bo||0)+dt:0;if(c.bo){c.drift=0;c.dA=0}else if(c.boP>.6&&gas&&!inp.hb&&!mo){fwd+=3.2*sf;c.yr*=.6;const q=fx*fwd-fz*lat,w=fz*fwd+fx*lat;c.vx=q;c.vz=w}c.boP=c.bo;if(!c.bo)c.boY=0;
   if(c.jt){
-    const j=c.jt,q=1-j.l/Math.PI,w=1.6+4.6*Math.sin(Math.min(1,q*1.15)*Math.PI),dy=Math.min(j.l,w*dt),k=Math.exp(-.3*dt);j.l-=dy;c.a+=j.d*dy;c.yr=j.d*w;c.vx*=k;c.vz*=k;
+    const j=c.jt,q=1-j.l/Math.PI,w=1.6+4.6*Math.sin(Math.min(1,q*1.15)*Math.PI),dy=Math.min(j.l,w*Math.min(1,.35+q*6)*dt),k=Math.exp(-.3*dt);j.l-=dy;c.a+=j.d*dy;c.yr=j.d*w;c.vx*=k;c.vz*=k;
     fx=Math.cos(c.a);fz=Math.sin(c.a);fwd=c.vx*fx+c.vz*fz;lat=-c.vx*fz+c.vz*fx;if(j.l<=.001||sp<2.5){if(j.l<=.001&&sp>4){styAdd('¡GIRO EN J!',8)}c.jt=null;c.yr*=.25;c.rec=.5}
   }else if(c.bo){
     const w=S*2.75*Math.min(1,c.bo*2.2)*(.7+.3*sf);c.yr=(c.yr||0)+(w-(c.yr||0))*Math.min(1,dt*6);const tv=aS>.2?1.9:.25;fwd+=(tv-fwd)*Math.min(1,dt*3);
     // el centro de giro queda cerca del eje delantero: la zaga barre hacia fuera
     lat=-c.yr*1.15;c.a+=c.yr*dt;fx=Math.cos(c.a);fz=Math.sin(c.a);c.vx=fx*fwd-fz*lat;c.vz=fz*fwd+fx*lat;c.boY=(c.boY||0)+Math.abs(c.yr)*dt;if(c.boY>6.283){c.boY-=6.283;styAdd('¡TROMPO!',4)}
-  }else if(c.drift&&!air){
-    const dir=c.drift,s=S*dir;c.dT+=dt;let vh=Math.atan2(c.vz,c.vx),b=c.b;
-    c.nT=inp.hb?0:Math.abs(s)<.31?(c.nT||0)+dt:s<0?1.3:0;const tg=gas||inp.hb?(s<-.55?0:Math.max(0,clamp(.35+.06*lo-.07*(ph.m-1.3)+.42*s+(inp.hb?.14:0)+(inp.down?.08:0)+off*.08,.05,1.02)-Math.min(.38,Math.max(0,c.nT-.3)*.42))):.0;
-    // el angulo tiene inercia: entra con peso, se balancea un poco y se endereza sin tirones
-    {const h=Math.min(dt,.033);c.bv=(c.bv||0)+((tg-b)*(gas?12.5+5*lo:19)-c.bv*6.4)*h;b=clamp(b+c.bv*h,-.1,1.15)}
-    vh+=dir*(b*Math.max(1.2,2.9-.042*sp)+s*.3)*(.62+.38*sf)*dt;
-    sp+=(gas?push*.58:-sp*.3)*dt-sp*(.08+.28*b)*dt-(inp.hb?sp*.32*dt:0)-(inp.down?15*dt:0)-gr;sp=Math.max(0,sp);
-    c.b=b;c.a=vh+dir*b;c.yr=dir*b*2;fwd=sp*Math.cos(b);lat=-dir*sp*Math.sin(b);c.vx=Math.cos(vh)*sp;c.vz=Math.sin(vh)*sp;
-    if(sp<4||(b<.07&&c.dT>.3)){if(s<-.35&&gas&&sp>9){c.drift=-dir;c.dT=0;c.b=.03;c.bv=Math.max(.9,-c.bv)}else{c.drift=0;c.rec=1}}// contravolante: enlaza al otro lado
   }else if(mo){motoRide(c,inp,dt,S,push,air?0:gr,max,ph.br,gas,air,broken,fwd);if(P.car!==c)return 0;fwd=c.mf;lat=c.ml
+  }else if(!mo){fwd=carDyn(c,inp,dt,ph,gas,push,S,sf,off,air,sl,fwd,lat,broken,-(sl*fx-sn*fz)*15,-(sl*fz+sn*fx)*15,max);lat=c.vr;sp=Math.hypot(c.vx,c.vz)
   }else{
     if(!air){fwd-=gr;
       if(gas)fwd+=(fwd<0?26:push*(mo&&c.wly?c.wu:1))*dt;else if(inp.down&&!broken){if(fwd>0){fwd=Math.max(0,fwd-(mo&&(c.nse||c.wly)?c.nse?c.nb:0:ph.br*c.bk)*(fwd<2.2?.5+.5*fwd/2.2:1)*dt);c.stT=.22}else if((c.stT=Math.max(0,(c.stT||0)-dt))<=0)fwd-=8*dt}else fwd*=1-Math.min(1,.34*(mo?1:c.eg.eb)*dt);// retención del motor según marcha y vueltas; al frenar se queda parado un instante antes de ir marcha atrás
@@ -4555,21 +4612,21 @@ function driveP(c,inp,dt){
     const vx0=fx*fwd-fz*lat,vz0=fz*fwd+fx*lat;c.a+=c.yr*dt;fx=Math.cos(c.a);fz=Math.sin(c.a);fwd=vx0*fx+vz0*fz;lat=-vx0*fz+vz0*fx;
     if(!air){const l0=lat;lat*=Math.exp(-(inp.down?9:10*ph.g)*(1-.68*Math.max(c.rec,mo?0:rl))*(c.kS>0?.4:1)*(.35+.65*sf)*dt);fwd+=(fwd<0?-1:1)*.85*(l0*l0-lat*lat)/(2*Math.max(Math.abs(fwd),3))}
     c.vx=fx*fwd-fz*lat;c.vz=fz*fwd+fx*lat}
-  c.usA=(c.usA||0)+dt;{const try_=(gas||inp.down&&!broken)&&Math.hypot(c.vx,c.vz)<.7;c.skT=try_?(c.skT||0)+dt:Math.max(0,(c.skT||0)-dt*2);if(c.skT>2.4){c.skT=0;unstick(c);return 0}}
+  c.usA=(c.usA||0)+dt;{const try_=(gas||inp.down&&!broken)&&Math.hypot(c.vx,c.vz)<.7;c.skT=try_?(c.skT||0)+dt:Math.max(0,(c.skT||0)-dt*2);if(c.skT>(mo?2.4:1.8)){c.skT=0;unstick(c);return 0}}
   c.dg=(c.dg||0)+((c.drift?1:0)-(c.dg||0))*Math.min(1,dt*8);
   c.acc=(fwd-c.pf)/Math.max(dt,1e-3);c.pf=fwd;c.lat=lat;
   // altura: en los cambios de rasante el coche se despega, cae y la suspension encaja el golpe
   {const g=hAt(c.x,c.z),vg=c.gl===undefined?0:clamp((g-c.gl)/Math.max(dt,1e-3),-14,14);c.gl=g;c.vg=(c.vg||0)+(vg-(c.vg||0))*Math.min(1,dt*14);
    if(c.air===undefined){c.air=0;c.vy=0;c.sus=0;c.sv=0}
    {const rh=rampH(c.x,c.z),p0=c.rh||0,up=(rh-p0)/Math.max(dt,1e-3);c.rh=rh;if(c.air>.01)c.air=Math.max(.011,c.air+p0-rh);else if((c.rup||0)>2.2&&up<c.rup*.5){c.air=.02;c.vy=c.rup}c.rup=up;const pt=c.air>.05?clamp(c.vy*.035,-.22,.24):rh>.02&&rh<RHM-.01&&sp>.5?Math.atan(RSL)*Math.sign(up||0):0;c.pr=(c.pr||0)+(pt-(c.pr||0))*Math.min(1,dt*(c.air>.05?4:12))}
-   const dv=c.vg-(c.vgp||0);c.vgp=c.vg;c.ld=(c.ld||1)+(clamp(1+dv/Math.max(dt,1e-3)*.055,.62,1.15)-(c.ld||1))*Math.min(1,dt*9);c.vy+=(-13*dt)-dv;c.air+=c.vy*dt;if(c.air<=0){if(c.vy<-1.4)c.imp=c.imp0=c.vy;if(c.vy<-3.5&&c.air0>.05&&!mo){const k=Math.min(.1,(-c.vy-3.5)*.018);c.vx*=1-k;c.vz*=1-k;c.rec=Math.max(c.rec||0,Math.min(.9,-c.vy*.1))}if(c.vy<-2.2&&c.air0>.12){c.sv+=c.vy*.5;if(c.vy<-7)sparks(c.x,c.z,-c.vy*.8,c.vx,c.vz);shake=Math.max(shake,Math.min(.6,-c.vy/12));noiseHit(clamp(-c.vy/22,.08,.35),260)}c.air=0;c.vy=0}c.air0=c.air;
+   const dv=c.vg-(c.vgp||0);c.vgp=c.vg;if(!mo){c.dvA=(c.dvA||0)+dv;if(c.slP!==undefined)c.dpA=(c.dpA||0)+sl-c.slP;c.slP=sl}c.ld=(c.ld||1)+(clamp(1+dv/Math.max(dt,1e-3)*.055,.62,1.15)-(c.ld||1))*Math.min(1,dt*9);c.vy+=-(mo?13:11)*dt-dv;c.air+=c.vy*dt;if(c.air<=0){if(c.vy<-1.4)c.imp=c.imp0=c.vy;if(c.vy<-3.5&&c.air0>.05&&!mo){const k=Math.min(.1,(-c.vy-3.5)*.018);c.vx*=1-k;c.vz*=1-k;c.rec=Math.max(c.rec||0,Math.min(.9,-c.vy*.1))}if(c.vy<-2.2&&c.air0>.12){c.sv+=c.vy*.5;if(c.vy<-7)sparks(c.x,c.z,-c.vy*.8,c.vx,c.vz);shake=Math.max(shake,Math.min(.6,-c.vy/12));noiseHit(clamp(-c.vy/22,.08,.35),260)}c.air=0;c.vy=0}c.air0=c.air;
    c.sv+=(-c.sus*130-c.sv*11+(c.air?6:dv/Math.max(dt,1e-3)*-.12))*dt;c.sus=clamp(c.sus+c.sv*dt,-.11,.08)}
   if(mo){motoPit(c,inp,dt,gas);if(P.car!==c)return 0}
   // choque en pasos cortos (a 200 km/h ya no puede saltarse un muro); al rozar una esquina el morro gira y resbala
   let hit=0,qx=0,qz=0;{const n=Math.min(8,Math.ceil(Math.hypot(c.vx,c.vz)*dt/.4)||1);for(let i=0;i<n;i++){c.x+=c.vx*dt/n;c.z+=c.vz*dt/n;let tq=0;
-    for(const o of [vO(c),-vO(c)]){const ca=Math.cos(c.a),sa=Math.sin(c.a),x0=c.x+ca*o,z0=c.z+sa*o,q={x:x0,z:z0,vx:c.vx,vz:c.vz};hit=Math.max(hit,collide(q,vR(c)));const dx=q.x-x0,dz=q.z-z0;c.x+=dx;c.z+=dz;qx+=dx;qz+=dz;c.vx=q.vx;c.vz=q.vz;tq+=o*(ca*dz-sa*dx)}
-    if(tq)c.a+=clamp(tq*.5,-.06,.06)}
-   c.cT=qx||qz?.35:Math.max(0,(c.cT||0)-dt);
+    for(const o of vC(c)){const ca=Math.cos(c.a),sa=Math.sin(c.a),x0=c.x+ca*o,z0=c.z+sa*o,q={x:x0,z:z0,vx:c.vx,vz:c.vz};hit=Math.max(hit,collide(q,vR(c)));const dx=q.x-x0,dz=q.z-z0;c.x+=dx;c.z+=dz;qx+=dx;qz+=dz;c.vx=q.vx;c.vz=q.vz;tq+=o*(ca*dz-sa*dx)}
+    if(tq&&(mo||!(c.skT>.4)))c.a+=clamp(tq*.5,-.06,.06)}// encajado: manda el volante y son las paredes las que apartan el coche
+   if(qx||qz){const q=Math.hypot(qx,qz);c.wnx=qx/q;c.wnz=qz/q}c.cT=qx||qz?.35:Math.max(0,(c.cT||0)-dt);
    const ca=Math.cos(c.a)*1.1,sa=Math.sin(c.a)*1.1,ins=(x,z)=>insideB(x,z)||insideB(x+ca,z+sa)||insideB(x-ca,z-sa);
    if(!ins(c.x,c.z)){c.inT=0;c.ok=[c.x,c.z,c.a]}
    else{const k=c.ok;c.inT=(c.inT||0)+dt;if(k&&Math.hypot(k[0]-c.x,k[1]-c.z)<4&&c.inT<.5){c.x=k[0];c.z=k[1];c.a=k[2];c.vx*=-.25;c.vz*=-.25;c.drift=0}
@@ -4582,7 +4639,7 @@ function driveP(c,inp,dt){
     if(c.drift&&hit<5.5&&nl>-.2)c.fixB=1;else if(hit>2.5){c.drift=0;c.jt=null}
     if(!mo&&!c.drift&&hit>1.2&&nl*fwd<0&&al<.95){const y=Math.sign(nr)*Math.sign(fwd)*Math.min(hit*.3+.35,Math.asin(al)*4.2+.15,al>.86?2.9:2.3);if(Math.abs(c.yr||0)<Math.abs(y)||c.yr*y<0)c.yr=y;c.kS=Math.max(c.kS||0,.16);c.rec=Math.max(c.rec||0,.35)}
   }else if(hit>2.5){c.drift=0;c.jt=null}}
-  if(c.fixB){c.fixB=0;if(c.drift){c.b=clamp(angDiff(Math.atan2(c.vz,c.vx),c.a)*c.drift,-.1,1.1);c.bv=0}}
+  if(c.fixB){c.fixB=0;if(c.drift){c.b=clamp(angDiff(Math.atan2(c.vz,c.vx),c.a)*c.drift,-.1,1.1)}}
   {const pl=Math.hypot(qx,qz);if(pl>1e-6&&hit>1.2){const nx=qx/pl,nz=qz/pl,dd=1+1.2*Math.abs(nx*Math.cos(c.a)+nz*Math.sin(c.a));if(hit>4||Math.random()<dt*hit*5)sparks(c.x-nx*dd,c.z-nz*dd,hit,c.vx,c.vz)}else if(hit>4){const sg=fwd<0?-1:1;sparks(c.x+Math.cos(c.a)*1.9*sg,c.z+Math.sin(c.a)*1.9*sg,hit,c.vx,c.vz)}}
   if(hit>5)golpeMuro(c,qx,qz,hit,fwd);
   if(hit>5){c.dmg=Math.min(100,c.dmg+hit*.5);shake=Math.min(1,hit/15);noiseHit(clamp(hit/20,.1,.5),700);if(c.dmg>=100)say((c.moto?'La moto está averiada':'El coche está averiado')+'. Bájate con E')}
@@ -5996,32 +6053,42 @@ function syncMeshes(dt){
     if(c.gp)golpeTick(c,dt);
     const t=m.userData.t,isP=c===P.car,h=Math.min(dt,.05),rT=clamp(-(c.lat||0)*.012+(isP?-(c.yr||0)*Math.abs(c.pf||0)*.0022:0),-.1,.1),pT=clamp((c.acc||0)*.004,-.05,.05);
     if(m.userData.w&&(isP||(c.x-camera.position.x)**2+(c.z-camera.position.z)**2<55*55))susp(c,t,m.userData.w,dt);else{c.rv=(c.rv||0)+((rT-c.roll)*120-(c.rv||0)*13)*h;c.roll=clamp(c.roll+c.rv*h,-.13,.13);c.pv=(c.pv||0)+((pT-c.pitch)*95-(c.pv||0)*12)*h;c.pitch=clamp(c.pitch+c.pv*h,-.07,.07);t.rotation.x=c.roll;t.rotation.z=c.pitch;t.position.y=clamp(c.sus||0,-.07,.08);}
-    let wf=c.pf||0,wr=wf;if(isP){if(K.hb)wr=0;if(K.up&&c.dmg<100&&(c.drift||(c.lnT||0)>0&&c.lnT<.75&&wf<9))wf+=10}c.spin+=wf*dt/.34;c.spinR=(c.spinR||0)+wr*dt/.34;
+    let wf=c.pf||0,wr=wf;if(isP){if(K.hb)wr=0;if(K.up&&c.dmg<100&&(c.drift||(c.lnT||0)>0&&c.lnT<.75&&wf<9||c.bo>0)){if((PHY[c.car]||PHD).tr)wr=wf+12;else wf+=c.bo>0?14:10}}c.spin+=wf*dt/.34;c.spinR=(c.spinR||0)+wr*dt/.34;
     {const ub=m.userData.body;if(ub)ub.userData.oc.value=isP||c.type==='npc'||c.type==='police'||/^racer/.test(c.type)?1:0;if(ub)ub.userData.rv.value=(c.pf||0)<-.3?1:0;if(ub&&!isP){ub.userData.br.value=c.brk?1:0;const iv=ub.userData.ind;if(iv)iv.value=c.ind&&(time*1.7%1)<.55?c.ind:0}}
-    const ws=m.userData.w;if(ws)for(let i=0;i<ws.length;i++){ws[i].rotation.z=-(i<2?c.spin:c.spinR);if(i<2)ws[i].rotation.y=-(c===P.car&&c.drift?clamp((c.steer||0)*.25-c.drift*(c.b||0)*.8,-.62,.62):(c.steer||0)*(.5-.28*Math.min(1,Math.abs(c.pf||0)/40)))}
+    const ws=m.userData.w;if(ws)for(let i=0;i<ws.length;i++){ws[i].rotation.z=-(i<2?c.spin:c.spinR);if(i<2){let q=c.steer||0;if(isP&&!c.jt&&!(c.bo>0)){q=clamp(c.dl||0,-.68,.68);if(Math.abs(q)>.08){const k=1/Math.tan(q)-(ws[i].position.z>0?.3:-.3);q=Math.atan(1/k)}}else q*=.5-.28*Math.min(1,Math.abs(c.pf||0)/40);ws[i].rotation.y=-q}}
     if(c.l1){const on=wanted>0&&Math.floor(time*8)%2;c.l1.color.set(on?'#ff3b30':'#4a1010');c.l2.color.set(on?'#10204a':'#3b7bff')}}
   pedsDraw(dt);
 }
 let hbS='';function hbUI(){const s=(P.car?P.car.moto?2:1:0)+''+(K.hb?1:0);if(s===hbS)return;const c=s[0]!==hbS[0];hbS=s;$('hbk').classList.toggle('on',!!K.hb);
   if(c){document.documentElement.classList.toggle('incar',!!P.car);const b=document.querySelector('#touch .hb');if(b)b.innerHTML=P.car?P.car.moto?'🏍️<small>CABALLITO</small>':'(P)<small>F. MANO</small>':'🏃<small>CORRER</small>'}}
 function camBlocked(x0,z0,x1,z1){for(let i=1;i<=6;i++){const t=i/6;if(insideB(x0+(x1-x0)*t,z0+(z1-z0)*t))return t}return 1}
+// cámara del coche: giro con inercia (muelle crítico) que se adelanta hacia donde gira y, derrapando, mira hacia donde va; se queda atrás al acelerar, se acerca al frenar y sube al ir marcha atrás
+function camCar(c,dt){const sp=Math.hypot(c.vx,c.vz),D=c.dA||0,vd=sp>3&&c.pf>0?angDiff(c.a,Math.atan2(c.vz,c.vx)):0,tg=c.a+(sp>2&&c.pf>-1?clamp((c.yr||0)*.13,-.24,.24)*(1-D):0)+vd*D*.5,w=c.bo>0||c.jt?3.2:6.2;
+  const n=Math.ceil(dt/.017)||1,h=dt/n;for(let i=0;i<n;i++){cam.bv=(cam.bv||0)+(angDiff(cam.b,tg)*w*w-((cam.bv||0)-(c.bo>0||c.jt?0:(c.yr||0)*.45))*2*w)*h;cam.b+=cam.bv*h}
+  cam.rvT=c.pf<-1.2&&!c.jt?Math.min(2,(cam.rvT||0)+dt):0;cam.hr=(cam.hr||0)+((cam.rvT>.7?1.1:0)-(cam.hr||0))*Math.min(1,dt*2.5);
+  cam.ds=(cam.ds||0)+(clamp((c.acc||0)*.035,-.55,.4)-(cam.ds||0))*Math.min(1,dt*3);
+  cam.rg=(c.air||0)>.05?0:Math.min(1,sp/16)*((c.sf===undefined?1:c.sf)<.8?.016:c.cob?.006:0)}
+// la cámara no entra en las casas: si algo tapa el camino, lo recorre resbalando a lo largo de la fachada en vez de saltar encima del coche
+const CQ={x:0,z:0};function camFree(x,z,ox,oz){const L=Math.hypot(ox,oz)||1,q=CQ;let bl=0;for(let s=1.2;s<L&&!bl;s+=.8)if(insideB(x+ox*s/L,z+oz*s/L))bl=1;q.x=x+ox;q.z=z+oz;
+  if(!bl&&!insideB(q.x,q.z)){collide(q,.5);if(!insideB(q.x,q.z))return q}
+  let px=x,pz=z;q.x=x;q.z=z;const n=Math.ceil(L/.45);for(let i=0;i<n;i++){px=q.x;pz=q.z;q.x+=ox/n;q.z+=oz/n;collide(q,.5);if(insideB(q.x,q.z)){q.x=px;q.z=pz;break}}return q}
 function render(dt){
   syncMeshes(dt);
   vegTick();farTick();
   const ref=P.car||P,heading=P.car?P.car.a:P.a;
   if(cam.b===undefined)cam.b=cam.h;orbTick(dt,P.car?Math.hypot(P.car.vx,P.car.vz):0);
-  cam.b+=angDiff(cam.b,heading-(P.car&&P.car.moto?clamp(P.car.rs||0,-1.2,1.2)*.6:0)+(P.car&&!P.car.drift&&P.car.pf>4?(P.car.steer||0)*.13:0)+(P.car&&P.car.drift?angDiff(heading,Math.atan2(P.car.vz,P.car.vx))*.35:0))*Math.min(1,dt*(P.car?3.2:5));cam.h=cam.b+ORB.oy;
+  const cc=P.car&&!P.car.moto?P.car:null;if(cc)camCar(cc,Math.min(dt,.05));else cam.b+=angDiff(cam.b,heading-(P.car&&P.car.moto?clamp(P.car.rs||0,-1.2,1.2)*.6:0)+(P.car&&!P.car.drift&&P.car.pf>4?(P.car.steer||0)*.13:0)+(P.car&&P.car.drift?angDiff(heading,Math.atan2(P.car.vz,P.car.vx))*.35:0))*Math.min(1,dt*(P.car?3.2:5));cam.h=cam.b+ORB.oy;
   const sp=P.car?Math.hypot(P.car.vx,P.car.vz):0,sF=Math.min(1,sp/45);
   let dist,hgt;
   if(camMode===1){dist=P.car?15:9;hgt=P.car?7:5}else if(camMode===2){dist=4;hgt=55}else{const wq=cam.wq=(cam.wq||0)+((P.car&&P.car.moto?P.car.wh||0:0)-(cam.wq||0))*Math.min(1,dt*4);dist=P.car?(P.car.moto?4.5+.55*Math.abs(wq):6.3)+Math.min(.9,sp*.022):4.4;hgt=P.car?(P.car.moto?2.2-.3*wq:2.45)+sp*.008:2.3}
   if(ORB.op&&camMode!==2){hgt=Math.max(.45,hgt+dist*Math.sin(ORB.op));dist*=Math.cos(ORB.op)}
   let tx=ref.x-Math.cos(cam.h)*dist,tz=ref.z-Math.sin(cam.h)*dist;
-  if(camMode!==2){const t=camBlocked(ref.x,ref.z,tx,tz);if(t<1){tx=ref.x+(tx-ref.x)*t*.85;tz=ref.z+(tz-ref.z)*t*.85;hgt+=4*(1-t)}}
+  if(cc&&camMode!==2){dist+=cam.ds;hgt+=cam.hr;tx=ref.x-Math.cos(cam.h)*dist;tz=ref.z-Math.sin(cam.h)*dist}else if(camMode!==2){const t=camBlocked(ref.x,ref.z,tx,tz);if(t<1){tx=ref.x+(tx-ref.x)*t*.85;tz=ref.z+(tz-ref.z)*t*.85;hgt+=4*(1-t)}}
   const camK=ORB.id!==null?26:8;// suaviza la posición relativa al coche: no se aleja con la velocidad
-  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*(ORB.id!==null?22:6));
-  const sh=shake*.3;
-  cam.up=(cam.up||0)+((P.car?(P.car.air||0)+(P.car.rh||0):0)-(cam.up||0))*Math.min(1,dt*7);camera.position.set(cam.x+(Math.random()-.5)*sh,cam.y+cam.up*.75+hAt(cam.x,cam.z)+(Math.random()-.5)*sh,cam.z+(Math.random()-.5)*sh);
-  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+Math.max(0,-ORB.op)*6+cam.up*.85+(P.car?lerp(hAt(ref.x,ref.z),hAt(lx,lz),.35):hAt(lx,lz)),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.085-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
+  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;if(cc&&camMode!==2){const q=camFree(ref.x,ref.z,cam.ox,cam.oz),ex=q.x-cam.x,ez=q.z-cam.z,k=Math.min(1,dt*(ex*ex+ez*ez>(cam.ex||0)**2+(cam.ez||0)**2?16:4));cam.ex=(cam.ex||0)+(ex-(cam.ex||0))*k;cam.ez=(cam.ez||0)+(ez-(cam.ez||0))*k;if(insideB(cam.x+cam.ex,cam.z+cam.ez)){cam.ex=ex;cam.ez=ez}cam.x+=cam.ex;cam.z+=cam.ez;hgt+=1.6*clamp(1-Math.hypot(cam.x-ref.x,cam.z-ref.z)/dist,0,1)}else cam.ex=cam.ez=0;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*(ORB.id!==null?22:6));
+  const sh=shake*.3,rg=cc?(cam.rg||0):0,qx=sh*(Math.sin(time*71)+Math.sin(time*97+1))*.3,qy=sh*(Math.sin(time*83+2)+Math.sin(time*59))*.35+rg*Math.sin(time*67),qz=sh*(Math.sin(time*89+4)+Math.sin(time*63+3))*.3;cam.gh=cam.gh===undefined||!cc||Math.abs(hAt(cam.x,cam.z)-cam.gh)>4?hAt(cam.x,cam.z):cam.gh+(hAt(cam.x,cam.z)-cam.gh)*Math.min(1,dt*9);
+  cam.up=(cam.up||0)+((P.car?(P.car.air||0)+(P.car.rh||0):0)-(cam.up||0))*Math.min(1,dt*7);camera.position.set(cam.x+qx,cam.y+cam.up*.75+cam.gh+qy,cam.z+qz);
+  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+Math.max(0,-ORB.op)*6+cam.up*.85+(P.car?lerp(hAt(ref.x,ref.z),hAt(lx,lz),.35):hAt(lx,lz)),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.085-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}else if(cc&&camMode<2){cam.rl=(cam.rl||0)+(clamp((cc.ay||0)*.0011,-.028,.028)-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
   camera.fov+=((62+Math.min(11,sp*.26))-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();
   sun.target.position.set(ref.x,0,ref.z);
   dayNight(ref);LX.frame(ref);
