@@ -68,7 +68,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 
 | Módulo | Buscar | Qué hace | Dependencias clave |
 |---|---|---|---|
-| Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
+| Coches | `---------- car models`, `CB` (medidas), `CBART` (dibujo), `cbGeo`, `cbFar`, `CLOD` (salto de detalle), `cpaint`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
 | Motor | `const MTR`, `mCar`, `mStep` | Rpm, marcha, turbo y retención en `c.eg`; lo usan la física y el sonido (en motos, solo el sonido) | `PHY` |
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
