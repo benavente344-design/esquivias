@@ -972,7 +972,7 @@ const DOORS=[],LISO=[[-181.8,-20.9],[-172.7,-72.5]].map(q=>WP(...q));// fachadas
 // edificios singulares con piel propia: se genera la generica (mismo consumo de azar) y se descarta; colisiones y planta se conservan
 const OWN=new Map([[769,'iglesia'],[586,'poli'],[648,'cole'],[653,'cole'],[733,'cole'],[1104,'cole'],[1682,'cole'],[1679,'ies'],[899,'salud'],[2172,'ayto'],[2419,'conv'],[1725,'toros']]),OWNS=[];
 const ownArr=()=>[cPos,cCol,RP,RU,RC,FP,FU,FCc,DOORS,KILL,NAV,...W.flatMap(w=>[w.pos,w.uv,w.col])],ownTil=()=>{const m=new Map();for(const q of WD.values())m.set(q,q.w.length);return m};
-let CLR='-';for(let bi=0;bi<D.b.length;bi++){const b=D.b[bi];CLR=RFC[bi]||'-';if(bi%25===0)await paso(bi%400?undefined:12+Math.round(bi/D.b.length*30));const own=OWN.get(bi),oa=own&&ownArr().map(a=>[a,a.length]),ot=own&&ownTil();const hh=bldg(b);if(own&&hh){for(const [a,n] of oa)a.length=n;for(const q of WD.values())q.w.length=ot.get(q)||0;OWNS.push({k:own,r:b[2][0],h:hh})}}
+let CLR='-';for(let bi=0;bi<D.b.length;bi++){const b=D.b[bi];CLR=RFC[b[4]??bi]||'-';if(bi%25===0)await paso(bi%400?undefined:12+Math.round(bi/D.b.length*30));const own=OWN.get(bi),oa=own&&ownArr().map(a=>[a,a.length]),ot=own&&ownTil();const hh=bldg(b);if(own&&hh){for(const [a,n] of oa)a.length=n;for(const q of WD.values())q.w.length=ot.get(q)||0;OWNS.push({k:own,r:b[2][0],h:hh})}}
 seed=2026659566;// el resto del pueblo (arboles, coches, gente) sigue con el mismo azar que antes de rehacer los tejados
 // vida en las cubiertas planas: la planta se cuadricula y cada celda libre lleva faldón de teja, castillete, solado, depósito, tendedero o murete medianero
 function roofLife(rings,h,ar,skirt,wall,roof,pla){const r=rings[0],N=r.length-2;let B=null;for(let i=0;i<N;i+=2){let ux=r[i+2]-r[i],uz=r[i+3]-r[i+1];const l=Math.hypot(ux,uz);if(l<3)continue;ux/=l;uz/=l;let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(let k=0;k<N;k+=2){const s=r[k]*ux+r[k+1]*uz,v=-r[k]*uz+r[k+1]*ux;a0=Math.min(a0,s);a1=Math.max(a1,s);b0=Math.min(b0,v);b1=Math.max(b1,v)}const A=(a1-a0)*(b1-b0);if(!B||A<B.A)B={A,ux,uz,a0,a1,b0,b1}}if(!B)return;
@@ -995,7 +995,7 @@ function bldg(b){
   let [floors,cls,rings]=b;const out=rings[0];if(b===D.b[2117]||b===D.b[2172]||b===D.b[836])floors=2;if(out.length<6||area(out)<1)return;if(b===D.b[1365]){for(let k=0;k<4;k++)rnd();return 16.4}// el hotel tiene modelo propio
   const ar=area(out);let h;LVF=nivel(out);nvMk();
   const ind=cls==='industrial'||ar>3000,church=cls==='church'||cls==='monastery'||cls==='chapel';
-  if(church)h=cls==='monastery'?7.6:ar<260?5:13;else if(ind)h=7+rnd()*3;else h=(floors||(ar>250?2:1+(rnd()<.45?1:0)))*3.1+.4;if(!ind&&!church&&!cls)h+=(hsh(out[0],out[1],60)-.5)*.5;if(ind&&ar<130)h=4.2+hsh(out[0],out[1],60)*1.4;if(ind)NAV.push({out,h,ar,cls,rings,lv:LVF});
+  if(church)h=cls==='monastery'?7.6:ar<260?5:13;else if(ind){h=7+rnd()*3;if(b[3])h=clamp(b[3]-.4,5.6,11)}else h=(floors||(ar>250?2:1+(rnd()<.45?1:0)))*3.1+.4;if(!ind&&!church&&!cls)h+=b[3]&&floors?clamp(b[3]-.6-h,-.3,.5):(hsh(out[0],out[1],60)-.5)*.5;if(ind&&ar<130)h=4.2+hsh(out[0],out[1],60)*1.4;if(ind)NAV.push({out,h,ar,cls,rings,lv:LVF});
   const sh=new THREE.Shape();sh.moveTo(out[0],-out[1]);for(let i=2;i<out.length;i+=2)sh.lineTo(out[i],-out[i+1]);
   for(let k=1;k<rings.length;k++){const r=rings[k],pth=new THREE.Path();pth.moveTo(r[0],-r[1]);for(let i=2;i<r.length;i+=2)pth.lineTo(r[i],-r[i+1]);sh.holes.push(pth)}
   let geo;try{geo=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false})}catch(e){return}
@@ -3871,7 +3871,7 @@ await paso(87);
 // ---------- audio ----------
 const SND={on:true,gt:[]};let AC=null;const MVOL=.72;
 function initAudio(){
-  if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})}catch(e){return}
+  if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:isMobile?.09:'interactive'})}catch(e){return}
   const sr=AC.sampleRate,gn=(v,to)=>{const g=AC.createGain();g.gain.value=v;if(to)g.connect(to);return g},fl=(ty,f,q,to)=>{const x=AC.createBiquadFilter();x.type=ty;x.frequency.value=f;x.Q.value=q;if(to)x.connect(to);return x},ws=(f,to)=>{const w=AC.createWaveShaper(),C=new Float32Array(1025);for(let i=0;i<1025;i++)C[i]=f(i/512-1);w.curve=C;if(to)w.connect(to);return w};
   const m=gn(MVOL,AC.destination);SND.master=m;
   // mezcla: el motor y los efectos llegan por caminos separados para que un golpe no hunda el motor; al final, un limitador y un tope suave (nada pasa de .8 antes del volumen general)
@@ -3985,11 +3985,13 @@ function wkRun(id,k,a,done){if(EWP.has(id))return;const J={done,job(){if(EWP.del
   EWP.set(id,J);if(!EWK){JOBS.push(J.job);return}EWK.postMessage([id,k,a]);setTimeout(()=>{if(EWP.has(id))JOBS.push(J.job)},12000)}
 let ckN=0;const cookB=(k,f,sr)=>wkRun('c'+ckN++,0,[k,sr||ESR],q=>f(bufOf(q,sr||ESR)));
 const engReq=(k,rpm)=>{const id=k+(rpm|0);if(!EBUF[id])wkRun(id,1,[ENG[k],rpm,ESR],([L,r])=>{const b=bufOf(L,ESR);b.rpm=r;EBUF[id]=b})};
-function engSet(k){if(SND.ek===k)return;if(SND.eq!==k){SND.eq=k;for(const r of ENG[k].r)engReq(k,r)}for(const r of ENG[k].r)if(!EBUF[k+(r|0)])return;const E=ENG[k],t=AC.currentTime+.02;SND.ek=k;rpmS=clamp(rpmS,E.lo,E.hi);E.r.forEach((r,i)=>{const y=SND.ly[i],b=EBUF[k+(r|0)],s=AC.createBufferSource();if(y.s)try{y.s.stop()}catch(_){}y.r=b.rpm;s.buffer=b;s.loop=true;s.playbackRate.value=rpmS/y.r;s.connect(y.g);s.start(t,0);y.s=s});
- E.eq.forEach((q,i)=>{const f=SND.pk[i];f.frequency.value=q[0];f.Q.value=q[1];f.gain.value=q[2]});
+// una fuente en marcha nunca se corta en seco: baja en centésimas mientras entra la nueva
+const sIn=(s,o,t,d)=>{const x=AC.createGain();x.gain.setValueAtTime(0,t);x.gain.linearRampToValueAtTime(1,t+d);s.connect(x).connect(o);return x},sFade=(y,d)=>{const s=y.s,x=y.x;if(!s)return;const t=AC.currentTime;try{x.gain.cancelScheduledValues(t);x.gain.setTargetAtTime(0,t,d/3);s.stop(t+d*2.5);s.onended=()=>x.disconnect()}catch(_){}};
+function engSet(k){if(SND.ek===k)return;if(SND.eq!==k){SND.eq=k;for(const r of ENG[k].r)engReq(k,r)}for(const r of ENG[k].r)if(!EBUF[k+(r|0)])return;const E=ENG[k],t=AC.currentTime+.02;SND.ek=k;rpmS=clamp(rpmS,E.lo,E.hi);E.r.forEach((r,i)=>{const y=SND.ly[i],b=EBUF[k+(r|0)],s=AC.createBufferSource();sFade(y,.05);y.r=b.rpm;s.buffer=b;s.loop=true;s.playbackRate.value=rpmS/y.r;y.s=s;y.x=sIn(s,y.g,t,.05);s.start(t,0)});
+ E.eq.forEach((q,i)=>{const f=SND.pk[i];f.frequency.setTargetAtTime(q[0],t,.03);f.Q.setTargetAtTime(q[1],t,.03);f.gain.setTargetAtTime(q[2],t,.03)});
  for(const o in ENG)if(o!==k&&o!==SND.eq)for(const r of ENG[o].r)delete EBUF[o+(r|0)]}
 const TVB=[['gas',2400],['die',1950],['scoot',4300],['naked',3900],['van',1700],['s600',2600]],tvReq=(k,q)=>wkRun('t'+k,1,[ENG[k],q,ESR,1],([L,r])=>{const b=bufOf(L,ESR);b.rpm=r;EBUF['t'+k]=b});
-const tvEng=(v,k)=>{const e=engOf(k),q=e==='trail'?'naked':e==='gti'?'gas':e;if(v.ek===q||!EBUF['t'+q])return;v.ek=q;if(v.s)try{v.s.stop()}catch(_){}v.s=SND.src(EBUF['t'+q]);v.s.connect(v.f)};
+const tvEng=(v,k)=>{const e=engOf(k),q=e==='trail'?'naked':e==='gti'?'gas':e;if(v.ek===q||!EBUF['t'+q])return;v.ek=q;sFade(v,.09);v.s=SND.src(EBUF['t'+q]);v.x=sIn(v.s,v.f,AC.currentTime,.09)};
 const DIES=new Set(['berlingo','kangoo','c4','megane']),engOf=c=>c.moto?c.car==='scooter'?'scoot':c.car==='trail'?'trail':'naked':c.gti?'gti':c.car==='seat600'?'s600':c.car==='transporter'||c.car==='master'?'van':DIES.has(c.car)?'die':'gas';
 function tone(f,d,type,vol,slide){if(!AC||!SND.on)return;try{const o=AC.createOscillator(),gn=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol||.04,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);
   if(type==='square'||type==='sawtooth'){const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=Math.min(6000,f*3.5);gn.connect(f2);f2.connect(SND.out)}else gn.connect(SND.out);o.start(t);o.stop(t+d+.02)}catch(e){}}
@@ -3999,7 +4001,7 @@ function hitBuf(i,vol,rate,lp,at){if(!AC||!SND.on||!HB[i]||vol<.004)return;const
 // conos y vallas de plástico, cajas de cartón y cubos
 const prpSnd=(k,v)=>{const q=clamp(v/50,.08,.4);noiseHit(q*.7,k===3?800:420,.12);if(k===3)hitBuf(2,q*.8,.75,2600);else hitBuf(2,q*(k===1?.6:.8),k===1?.8:1.5,k===1?1500:5000)};
 // golpe sordo con cuerpo, crujido y eco
-function noiseHit(vol,freq,d){if(!AC||!SND.on)return;if(!d)SF.mt=freq;const t=AC.currentTime,D=(d||.35)*(.85+Math.random()*.3),s=AC.createBufferSource();s.buffer=SND.noise;s.playbackRate.value=.8+Math.random()*.45;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime((freq||600)*1.7,t);f.frequency.exponentialRampToValueAtTime(Math.max(90,(freq||600)*.4),t+D);const g2=AC.createGain();g2.gain.setValueAtTime(vol*.9,t);g2.gain.exponentialRampToValueAtTime(.0001,t+D);s.connect(f).connect(g2);g2.connect(SND.out);if(vol>.2)g2.connect(SND.rev);s.start(t,Math.random());s.stop(t+D+.05);
+function noiseHit(vol,freq,d){if(!AC||!SND.on)return;if(!d)SF.mt=freq;const t=AC.currentTime,D=(d||.35)*(.85+Math.random()*.3),s=AC.createBufferSource();s.buffer=SND.noise;s.playbackRate.value=.8+Math.random()*.45;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime((freq||600)*1.7,t);f.frequency.exponentialRampToValueAtTime(Math.max(90,(freq||600)*.4),t+D);const g2=AC.createGain();g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vol*.9,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+D);s.connect(f).connect(g2);g2.connect(SND.out);if(vol>.2)g2.connect(SND.rev);s.start(t,Math.random());s.stop(t+D+.05);
   tone(95+Math.random()*25,.22,'sine',vol*.55,34)}
 function setMute(on){SND.on=on;$('snd').textContent='Sonido: '+(on?'sí':'no');if(SND.master)SND.master.gain.setTargetAtTime(on?MVOL:0,AC.currentTime,.05)}
 let rpmS=900,chirpT=4,thrP=0,popN=0,popT=0,auF=0,auT=0,sfD=false,sfC=false,bellH=-1,ldS=0,kick=0,blip=0,idW=0,flr=0,gearP=1,shP=0,jtT=1,wnd=0,bkP=0,sqJ=0;
@@ -4025,13 +4027,13 @@ function audioTick(dt,nf){
     idW+=((Math.random()-.5)*(SND.ek==='s600'?.42:E.n<3?.34:.2)-idW)*Math.min(1,dt*7);const q=clamp((rpmS-R0)/(R1-R0),0,1),rp=rpmS*(1+idW*(1-q)*(1-q)*(1-ldS*.8)),ld=ldS,co=1-ld;
     const x=clamp(Math.log(rpmS/R0)/Math.log(R1/R0)*4,0,4);for(let i=0;i<5;i++){const y=SND.ly[i],w=Math.abs(x-i);set(y.g.gain,w<1?Math.pow(Math.cos(w*1.57079),1.35):0,t,.025);y.s.playbackRate.setTargetAtTime(rp/y.r,t,.02)}
     // escape empujando o en retención, admisión y mecánica, cada uno por su lado
-    const lm=e.lim>0?.35:1;set(SND.dr.gain,ld*(.62+.42*q)*lm+kick*ld*.22,t,lm<1?.006:.022);set(SND.dc.gain,co*(.36+.1*q)*E.co/.6,t,.03);
+    const lm=e.lim>0?.72:1;set(SND.dr.gain,ld*(.62+.42*q)*lm+kick*ld*.22,t,lm<1?.014:.022);set(SND.dc.gain,co*(.36+.1*q)*E.co/.6,t,.03);
     set(SND.itg.gain,E.ig*(.08+ld*(.6+.7*q))*(camMode?.7:1),t,.03);set(SND.itf.frequency,900+ld*(1500+q*2600),t,.05);
     {const a=E.me[0]*(1-q*.4);set(SND.mg.gain,(a+(E.me[1]-a)*ld)*(.7+q*.4),t,.04)}set(SND.mf.frequency,2300+ld*2400+q*1300,t,.05);
     set(SND.inf.frequency,190+q*(c.moto?900:620),t,.05);set(SND.ing.gain,ld*cf*(.008+q*q*(E.pop>.5?.06:.03)),t,.05);
     const rv=(c.pf||0)<-.6;set(SND.wh.frequency,rv?180+Math.abs(c.pf)*95:140+spd*(e.g>2?17:26),t,.05);set(SND.whg.gain,c.moto?0:rv?clamp(-c.pf/6,0,1)*.028:clamp(spd/30,0,1)*(SND.ek==='van'||SND.ek==='s600'?.007:.0022)*(1+ld),t,.08);
     set(SND.ef.frequency,(E.lp[0]*(.62+.38*ld)+q*E.lp[1]*(.55+.45*ld)+ld*E.lp[2]*(.3+q)+kick*450)*(camMode?.75:1),t,.035);
-    set(SND.eg.gain,off?0:E.v*cf*(.155+ld*.055+q*.045+kick*.03),t,off?.02:.03);
+    set(SND.eg.gain,off?0:E.v*cf*(.155+ld*.055+q*.045+kick*.03),t,.035);
     set(SND.trg.gain,E.tb*e.b*(.3+.7*q)*.04*cf,t,.06);if(E.tb)set(SND.trf.frequency,(E.tb===1?3000:2300)+e.b*(1600+q*2200),t,.08);
     // al soltar: descarga del turbo y petardeo, solo en los que van abiertos
     if(thrP&&!thr){if(E.tb===1&&e.b>.25)for(let i=0;i<4;i++)sndBurst((.09-i*.019)*cf,'bandpass',2600-i*330+Math.random()*200,.055,1.2,i*.046+Math.random()*.01);if(E.pop&&q>.42&&Math.random()<E.pop){popN=2+(Math.random()*4|0);popT=.09}}thrP=thr;
@@ -4039,8 +4041,8 @@ function audioTick(dt,nf){
     if(popN>0&&(popT-=dt)<=0){popN--;popT=.05+Math.random()*.11;const v=(.07+Math.random()*.11)*(E.pop<1?.75:1)*cf;sndBurst(v*1.5,'bandpass',380+Math.random()*620,.05,.8);sndBurst(v*.35,'highpass',2400,.018,.6);tone(140+Math.random()*70,.06,'sine',v*.7,60)}
     // neumáticos: chillan según lo que resbalan; en adoquín a golpes, en mojado sisean y en tierra escarban
     const slip=Math.abs(c.lat||0),pfw=c.pf||0,brk=K.down&&pfw>9,abs=brk&&!K.hb&&!c.moto,lock=brk||K.hb&&!c.wly&&spd>5;let skid=air?0:clamp(clamp((slip-2.6)/8.5,0,1)+(lock?.28:0),0,1)*clamp(spd/6,0,1);if(c.bo)skid=.75;else if(!air&&thr&&(c.lnT||0)>0&&c.lnT<.75&&spd<9)skid=Math.max(skid,.4);
-    sqJ+=((Math.random()-.5)*.5-sqJ)*Math.min(1,dt*5);const md=(sfC?.7+.6*Math.random():1)*(abs?(time*13)%1<.55?1.1:.45:1);
-    set(SND.tg.gain,sfD||skid<.02?0:Math.pow(skid,1.25)*.135*(1-.75*wet)*md,t,abs||sfC?.014:.045);set(SND.tf.frequency,1000+skid*520+spd*6,t,.08);if(SND.sq)set(SND.sq.playbackRate,(c.moto?1.15:SND.ek==='van'?.72:SND.ek==='s600'?1.02:.86)+skid*.14+Math.min(.12,spd*.003)+sqJ*.2,t,.08);
+    sqJ+=((Math.random()-.5)*.5-sqJ)*Math.min(1,dt*5);const md=(sfC?.88+.24*Math.random():1)*(abs?.92+.16*Math.sin(time*75):1);
+    set(SND.tg.gain,sfD||skid<.02?0:Math.pow(skid,1.25)*.135*(1-.75*wet)*md,t,abs||sfC?.03:.045);set(SND.tf.frequency,1000+skid*520+spd*6,t,.08);if(SND.sq)set(SND.sq.playbackRate,(c.moto?1.15:SND.ek==='van'?.72:SND.ek==='s600'?1.02:.86)+skid*.14+Math.min(.12,spd*.003)+sqJ*.2,t,.08);
     // rodadura por suelo y velocidad
     const ro=air?0:clamp(spd/30,0,1);set(SND.gv.gain,sfD?ro*.3+skid*.2:0,t,.08);set(SND.gvf.frequency,1500+spd*45,t,.1);set(SND.rg.gain,ro*(sfD?.34:sfC?.26:.17),t,.12);set(SND.rmg.gain,sfD?0:ro*(sfC?.034:.05)*(1+wet*.5)*cf,t,.12);set(SND.rmf.frequency,520+spd*14,t,.15);
     set(SND.cbg.gain,sfC&&!air?clamp(spd/9,0,1)*(.1+.1*ro)*(c.moto?.8:1):0,t,.09);if(sfC&&SND.cbs)set(SND.cbs.playbackRate,clamp(.45+spd*.055,.45,1.9),t,.12);
@@ -4061,8 +4063,8 @@ let carT=0;const NRC=[null,null,null],NRD=[0,0,0];
 function soundCars(t,c,set){
   const r=c||P,sld=c&&!c.moto?.5:1,D=Math.max(.02,t-carT),wet=wetNow();carT=t;camR.setFromMatrixColumn(camera.matrixWorld,0);
   let pd=1e9,pc=null;NRC[0]=NRC[1]=NRC[2]=null;for(const k of cars){if(k===c)continue;const d=Math.hypot(k.x-r.x,k.z-r.z);if(k.type==='police'&&wanted>0&&d<pd){pd=d;pc=k}if(d>=60||k.type!=='npc'&&k.type!=='police'&&k.type!=='racer')continue;let q=k,e=d;for(let i=0;i<3;i++)if(!NRC[i]||e<NRD[i]){const a=NRC[i],b=NRD[i];NRC[i]=q;NRD[i]=e;q=a;e=b;if(!q)break}}
-  for(const v of SND.tv)if(v.c&&!NRC.includes(v.c))v.c=null;for(const k of NRC){if(!k)continue;let h=null,f=null;for(const v of SND.tv){if(v.c===k)h=v;else if(!v.c&&!f)f=v}if(!h&&f){f.c=k;f.d=0;f.vr=0;f.g0=1;f.sp=Math.hypot(k.vx||0,k.vz||0)}}
-  for(const v of SND.tv){const k=v.c;if(k)tvEng(v,k);if(!k||!v.s){set(v.g.gain,0,t,.12);set(v.wg.gain,0,t,.12);continue}const dx=k.x-r.x,dz=k.z-r.z,d=Math.hypot(dx,dz)||1,s=Math.hypot(k.vx||0,k.vz||0);v.vr+=((v.d?clamp((d-v.d)/D,-45,45):0)-v.vr)*.6;v.d=d;
+  for(const v of SND.tv)if(v.c&&!NRC.includes(v.c)){v.c=null;v.hd=t+.4}for(const k of NRC){if(!k)continue;let h=null,f=null;for(const v of SND.tv){if(v.c===k)h=v;else if(!v.c&&!f&&!(v.hd>t))f=v}if(!h&&f){f.c=k;f.d=0;f.vr=0;f.g0=1;f.sp=Math.hypot(k.vx||0,k.vz||0)}}
+  for(const v of SND.tv){const k=v.c;if(k)tvEng(v,k);if(!k||!v.s){set(v.g.gain,0,t,.09);set(v.wg.gain,0,t,.12);continue}const dx=k.x-r.x,dz=k.z-r.z,d=Math.hypot(dx,dz)||1,s=Math.hypot(k.vx||0,k.vz||0);v.vr+=((v.d?clamp((d-v.d)/D,-45,45):0)-v.vr)*.6;v.d=d;
     const ac=clamp((s-v.sp)/D/2.5,-1,1);v.sp=s;v.ac+=(ac-v.ac)*.3;const dp=clamp(343/(343+v.vr*1.7),.8,1.3),fd=clamp((60-d)/14,0,1),far=1/(1+d*.028),gas=Math.max(0,v.ac),o=mCar(k),M=o.D,V=o.V;
     let x;if(M.cvt)x=s<.6?M.id/M.cut:.36+.4*Math.min(1,s/o.mx)+gas*.1;else{const u=.36+.22*gas;while(v.g0<M.n&&s/V[v.g0]>u)v.g0++;while(v.g0>1&&s/V[v.g0-1]<u*.72)v.g0--;x=Math.max(M.id/M.cut,s/V[v.g0]+(s<4&&gas>.2?.12:0))}
     const rp=x*M.cut/v.s.buffer.rpm;set(v.s.playbackRate,clamp(rp,.3,2)*dp,t,.09);set(v.wf.frequency,(640+s*34)*dp*(.55+.45*far),t,.09);set(v.wg.gain,clamp((s-3)/18,0,1)*(.15+wet*.18)*sld/(1+d*d*.018)*fd,t,.08);
@@ -4109,7 +4111,7 @@ $('snd').addEventListener('click',()=>{initAudio();setMute(!SND.on)});
 
 // ---------- sound: extras (frenazo, choque, pasos, caja, silencio al ocultar) ----------
 const SF={brk:false,dmg:0,car:null,stepK:0,cd:0};
-function sndBurst(vol,type,f,d,q,at){if(!AC||!SND.on||!SND.white)return;const t=AC.currentTime+(at||0),s=AC.createBufferSource();s.buffer=SND.white;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(SND.out);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
+function sndBurst(vol,type,f,d,q,at){if(!AC||!SND.on||!SND.white)return;const t=AC.currentTime+(at||0),s=AC.createBufferSource();s.buffer=SND.white;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.003+d);s.connect(fl).connect(g).connect(SND.out);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
 // choque: chapa doble contra otro coche, chapa y cascote contra una pared y, si es fuerte, cristales
 function crashClank(k){if(!AC||!SND.on)return;const wall=SF.mt===700;SF.mt=0;tone(135,.2,'sine',.16*k,48);hitBuf(0,(wall?.5:.62)*k,1.25-k*.45,1500+k*6500);
   if(wall)hitBuf(2,.55*k,1.05-k*.35,1800+k*3000,.01);else{hitBuf(0,.3*k,1.5-k*.4,7000,.07+Math.random()*.05);hitBuf(2,.14*k,1.5,5000,.03)}
@@ -4170,7 +4172,7 @@ function rGt(f,t,d,v,eco){const s=AC.createBufferSource(),g=AC.createGain();s.bu
 function rRas(ch,t,d,v,up){const n=[ch[0]-12,ch[2]-12,ch[0],ch[1],ch[2],ch[0]+12];(up?n.slice(2).reverse():n).forEach((m,i)=>rGt(mtof(m),t+i*.009,d,v*(.8+rr2()*.3)))}
 function rKick(t,v){const o=AC.createOscillator(),gn=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(43,t+.12);gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.0004,t+.3);o.connect(gn).connect(RADIO.bus);o.start(t);o.stop(t+.32)}
 function rNz(t,v,d,type,f,q){const s=AC.createBufferSource();s.buffer=SND.white;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||.7;const gn=AC.createGain();
-  gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.0004,t+d);s.connect(fl).connect(gn).connect(RADIO.bus);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.002);gn.gain.exponentialRampToValueAtTime(.0004,t+d);s.connect(fl).connect(gn).connect(RADIO.bus);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
 function motif(si,k){if(RADIO.motK===si*1000+k)return RADIO.mot;rs=si*7919+k*104729+11;const n=[];let p=2+Math.floor(rr2()*3);
   for(let i=0;i<16;i++){if(rr2()<(i%4===0?.8:.45)){p=clamp(p+Math.floor(rr2()*5)-2,0,6);n.push(p)}else n.push(-1)}
   for(let i=0;i<4;i++)n[8+i]=n[i];RADIO.motK=si*1000+k;return RADIO.mot=n}
