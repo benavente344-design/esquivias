@@ -34,7 +34,7 @@ MAP.md          este mapa
 graphify-out/   grafo generado; puede estar desfasado, no editar a mano
 ```
 
-`data.json`: `names` · `roads` [tipo, nombre, puntos] · `b` edificios [plantas, tipo, anillos] · `land` [uso, anillos] · `pois` [nombre, x, z] · `shops` [nombre, x, z, tipo] · `k` escala · `z` zonas que no encogen [x, z, radio, dx, dz]
+`data.json`: `names` · `roads` [tipo, nombre, puntos] · `b` edificios [plantas, tipo, anillos] · `land` [uso, anillos] · `pois` [nombre, x, z] · `shops` [nombre, x, z, tipo, estilo del rótulo] · `k` escala · `z` zonas que no encogen [x, z, radio, dx, dz]
 
 ## 3. Módulos
 
@@ -60,7 +60,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Gasolineras y supermercados | `---------- gasolineras y supermercados` | Ballenoil, Repsol, Ahorramas, Dia | `POI`, `SHOPS` |
 | Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
-| Tiendas y bares | `---------- real shops`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
+| Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
 | Solares | `---------- solares del pueblo` | Huertos, obras y aparcamientos | Rejilla de calles |
 | Colisiones | `---------- collision`, `function collide` | Choque contra muros | `grid` |
 
