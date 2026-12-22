@@ -1394,10 +1394,10 @@ const vkey=(x,z)=>Math.round(x*2)+','+Math.round(z*2);
 {const cnt=new Map();
  for(const [c,,p] of D.roads){if(!DRV.has(c))continue;for(let i=0;i<p.length;i+=2){const k=vkey(p[i],p[i+1]);cnt.set(k,(cnt.get(k)||0)+(i===0||i===p.length-2?2:1))}}
  const node=(x,z)=>{const k=vkey(x,z);if(!nIdx.has(k)){nIdx.set(k,nodes.length);nodes.push({x,z,adj:[]})}return nIdx.get(k)};
- for(const [c,ni,p] of D.roads){if(!DRV.has(c))continue;let st=0;
+ for(const [c,ni,p,ow=0] of D.roads){if(!DRV.has(c))continue;let st=0;
    for(let i=2;i<p.length;i+=2){if(i===p.length-2||cnt.get(vkey(p[i],p[i+1]))>=2){
      const pts=p.slice(st,i+2),cum=[0];for(let j=2;j<pts.length;j+=2)cum.push(cum[cum.length-1]+Math.hypot(pts[j]-pts[j-2],pts[j+1]-pts[j-1]));
-     const len=cum[cum.length-1];if(len>.5){const a=node(pts[0],pts[1]),b=node(pts[pts.length-2],pts[pts.length-1]);const e={pts,cum,len,w:WID[c]||6,a,b,ni};edges.push(e);nodes[a].adj.push({e,dir:1});nodes[b].adj.push({e,dir:-1})}
+     const len=cum[cum.length-1];if(len>.5){const a=node(pts[0],pts[1]),b=node(pts[pts.length-2],pts[pts.length-1]);const e={pts,cum,len,w:WID[c]||6,a,b,ni,ow};edges.push(e);nodes[a].adj.push({e,dir:1});nodes[b].adj.push({e,dir:-1})}
      st=i}}}
 }
 function pointOn(e,s,dir,off){
@@ -1407,7 +1407,11 @@ function pointOn(e,s,dir,off){
   let tx=(x2-x1)/sl,tz=(z2-z1)/sl;if(dir<0){tx=-tx;tz=-tz}
   return{x:x1+(x2-x1)*t-tz*off,z:z1+(z2-z1)*t+tx*off,tx,tz};
 }
-const nextE=(nd,prev)=>{const o=nodes[nd].adj.filter(a=>a.e!==prev);return o.length?pick(o):nodes[nd].adj[0]};
+// sentidos reales: e.ow 1/-1 = sentido único a favor/en contra del trazado, 0 = doble. _dx marca por dónde no se puede salir
+const pasa=(e,d)=>!(e.ow*d<0);
+{const out=(e,d)=>nodes[d>0?e.b:e.a].adj.some(k=>pasa(k.e,k.dir)&&(k.e!==e||!e.ow)&&!(k.dir>0?k.e._d1:k.e._d2));for(let ch=1,n=0;ch&&n<60;n++){ch=0;for(const e of edges)for(const d of [1,-1]){const k=d>0?'_d1':'_d2';if(!e[k]&&pasa(e,d)&&!out(e,d)){e[k]=1;ch=1}}}}
+const nextE=(nd,prev)=>{const A=nodes[nd].adj,ok=A.filter(a=>a.e!==prev&&pasa(a.e,a.dir)),o=ok.filter(a=>!(a.dir>0?a.e._d1:a.e._d2));if(o.length)return pick(o);const u=A.find(a=>a.e===prev&&pasa(a.e,a.dir));return u||(ok.length?pick(ok):A.find(a=>a.e!==prev)||A[0])};
+const dirOw=(e,d)=>e.ow||(e._d1?-1:e._d2?1:d);
 const nearestNode=(x,z)=>{let b=0,bd=1e18;for(let i=0;i<nodes.length;i++){const d=(nodes[i].x-x)**2+(nodes[i].z-z)**2;if(d<bd&&nodes[i].adj.length){bd=d;b=i}}return b};
 await paso(61);
 // ---------- calzada: aceras/bordillos/arcenes, marcas viales, pasos de cebra, señales, placas, tapas y mobiliario ----------
@@ -1489,18 +1493,19 @@ await paso(61);
  const EG=new Map();for(const e of edges)if(e.w>=5)for(let i=0;i+3<e.pts.length;i+=2){const a=e.pts[i],b=e.pts[i+1],c=e.pts[i+2],d=e.pts[i+3],h=e.w/2,s=[a,b,c,d,h,e];for(let u=Math.floor((Math.min(a,c)-h)/CS);u<=Math.floor((Math.max(a,c)+h)/CS);u++)for(let v=Math.floor((Math.min(b,d)-h)/CS);v<=Math.floor((Math.max(b,d)+h)/CS);v++)addCell(EG,cellKey(u,v),s)}
  const sigue=(e,o)=>(nodes[e.a].adj.length===2&&(o.a===e.a||o.b===e.a))||(nodes[e.b].adj.length===2&&(o.a===e.b||o.b===e.b)),enCalz=(e,x,z,m)=>{const l=EG.get(cellKey(Math.floor(x/CS),Math.floor(z/CS)));if(l)for(const s of l){if(s[5]===e)continue;const dx=s[2]-s[0],dz=s[3]-s[1],L=dx*dx+dz*dz||1,u=((x-s[0])*dx+(z-s[1])*dz)/L;if(u<-.02||u>1.02)continue;if(Math.abs((x-s[0])*dz-(z-s[1])*dx)/Math.sqrt(L)<s[4]-m&&!sigue(e,s[5]))return true}return false};
  // ---- atlas de señales: fila 0 frentes, fila 1 reversos ----
- const SC=document.createElement('canvas');SC.width=1024;SC.height=256;const x=SC.getContext('2d');
+ const SC=document.createElement('canvas');SC.width=1152;SC.height=256;const x=SC.getContext('2d');
  const oct=(cx,cy,r)=>{x.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath()};
  const tri=(cx,cy,r,dn)=>{x.beginPath();for(let i=0;i<3;i++){const a=(dn?Math.PI/2:-Math.PI/2)+i*2.0944;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*1.0)}x.closePath()};
  const circ=(cx,cy,r)=>{x.beginPath();x.arc(cx,cy,r,0,7)};
- const shape=(i,cx,cy,k)=>{if(i===0)oct(cx,cy,62-k);else if(i===1)tri(cx,cy+(k?0:-22)+22-20,74-k*1.6,1);else if(i===4){const r=10,a=6+k,b=122-k;x.beginPath();x.moveTo(cx-64+a+r,cy-64+a);x.arcTo(cx-64+b,cy-64+a,cx-64+b,cy-64+b,r);x.arcTo(cx-64+b,cy-64+b,cx-64+a,cy-64+b,r);x.arcTo(cx-64+a,cy-64+b,cx-64+a,cy-64+a,r);x.arcTo(cx-64+a,cy-64+a,cx-64+b,cy-64+a,r);x.closePath()}else circ(cx,cy,62-k)};
+ const shape=(i,cx,cy,k)=>{if(i===0)oct(cx,cy,62-k);else if(i===1)tri(cx,cy+(k?0:-22)+22-20,74-k*1.6,1);else if(i===4||i===8){const r=10,a=6+k,b=122-k;x.beginPath();x.moveTo(cx-64+a+r,cy-64+a);x.arcTo(cx-64+b,cy-64+a,cx-64+b,cy-64+b,r);x.arcTo(cx-64+b,cy-64+b,cx-64+a,cy-64+b,r);x.arcTo(cx-64+a,cy-64+b,cx-64+a,cy-64+a,r);x.arcTo(cx-64+a,cy-64+a,cx-64+b,cy-64+a,r);x.closePath()}else circ(cx,cy,62-k)};
  const RED='#c4161c',BLU='#1f5fae';x.textAlign='center';x.textBaseline='middle';
- for(let i=0;i<8;i++){const cx=i*128+64,cy=64;
+ for(let i=0;i<9;i++){const cx=i*128+64,cy=64;
   if(i===0){shape(0,cx,cy,0);x.fillStyle='#f4f4f2';x.fill();shape(0,cx,cy,6);x.fillStyle=RED;x.fill();x.fillStyle='#fff';x.font='900 35px Arial,sans-serif';x.fillText('STOP',cx,cy+2)}
   else if(i===1){tri(cx,cy-18,74,1);x.fillStyle=RED;x.fill();tri(cx,cy-18,50,1);x.fillStyle='#f6f6f4';x.fill()}
   else if(i===2||i===3){circ(cx,cy,62);x.fillStyle=RED;x.fill();circ(cx,cy,48);x.fillStyle='#f6f6f4';x.fill();x.fillStyle='#111';x.font='900 50px Arial,sans-serif';x.fillText(i===2?'30':'50',cx,cy+3)}
   else if(i===4){shape(4,cx,cy,0);x.fillStyle='#f4f4f2';x.fill();shape(4,cx,cy,5);x.fillStyle=BLU;x.fill();tri(cx,cy+8,44,0);x.fillStyle='#f6f6f4';x.fill();
    x.fillStyle='#111';for(let k=0;k<4;k++)x.fillRect(cx-30+k*16,cy+26,9,5);x.beginPath();x.arc(cx+2,cy-10,5,0,7);x.fill();x.lineWidth=5;x.lineCap='round';x.strokeStyle='#111';x.beginPath();x.moveTo(cx+1,cy-3);x.lineTo(cx-2,cy+10);x.lineTo(cx-9,cy+22);x.moveTo(cx-2,cy+10);x.lineTo(cx+7,cy+21);x.moveTo(cx+1,cy-1);x.lineTo(cx-8,cy+6);x.moveTo(cx+1,cy-1);x.lineTo(cx+9,cy+7);x.stroke()}
+  else if(i===8){shape(4,cx,cy,0);x.fillStyle='#f4f4f2';x.fill();shape(4,cx,cy,5);x.fillStyle=BLU;x.fill();x.fillStyle='#f6f6f4';x.fillRect(cx-9,cy-14,18,58);x.beginPath();x.moveTo(cx,cy-48);x.lineTo(cx+32,cy-10);x.lineTo(cx-32,cy-10);x.closePath();x.fill()}
   else if(i===5){circ(cx,cy,62);x.fillStyle=RED;x.fill();circ(cx,cy,50);x.fillStyle=BLU;x.fill();x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.fillStyle=RED;x.fillRect(-56,-6,112,12);x.restore()}
   else if(i===6){circ(cx,cy,62);x.fillStyle='#f4f4f2';x.fill();circ(cx,cy,58);x.fillStyle=BLU;x.fill();x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=9;
    for(let k=0;k<3;k++){const a0=k*2.0944-.35,a1=a0-1.35;x.beginPath();x.arc(cx,cy,32,a1,a0);x.stroke();const hx=cx+Math.cos(a1)*32,hy=cy+Math.sin(a1)*32,tx=Math.sin(a1),ty=-Math.cos(a1);x.beginPath();x.moveTo(hx+Math.cos(a1)*12,hy+Math.sin(a1)*12);x.lineTo(hx-Math.cos(a1)*12,hy-Math.sin(a1)*12);x.lineTo(hx+tx*16,hy+ty*16);x.closePath();x.fill()}}
@@ -1522,15 +1527,16 @@ await paso(61);
    const at=(s,o)=>{const q=pointOn(e,s,ad.dir,0);return{x:q.x+q.tz*o,z:q.z-q.tx*o,tx:q.tx,tz:q.tz}};// o>0: derecha de quien llega al cruce
    const far=pointOn(e,e.len,ad.dir,0),inRing=rb&&Math.hypot(far.x-rb.x,far.z-rb.z)<rb.r+5;if(inRing)continue;
    let ty=-1;if(rb)ty=1;else if(e.w<maxW)ty=e.w<maxW-1.5?0:1;else if(e.len>90&&RC()<.45)ty=e.w>=10?3:2;
+   const sale=e.ow*ad.dir>0,entra=e.ow*ad.dir<0;if(sale)ty=-1;// sale: por aquí solo se aleja uno del cruce; entra: solo se llega
    const hw=e.w/2-.35,zc=Math.max(5.5,jwn+1.6),zp=at(zc,0),zeb=!rb&&dpm<700&&e.w>=6&&e.len>=20&&clr(zp.x,zp.z,e.w/2+1.6,nd)&&!ZC.some(q=>(q[0]-zp.x)**2+(q[1]-zp.z)**2<64),sl=zeb?zc+2.4:Math.max(jwn+.4,4.2);if(sl+4>e.len)continue;
    let trim=jwn;
    if(zeb){ZC.push([zp.x,zp.z]);for(let o=-hw+.3;o<=hw-.25;o+=1){const c=at(zc,o);dq(c.x,c.z,-c.tx,-c.tz,1.5,.25,PT,.092)}trim=zc+1.7;
     for(const sd of [-1,1]){const c=at(zc,sd*(e.w/2+.72));if(!insideB(c.x,c.z)&&urbanAt(c.x,c.z))dq(c.x,c.z,-c.tx,-c.tz,1.5,.78,AT(3,1),.07)}}
    if(ty===0||ty===1){const lw=e.w<7?Math.min(1.1,hw/2-.1):Math.min(1.25,hw/2-.1);
-    if(ty===0){const c=at(sl,hw/2);if(clr(c.x,c.z,.5,nd))dq(c.x,c.z,-c.tx,-c.tz,.2,hw/2,PT,.094);const q=at(sl+2.6,hw/2);if(e.len>sl+6&&clr(q.x,q.z,2,nd))dq(q.x,q.z,-q.tx,-q.tz,1.2,lw,AT(0,1,2),.095)}
-    else{for(let o=.15;o<hw-.3;o+=.9){const c=at(sl,o+.3);if(clr(c.x,c.z,.5,nd))dq(c.x,c.z,-c.tx,-c.tz,.2,.3,PT,.094)}const q=at(sl+2.9,hw/2);if(e.len>sl+6&&clr(q.x,q.z,2,nd))dq(q.x,q.z,-q.tx,-q.tz,1.6,Math.min(.62,lw*.6),AT(6,0),.095)}
+    if(ty===0){const c=at(sl,entra?0:hw/2);if(clr(c.x,c.z,.5,nd))dq(c.x,c.z,-c.tx,-c.tz,.2,entra?hw:hw/2,PT,.094);const q=at(sl+2.6,entra?0:hw/2);if(e.len>sl+6&&clr(q.x,q.z,2,nd))dq(q.x,q.z,-q.tx,-q.tz,1.2,lw,AT(0,1,2),.095)}
+    else{for(let o=entra?-hw+.1:.15;o<hw-.3;o+=.9){const c=at(sl,o+.3);if(clr(c.x,c.z,.5,nd))dq(c.x,c.z,-c.tx,-c.tz,.2,.3,PT,.094)}const q=at(sl+2.9,entra?0:hw/2);if(e.len>sl+6&&clr(q.x,q.z,2,nd))dq(q.x,q.z,-q.tx,-q.tz,1.6,Math.min(.62,lw*.6),AT(6,0),.095)}
     trim=Math.max(trim,sl+.2)}
-   if(e.w>=9.9&&!rb&&e.len>sl+28){const h0=Math.atan2(-pointOn(e,1,ad.dir,0).tz,-pointOn(e,1,ad.dir,0).tx);let S2=0,Lt=0,Rt=0;
+   if(e.w>=9.9&&!rb&&!sale&&e.len>sl+28){const h0=Math.atan2(-pointOn(e,1,ad.dir,0).tz,-pointOn(e,1,ad.dir,0).tx);let S2=0,Lt=0,Rt=0;
     for(const o2 of nd.adj){if(o2===ad)continue;const q=pointOn(o2.e,Math.min(6,o2.e.len),o2.dir,0);let r=Math.atan2(q.z-nd.z,q.x-nd.x)-h0;r=Math.atan2(Math.sin(r),Math.cos(r));if(Math.abs(r)<.55)S2=1;else if(r>0)Rt=1;else Lt=1}
     const k=S2&&Lt&&Rt?-1:S2&&Rt?4:S2&&Lt?3:Lt&&Rt?5:S2?0:Lt?1:Rt?2:-1;if(k>=0){const q=at(sl+11,hw/2);if(clr(q.x,q.z,3,nd))dq(q.x,q.z,-q.tx,-q.tz,2.5,.58,AT(k,0),.095)}}
    if(ad.dir===1)e._t0=Math.max(e._t0,trim);else e._t1=Math.max(e._t1,trim);
@@ -1540,7 +1546,9 @@ await paso(61);
    const ss=ty===4?zc:sl+.9,q=at(ss,e.w/2+.9);let sx=q.x,sz=q.z;if(insideB(sx,sz)){const q2=at(ss,e.w/2+.45);sx=q2.x;sz=q2.z}
    const okS=!insideB(sx,sz);const hasName=e.ni!=null&&e.ni>=0&&D.names[e.ni];let plq=null;
    if(hasName){const rx=q.tz,rz=-q.tx,A=at(Math.max(sl,6)+1.2,e.w/2+2.2),wl=wallFor(A.x,A.z,q.tx,q.tz,rx,rz);if(wl)plq={c:[wl[0]+wl[2]*.07,wl[1]+wl[3]*.07],n:[wl[2],wl[3]],y:3.05,two:false,ni:e.ni}}
-   if(e.w<=5.4&&maxW>=8&&RC()<.4){const q3=at(sl+.9,-(e.w/2+.9));if(!insideB(q3.x,q3.z)){SG.push([q3.x,q3.z,-q3.tx,-q3.tz,7,2.2]);POLES.push([q3.x,q3.z,2.62])}}
+   RC();if(e.ow&&!rb){const k=entra?7:8;// dirección prohibida a los dos lados de la boca, sentido único a la derecha de quien entra; flechas en la calzada
+    for(const sd of entra&&e.w>=6?[-1,1]:[-1]){let q3=at(sl+.9,sd*(e.w/2+.9));if(insideB(q3.x,q3.z))q3=at(sl+.9,sd*(e.w/2+.4));if(insideB(q3.x,q3.z)||sd>0&&ty>=0)continue;SG.push([q3.x,q3.z,-q3.tx,-q3.tz,k,2.2]);POLES.push([q3.x,q3.z,2.62])}
+    if(e.w<9.9&&e.len>sl+16){const q=at(sl+8.5,0),d=sale?1:-1;if(clr(q.x,q.z,2,nd))dq(q.x,q.z,q.tx*d,q.tz*d,2.4,.62,AT(0,0),.095)}}
    if(okS&&(ty>=0||hasName&&!plq)){let ph=2.62;if(ty>=0){SG.push([sx,sz,q.tx,q.tz,ty,2.2]);if(rb)SG.push([sx,sz,q.tx,q.tz,6,1.42])}
     if(hasName&&!plq){plq={c:[sx,sz],n:[-q.tz,q.tx],y:ty>=0?3.05:2.5,two:true,ni:e.ni,tx:q.tx,tz:q.tz};ph=ty>=0?3.25:2.68}
     POLES.push([sx,sz,ph])}
@@ -1608,9 +1616,9 @@ await paso(61);
   for(let i=POLES.length-1;i>=0;i--)if(qt.has(POLES[i][0].toFixed(1)+','+POLES[i][1].toFixed(1)))POLES.splice(i,1);window.__sgq=qt.size;
   // postes de placa de calle que caen en otra calzada: fuera poste y placa
   let nq=0;for(let i=PLQ.length-1;i>=0;i--)if(PLQ[i].two&&cz(PLQ[i].c[0],PLQ[i].c[1])){const a=PLQ[i].c;PLQ.splice(i,1);nq++;for(let k=POLES.length-1;k>=0;k--)if(Math.abs(POLES[k][0]-a[0])+Math.abs(POLES[k][1]-a[1])<.05)POLES.splice(k,1)}window.__plqq=nq}
- {const P=[],N=[],UV=[],SZ=[.8,.92,.7,.7,.7,.7,.7,.7];
+ {const P=[],N=[],UV=[],SZ=[.8,.92,.7,.7,.7,.7,.7,.7,.7];
   const vq=(cx,cy,cz,nx,nz,ux,uz,hwid,hh,u0,v0,u1,v1)=>{const C=[[cx-ux*hwid,cy-hh,cz-uz*hwid,u0,v0],[cx+ux*hwid,cy-hh,cz+uz*hwid,u1,v0],[cx+ux*hwid,cy+hh,cz+uz*hwid,u1,v1],[cx-ux*hwid,cy+hh,cz-uz*hwid,u0,v1]];for(const k of [0,1,2,0,2,3]){P.push(C[k][0],C[k][1],C[k][2]);N.push(nx,0,nz);UV.push(C[k][3],C[k][4])}};
-  for(const [sx,sz,nx,nz,ty,y] of SG){const s=SZ[ty]/2,cx=sx+nx*.055,cz=sz+nz*.055;vq(cx,y,cz,nx,nz,nz,-nx,s,s,ty/8,.5,(ty+1)/8,1);vq(cx-nx*.014,y,cz-nz*.014,-nx,-nz,-nz,nx,s,s,ty/8,0,(ty+1)/8,.5)}
+  for(const [sx,sz,nx,nz,ty,y] of SG){const s=SZ[ty]/2,cx=sx+nx*.055,cz=sz+nz*.055;vq(cx,y,cz,nx,nz,nz,-nx,s,s,ty/9,.5,(ty+1)/9,1);vq(cx-nx*.014,y,cz-nz*.014,-nx,-nz,-nz,nx,s,s,ty/9,0,(ty+1)/9,.5)}
   if(P.length){const gs=new THREE.BufferGeometry();gs.setAttribute('position',new THREE.Float32BufferAttribute(P,3));gs.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));gs.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));const ms=new THREE.Mesh(gs,smat);ms.castShadow=true;ms.receiveShadow=true;scene.add(ms)}
   const pg=new THREE.CylinderGeometry(.038,.038,1,6);pg.translate(0,.5,0);const pi=new THREE.InstancedMesh(pg,mat('#a2a8ae'),Math.max(1,POLES.length)),o=new THREE.Object3D();pi.count=POLES.length;
   POLES.forEach((q,i)=>{o.position.set(q[0],0,q[1]);o.scale.set(1,q[2],1);o.updateMatrix();pi.setMatrixAt(i,o.matrix)});pi.castShadow=true;scene.add(pi);
@@ -3553,7 +3561,7 @@ function pedTouch(p,dt){const x0=p.x,z0=p.z;for(let ci=0;ci<cars.length;ci++){if
 const TRQ={t:50+Math.random()*40,n:0};window.__trq=TRQ;TRQ.f=(...a)=>trafQueue(...a);TRQ.c=(...a)=>hCands(...a);TRQ.v=(...a)=>pedInView(...a);
 const eOut=e=>{if(e.out===undefined){const m=pointOn(e,e.len/2,1,0),pm=POI['Plaza Mayor'];e.out=e.w>=10&&Math.hypot(m.x-pm.x,m.z-pm.z)>560*MK}return e.out};
 function trafPut(c,e,dir,s,v){const off=npcLane(e),q=pointOn(e,s,dir,off);c.e=e;c.dir=dir;c.s=s;c.off=off;c.x=q.x;c.z=q.z;c.a=Math.atan2(q.tz,q.tx);c.v=v;c.nx=c.pe=null;c.ng=0;c.block=c.ghost=c.hitT=c.wt=c.go=c.kT=c.kB=c.slT=0;c.ind=c.indT=0;c.steer=0;c.wl=null;golpeFix(c)}
-function trafQueue(far,L){const rf=P.car||P,vis=(x,z)=>(x-rf.x)**2+(z-rf.z)**2<140*140&&pedInView(x,z),O=L.filter(q=>q.e.w>=10&&q.e.len>42&&!vis(q.x,q.z));if(!O.length||far.length<3)return false;const sp=pick2(O),e=sp.e,dir=Math.random()<.5?1:-1,m=Math.min(far.length,((e.len-12)/9)|0,3+(Math.random()*4|0)),s0=clamp(dir>0?sp.s:e.len-sp.s,m*9+4,e.len-6);
+function trafQueue(far,L){const rf=P.car||P,vis=(x,z)=>(x-rf.x)**2+(z-rf.z)**2<140*140&&pedInView(x,z),O=L.filter(q=>q.e.w>=10&&q.e.len>42&&!vis(q.x,q.z));if(!O.length||far.length<3)return false;const sp=pick2(O),e=sp.e,dir=dirOw(e,Math.random()<.5?1:-1),m=Math.min(far.length,((e.len-12)/9)|0,3+(Math.random()*4|0)),s0=clamp(dir>0?sp.s:e.len-sp.s,m*9+4,e.len-6);
   if(s0-m*9<2)return false;const S=[];for(let i=0;i<m;i++){const q=pointOn(e,s0-i*9,dir,npcLane(e));if(vis(q.x,q.z)||insideB(q.x,q.z)||cars.some(o=>(o.x-q.x)**2+(o.z-q.z)**2<100))return false;S.push(s0-i*9)}
   S.forEach((s,i)=>{const c=far.pop();trafPut(c,e,dir,s,3.5);if(!i)c.slT=22+Math.random()*22});TRQ.n++;return true}
 const pick2=a=>a[(Math.random()*a.length)|0];
@@ -3561,7 +3569,7 @@ function trafReloc(ref){let n=0;const far=[];for(const c of cars)if(c.type==='np
   const pm=POI['Plaza Mayor'],inT=(ref.x-pm.x)**2+(ref.z-pm.z)**2<(560*MK)**2,nt=hour<6.5||hour>23?.4:hour>22?.7:1,L=hCands(ref,85,170);if(!L.length||!far.length)return;
   if((TRQ.t-=.5)<=0)TRQ.t=nt>.9&&trafQueue(far,L)?80+Math.random()*90:6;
   let k=Math.min(2,Math.round((inT?(isMobile?5:8):(isMobile?11:16))*nt)-n);if(k<=0||!far.length)return;
-  for(let t=0;t<14&&k>0&&far.length;t++){const sp=L[(Math.random()*L.length)|0];if(sp.e.w<5||t<9&&!inT&&sp.e.w<10||pedInView(sp.x,sp.z)&&(sp.x-ref.x)**2+(sp.z-ref.z)**2<150*150)continue;const dir=Math.random()<.5?1:-1,s=dir>0?sp.s:sp.e.len-sp.s,off=npcLane(sp.e),q=pointOn(sp.e,s,dir,off);if(cars.some(o=>(o.x-q.x)**2+(o.z-q.z)**2<196)||insideB(q.x,q.z))continue;
+  for(let t=0;t<14&&k>0&&far.length;t++){const sp=L[(Math.random()*L.length)|0];if(sp.e.w<5||t<9&&!inT&&sp.e.w<10||pedInView(sp.x,sp.z)&&(sp.x-ref.x)**2+(sp.z-ref.z)**2<150*150)continue;const dir=dirOw(sp.e,Math.random()<.5?1:-1),s=dir>0?sp.s:sp.e.len-sp.s,off=npcLane(sp.e),q=pointOn(sp.e,s,dir,off);if(cars.some(o=>(o.x-q.x)**2+(o.z-q.z)**2<196)||insideB(q.x,q.z))continue;
     const c=far.pop();trafPut(c,sp.e,dir,s,c.cruise*.7);k--}}
 function pedMob(ref){stT-=.5;if(stT<=0){stT=1;STC=parked.concat(cars.filter(c=>c.type!=='npc'&&c!==P.car&&Math.abs(c.vx)+Math.abs(c.vz)<.3))}
   trafReloc(ref);for(const p of peds)pedIdea(p);
@@ -3588,7 +3596,7 @@ const longEdges=edges.filter(e=>e.len>25);
 const PZH=new Map(),pzk=(x,z)=>Math.floor(x/40)+','+Math.floor(z/40);for(const b of D.b){const r=b[2][0];let x=0,z=0;const n=r.length/2-1;if(n<3)continue;for(let i=0;i<n*2;i+=2){x+=r[i]/n;z+=r[i+1]/n}const a=area(r);if(a<30)continue;const k=pzk(x,z);let l=PZH.get(k);if(!l)PZH.set(k,l=[]);l.push(x,z,b[1]==='industrial'||a>3000?1:0)}
 function edgeHu(e){if(e.hu!==undefined)return e.hu;const n=Math.max(2,Math.min(9,Math.ceil(e.len/22)));let c=0,ind=0;for(let i=0;i<n;i++){const q=pointOn(e,e.len*(i+.5)/n,1,0),X=Math.floor(q.x/40),Z=Math.floor(q.z/40);let h=0,w=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const l=PZH.get((X+a)+','+(Z+b));if(l)for(let k=0;k<l.length;k+=3)if((l[k]-q.x)**2+(l[k+1]-q.z)**2<1600)l[k+2]?w++:h++}if(h>=3)c++;else if(w)ind++}return e.hu=c>=n*.6?1:c+ind>=n*.6?.1:0}
 const townEdges=longEdges.filter(e=>edgeHu(e)===1);
-function spawnNPC(moto){const e=pick(longEdges),dir=rnd()<.5?1:-1,s=rnd()*e.len,off=e.w>=7?1.6:.9,p=pointOn(e,s,dir,off);
+function spawnNPC(moto){const e=pick(longEdges),dir=dirOw(e,rnd()<.5?1:-1),s=rnd()*e.len,off=npcLane(e),p=pointOn(e,s,dir,off);
   mkCar({type:'npc',moto:!!moto,e,dir,s,off,v:0,cruise:8+rnd()*5,x:p.x,z:p.z,a:Math.atan2(p.tz,p.tx),block:0,ghost:0})}
 function spawnPed(e,s){e=e||pick(townEdges);const side=rnd()<.5?1:-1,dir=rnd()<.5?1:-1;s=s??rnd()*e.len;const p=pointOn(e,s,dir,side*(e.w/2+1.3));
   const pd={e,dir,s,side,v:1.1+rnd()*.6,x:p.x,z:p.z,a:0,down:0,col:pick(CARCOL),skin:pick(SKIN)};pd.mesh=pedMesh(pd);peds.push(pd);return pd}
@@ -4434,7 +4442,7 @@ function drive(c,inp,dt){
 // ---- trafico: distancia de seguridad tipo IDM (frena y arranca suave), frena antes de curvas y giros, intermitente,
 // cede el paso en los cruces al que llega antes (o al que ya esta dentro), trazada en curva bezier entre carriles
 let npcId=0;
-const npcLane=e=>e.w>=7?1.6:.9;
+const npcLane=e=>e.ow&&e.w<9?.35:e.w>=7?1.6:.9;
 function npcNext(c){const nd=c.dir>0?c.e.b:c.e.a,o=nextE(nd,c.e),t0=pointOn(c.e,c.e.len-.4,c.dir,0),t1=pointOn(o.e,Math.min(.4,o.e.len),o.dir,0);
   c.nx=o;c.nd=nd;c.tn=angDiff(Math.atan2(t0.tz,t0.tx),Math.atan2(t1.tz,t1.tx));c.jn=nodes[nd].adj.length>=3}
 function npcBz(ei,di,oi,eo,dO,oo,hi,ho,u){
@@ -5291,6 +5299,10 @@ function gpHUD(blip,T0){const e=GP.ev,m=mission,c=GP.ch,r=P.car||P,q=(y,t,col)=>
 Object.assign(GP,{PT,GPCH,GPL,tgt:gpTgt,evStart:gpEvStart,rail:gpRail,path,openGo:gpOpen,closeGo:gpClose,quit:gpQuit,retryGo:gpRetry,lv:gpLv,line:gpLine});
 // ---------- update ----------
 let street='',streetT=0;
+// el jugador va por una calle de sentido único al revés: aviso, sin castigo
+let ctN=0,ctT=0;const OWG=new Map();for(const e of edges)if(e.ow&&e.w<9)for(let i=0;i+3<e.pts.length;i+=2){const a=e.pts[i],b=e.pts[i+1],c=e.pts[i+2],d=e.pts[i+3],h=e.w/2,s=[a,b,c,d,h,e.ow];for(let u=Math.floor((Math.min(a,c)-h)/CS);u<=Math.floor((Math.max(a,c)+h)/CS);u++)for(let v=Math.floor((Math.min(b,d)-h)/CS);v<=Math.floor((Math.max(b,d)+h)/CS);v++)addCell(OWG,cellKey(u,v),s)}
+function contra(){ctT-=.4;const c=P.car;if(!c||c.vx*c.vx+c.vz*c.vz<20||mission){ctN=0;return}const l=OWG.get(cellKey(Math.floor(c.x/CS),Math.floor(c.z/CS)));let k=0;if(l)for(const s of l){if(segD2(c.x,c.z,s)>s[4]*s[4])continue;const dx=s[2]-s[0],dz=s[3]-s[1];k=(dx*c.vx+dz*c.vz)*s[5]/(Math.hypot(dx,dz)*Math.hypot(c.vx,c.vz)||1);if(k>-.7){ctN=0;return}}
+  ctN=k<0?ctN+1:0;if(ctN>=4&&ctT<=0){ctT=40;say('⛔ Dirección prohibida: esta calle es de sentido único',2.4)}}
 function streetName(){const ref=P.car||P;let best=-1,bd=16*16;const l=rgrid.get(cellKey(Math.floor(ref.x/CS),Math.floor(ref.z/CS)));
   if(l)for(const s of l){if(s[5]<0)continue;const d=segD2(ref.x,ref.z,s);if(d<bd){bd=d;best=s[5]}}return best<0?street:D.names[best]}
 function update(dt){
@@ -5351,7 +5363,7 @@ function update(dt){
   actTick(dt);gtiTick(dt);styTick(dt);prpTick(dt);
   missionTick(dt);gpTick(dt);
   for(const m of msgs)m.life-=dt;while(msgs.length&&msgs[0].life<=0)msgs.shift();
-  streetT-=dt;if(streetT<=0){streetT=.4;street=streetName()}
+  streetT-=dt;if(streetT<=0){streetT=.4;street=streetName();contra()}
 }
 
 // ---------- tiempo: sol, nubes, lluvia, tormenta y niebla ----------

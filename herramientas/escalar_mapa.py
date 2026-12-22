@@ -11,7 +11,7 @@ assert 'k' not in D,'el mapa de entrada ya está escalado'
 WID={'secondary':11.5,'tertiary':10,'residential':8.2,'unclassified':7.6,'unknown':7.4,'service':5.4,'pedestrian':6.5,'living_street':7.2}
 # centro real, radio, edificios que conservan su tamaño, huella que debe quedar libre [giro, medio ancho, v0, v1]
 ZON=[((-539.5,573.5),24,[],(.611,14.6,-12,18.6)),((-215,-460.5),20,[],(2.443,11.6,-12,10.6)),((432.8,597.65),44,[1365],None)]
-real=[(c,LineString(list(zip(p[::2],p[1::2])))) for c,n,p in D['roads'] if c in WID and len(p)>=4]
+real=[(c,LineString(list(zip(p[::2],p[1::2])))) for c,n,p,*_ in D['roads'] if c in WID and len(p)>=4]
 poly=lambda r:Polygon(list(zip(r[::2],r[1::2]))).buffer(0)
 Z=[];keep={};free=[]
 for (x,z),r,bs,hu in ZON:
@@ -31,7 +31,7 @@ def pt(x,z):
     return round(x*K,2),round(z*K,2)
 for q in D['pois']+D['shops']:q[1],q[2]=pt(q[1],q[2])
 for i,b in enumerate(D['b']):b[2]=[mv(r,keep.get(i)) for r in b[2]]
-R=[LineString(list(zip(p[::2],p[1::2]))).buffer((WID[c]/2+.4 if WID[c]>=10 else 3.2 if WID[c]>=7 else 2.6),cap_style=1,join_style=1,quad_segs=2) for c,n,p in D['roads'] if c in WID and len(p)>=4]
+R=[LineString(list(zip(p[::2],p[1::2]))).buffer((WID[c]/2+.4 if WID[c]>=10 else 3.2 if WID[c]>=7 else 2.6),cap_style=1,join_style=1,quad_segs=2) for c,n,p,*_ in D['roads'] if c in WID and len(p)>=4]
 for i in keep:free.append(poly(D['b'][i][2][0]).buffer(1.2,join_style=2))
 for f in free:
     a=sum(f.intersection(r).area for r in R)
