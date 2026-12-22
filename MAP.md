@@ -61,6 +61,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
+| Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
 | Motos | `---------- motos:`, `---------- circuito de motocross` | Equilibrio, trucos, caídas y circuito | Física |
