@@ -1,0 +1,119 @@
+# MAP.md
+
+## 1. Stack y comandos
+
+Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo archivo, con three.js r128 desde CDN. Sin framework, sin gestor de paquetes y sin servidor propio.
+
+| Tarea | Comando |
+|---|---|
+| dev | `python3 -m http.server` y abrir `http://localhost:8000` |
+| build | No hay: se sirve `index.html` tal cual |
+| test | No hay pruebas en el repo |
+| lint | No hay |
+| Listar secciones del código | `grep -n "// ------" index.html \| cut -c1-160` |
+| Localizar algo | `grep -n "texto" index.html \| cut -c1-160` |
+| Leer un tramo | `sed -n 'A,Bp' index.html \| cut -c1-600` |
+
+`index.html` tiene unas 5.000 líneas, algunas larguísimas: no lo leas entero ni sin `cut`.
+
+## 2. Estructura
+
+```
+index.html      el juego completo: <style>, interfaz y un único <script>
+data.json       mapa real (OpenStreetMap): calles, edificios, suelos, lugares y tiendas
+README.md       presentación y cómo jugar en local
+CLAUDE.md       normas de trabajo en el repo
+MAP.md          este mapa
+graphify-out/   grafo generado; puede estar desfasado, no editar a mano
+```
+
+`data.json`: `names` · `roads` [tipo, nombre, puntos] · `b` edificios [plantas, tipo, anillos] · `land` [uso, anillos] · `pois` [nombre, x, z] · `shops` [nombre, x, z, tipo]
+
+## 3. Módulos
+
+Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep`; no hay números de línea porque cambian en cada edición.
+
+### Base y mundo
+
+| Módulo | Buscar | Qué hace | Dependencias clave |
+|---|---|---|---|
+| Carga | `async function load`, `async function main`, `const paso`, `const barra` | Descarga el mapa y construye el mundo por partes con barra | `data.json` |
+| Relieve | `---------- relieve real`, `function hAt` | Altura del terreno | Shader de los materiales |
+| Rejilla de calles | `---------- road segment grid`, `function nearRoad` | Responde si un punto está en calzada | `D.roads` |
+| Suelo y campos | `---------- ground texture` | Pinta el suelo del mapa | `D.land` |
+| Calles | `---------- roads`, `---------- road graph` | Asfalto y grafo para el tráfico | `D.roads` |
+| Aceras y señales | `---------- calzada:` | Marcas viales, bordillos, señales y mobiliario | Grafo de calles |
+| Casas | `---------- buildings`, `function bldg`, `function roofLife` | Muros y tejados | `D.b` |
+| Ventanas y balcones | `function winDet`, `function winDo`, `function winTick` | Detalle de fachadas, construido al acercarse | Casas |
+| Polígonos | `---------- poligonos industriales` | Naves y parcelas | `D.b` |
+| Vegetación y farolas | `---------- trees`, `---------- vegetation`, `---------- street lamps` | Árboles, plantas y luces de calle | Rejilla de calles |
+| Edificios singulares | `---------- ayuntamiento y monumentos`, `---------- edificios singulares`, `---------- gasolinera real`, `---------- Hotel Hidalgo` | Iglesia, ayuntamiento, gasolinera, hotel… | `POI` |
+| Tiendas y bares | `---------- real shops`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
+| Solares | `---------- solares del pueblo` | Huertos, obras y aparcamientos | Rejilla de calles |
+| Colisiones | `---------- collision`, `function collide` | Choque contra muros | `grid` |
+
+### Vehículos y gente
+
+| Módulo | Buscar | Qué hace | Dependencias clave |
+|---|---|---|---|
+| Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
+| Física | `const PHY`, `PHM`, `function crashCars`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
+| Motos | `---------- motos:`, `---------- circuito de motocross` | Equilibrio, trucos, caídas y circuito | Física |
+| Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
+| Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
+| Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
+
+### Juego y sonido
+
+| Módulo | Buscar | Qué hace | Dependencias clave |
+|---|---|---|---|
+| Misiones | `const MISSIONS`, `function misStart`, `function missionTick` | Lista y lógica | `POI`, `S` |
+| Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
+| Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
+| Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
+| Sonido | `function initAudio`, `function audioTick`, `function soundAmb`, `---------- sound: extras` | Motores, ambiente y golpes | WebAudio |
+| Radio | `const STATIONS`, `function radioStep` | Música generada | Sonido |
+
+### Imagen, tiempo e interfaz
+
+| Módulo | Buscar | Qué hace | Dependencias clave |
+|---|---|---|---|
+| Tiempo | `---------- tiempo:`, `const WX` | Lluvia, tormenta y niebla | Física, sonido, luces |
+| Día y noche | `---------- day / night` | Sol, luna y color del cielo | `hour` |
+| Luces y sombras | `---------- luces:`, `const LX` | Sombras, faros y resolución dinámica | Calidad |
+| Efectos y reflejos | `---------- post-processing`, `function updCube` | Color, brillo y reflejos de carrocería | Calidad |
+| Calidad | `let GFX`, `let LITE`, `const lk`, `const gfxLbl` | Modos bajo, medio, alto y ultra | `localStorage` |
+| Rendimiento | `---------- rendimiento:`, `const FAR`, `function farTick`, `class FA`, `function slim` | Trocea mallas, recorta por distancia y ahorra memoria | Calidad |
+| Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
+| Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
+
+## 4. Flujos críticos
+
+Todos se procesan en `index.html`.
+
+- **Arranque:** `async function load` → descarga `data.json` → `main(D)` → `requestAnimationFrame(loop)`.
+- **Fotograma:** `function loop` → `function update` (simulación) → `function audioTick` → `function render`.
+- **Jugar:** botón `playBtn` → `initAudio` y `goFull` → `running=true`.
+- **Conducir:** `K` (entrada) → `update` → física con `PHY`/`PHM` → `collide` y `crashCars`.
+- **Misión:** `misStart` → `missionTick` → recompensa → `save`.
+- **Estado global:** `P` (jugador), `cars`, `peds`, `S` (partida), `mission`, `wanted`, `hour` y `WX`.
+- **Guardado:** `function save` escribe `S` en `esq3d` de `localStorage`; los gráficos usan `esqgfx`, `esqmed`, `esqultra`, `esqres`, `esqdrs` y `esqpost`.
+- **API, base de datos e inicio de sesión:** no hay.
+
+## 5. Convenciones: dónde poner cosas nuevas
+
+- **Código nuevo:** en la sección de su módulo. Si no encaja, abre otra con `// ---------- título ----------`.
+- **Misión:** en `MISSIONS`; con reglas propias, añade su `kind` en `---------- jugabilidad: tipos nuevos`.
+- **Vehículo:** modelo en `car models` y su carácter en `PHY` o `PHM`.
+- **Sonido:** se conecta a `SND.out`; si es corto, usa `sndBurst`, `noiseHit` o `tone`.
+- **Emisora:** en `STATIONS` y su rama en `radioStep`.
+- **Objeto en la calle:** comprueba antes `calz` o `nearRoad`, e `insideB`.
+- **Botón de menú:** dentro de `<div id="top">`.
+- **Geometría fija:** créala antes de `requestAnimationFrame(loop)`. Su copia en CPU se borra al subirla: no la leas después.
+- **Listas grandes de vértices:** `FA` + `attr` + `slim`, nunca arrays normales; la memoria llegó a impedir la carga en el móvil.
+- **Azar:** `hsh` o `Math.random`. No añadas `rnd()` ni `R2()`: llevan semilla y cambiarían el pueblo.
+- **Coordenadas:** la lógica es 2D (`x`, `z`); la altura la dan el shader y `hAt`.
+- **Carga:** los bucles largos ceden el paso con `await paso()`.
+- **Rendimiento:** en móvil manda `LITE`; objetivo de 50 fps en gama media.
+- **Textos y comentarios:** en español.
+- **Este mapa:** actualízalo al crear, mover o eliminar un módulo o archivo importante.
