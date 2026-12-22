@@ -360,7 +360,7 @@ sky.renderOrder=8;scene.add(sky);// el último de lo opaco: solo se pinta el cie
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('hk',new THREE.Float32BufferAttribute(K,2));g.setIndex(I);
  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{fc:{value:scene.fog.color},vis:{value:1}},side:THREE.DoubleSide,depthWrite:false,fog:false,vertexShader:'attribute vec2 hk;varying vec2 vH;varying float vA;void main(){vH=hk;vA=atan(position.z,position.x);gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}',fragmentShader:'uniform vec3 fc;uniform float vis;varying vec2 vH;varying float vA;void main(){float t=smoothstep(.12,1.,vH.y),b=.5+.5*sin(vA*61.+sin(vA*23.)*2.);vec3 c=fc*mix(vec3(.86,.9,.94),vec3(.80,.84,.82)-.03*b,vH.x);gl_FragColor=vec4(mix(fc,c,t*vis),1.);}'}));m.frustumCulled=false;m.renderOrder=8.5;m.onBeforeRender=()=>{m.material.uniforms.vis.value=clamp((scene.fog.far-250)/650,0,1)};scene.add(m);window.__hill=m}
 const starGeo=new THREE.BufferGeometry();{const a=[];for(let i=0;i<1400;i++){const u=Math.random()*2-1,t=Math.random()*6.2832,y=Math.abs(u),r=Math.sqrt(1-y*y);a.push(Math.cos(t)*r*2000,y*2000+40,Math.sin(t)*r*2000)}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(a,3));const k=[];for(let i=0;i<1400;i++){const m=.12+.88*Math.pow(Math.random(),4),h=Math.random();k.push(m*(h<.2?1:.86),m*.92,m*(h<.2?.8:1))}starGeo.setAttribute('color',new THREE.Float32BufferAttribute(k,3))}
-const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:'#ffffff',vertexColors:true,size:1.5,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(stars);
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:'#ffffff',vertexColors:true,size:1.5,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(stars);// aditivas: con el cielo claro las débiles se verían negras
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:'#dfe8ff',fog:false,transparent:true,depthWrite:false}));moon.scale.set(160,160,1);scene.add(moon);
 
@@ -5448,7 +5448,7 @@ function dayNight(ref){
   else{const md=_dnMd.set(-Math.cos(az)*.6,.75,.3).normalize();sun.intensity=.3*NF;sun.color.copy(HX('#a9b8e6'));sun.position.set(ref.x+md.x*150,md.y*150,ref.z+md.z*150);skyU.sunDir.value.copy(md);skyU.sunCol.value.copy(HX('#000000'))}
   hemi.color.copy(skyU.top.value).lerp(skyU.bot.value,.3).lerp(HX('#fff3e0'),.42).lerp(HX('#717a98'),NF*.84);hemi.groundColor.copy(HX('#c8b897')).lerp(HX('#2a2c40'),NF);
   {const k=Math.max(.46,lk());scene.fog.near=lerp(170,90,NF)*k;scene.fog.far=lerp(900,520,NF)*k}
-  stars.material.opacity=NF;stars.position.set(camera.position.x,0,camera.position.z);
+  stars.material.opacity=NF*NF*NF;stars.position.set(camera.position.x,0,camera.position.z);
   moon.material.opacity=NF;moon.position.set(camera.position.x-900,900,camera.position.z+300);
   sky.position.copy(camera.position);wxLight();
 
