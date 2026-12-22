@@ -1,11 +1,14 @@
 package es.esquivias.juego;
 
 import android.app.Activity;
+import android.app.GameManager;
+import android.app.GameState;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -31,7 +34,32 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    refresco();
+    cargando(true);
     crear();
+  }
+
+  // pide el refresco más alto de la pantalla sin cambiar su resolución: el juego dibuja a 60, y a 120 Hz un fotograma que llega tarde espera 8 ms en vez de 17
+  private void refresco() {
+    try {
+      Display d = getWindowManager().getDefaultDisplay();
+      Display.Mode a = d.getMode(), m = a;
+      for (Display.Mode q : d.getSupportedModes())
+        if (q.getPhysicalWidth() == a.getPhysicalWidth() && q.getPhysicalHeight() == a.getPhysicalHeight()
+            && q.getRefreshRate() > m.getRefreshRate() + 1 && q.getRefreshRate() < 121) m = q;
+      WindowManager.LayoutParams p = getWindow().getAttributes();
+      p.preferredDisplayModeId = m.getModeId();
+      getWindow().setAttributes(p);
+    } catch (RuntimeException e) { /* el móvil decide */ }
+  }
+
+  // avisa al sistema de que está cargando (sube la frecuencia del procesador) o jugando
+  private void cargando(boolean si) {
+    if (Build.VERSION.SDK_INT < 33) return;
+    try {
+      GameManager g = getSystemService(GameManager.class);
+      if (g != null) g.setGameState(new GameState(si, si ? GameState.MODE_NONE : GameState.MODE_GAMEPLAY_UNINTERRUPTIBLE));
+    } catch (RuntimeException e) { /* sin modo juego */ }
   }
 
   private void crear() {
@@ -73,7 +101,7 @@ public class MainActivity extends Activity {
 
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) inmersivo(); }
   @Override protected void onPause() { web.onPause(); super.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); inmersivo(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); refresco(); inmersivo(); }
   @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 
   // atrás: dos veces seguidas para salir, así un gesto sin querer no corta la partida
@@ -85,7 +113,7 @@ public class MainActivity extends Activity {
   }
 
   // estática a propósito: d8 falla con las clases internas que genera JDK 21
-  private static final class Cliente extends WebViewClient {
+  private static final class Cliente extends WebViewClient implements Runnable {
     final MainActivity a;
     Cliente(MainActivity a) { this.a = a; }
 
@@ -95,6 +123,10 @@ public class MainActivity extends Activity {
       if ("https".equals(u.getScheme())) try { a.startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* sin navegador */ }
       return true;
     }
+
+    // la página termina de cargar enseguida, pero el pueblo se levanta después: se mantiene el aviso unos segundos más
+    @Override public void onPageFinished(WebView v, String u) { v.postDelayed(this, 15000); }
+    @Override public void run() { a.cargando(false); }
 
     @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
       Uri u = r.getUrl();

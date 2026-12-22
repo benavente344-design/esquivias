@@ -51,7 +51,11 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Ventanas y balcones | `function winDet`, `function winDo`, `function winTick` | Detalle de fachadas, construido al acercarse | Casas |
 | Polígonos | `---------- poligonos industriales` | Naves y parcelas | `D.b` |
 | Vegetación y farolas | `---------- trees`, `---------- vegetation`, `---------- street lamps` | Árboles, plantas y luces de calle | Rejilla de calles |
-| Edificios singulares | `---------- ayuntamiento y monumentos`, `---------- edificios singulares`, `---------- gasolinera real`, `---------- Hotel Hidalgo` | Iglesia, ayuntamiento, gasolinera, hotel… | `POI` |
+| Edificios singulares | `---------- ayuntamiento y monumentos`, `---------- edificios singulares`, `---------- Hotel Hidalgo` | Iglesia, ayuntamiento, convento, hotel… | `POI`, `window.__mon` |
+| Plaza Mayor | `// monumento al Quijote en el centro` | Estatua, verjas, bancos, bolardos | `POI`, `D.land` (plaza) |
+| Gasolineras y supermercados | `---------- gasolineras y supermercados` | Ballenoil, Repsol, Ahorramas, Dia | `POI`, `SHOPS` |
+| Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
+| Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
 | Tiendas y bares | `---------- real shops`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
 | Solares | `---------- solares del pueblo` | Huertos, obras y aparcamientos | Rejilla de calles |
 | Colisiones | `---------- collision`, `function collide` | Choque contra muros | `grid` |
@@ -61,7 +65,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Módulo | Buscar | Qué hace | Dependencias clave |
 |---|---|---|---|
 | Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
-| Física | `const PHY`, `PHM`, `function crashCars`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
+| Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
@@ -78,7 +82,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
 | Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
-| Sonido | `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
+| Sonido | `const ENG`, `function engReq` (hilo aparte), `function hitBufs`, `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
 | Radio | `const STATIONS`, `function radioStep` | Música generada | Sonido |
 
 ### Imagen, tiempo e interfaz
