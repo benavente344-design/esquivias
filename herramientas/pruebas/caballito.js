@@ -1,0 +1,14 @@
+module.exports=async(p)=>{await p.evaluate(o=>{window.__only=o},process.env.ONLY||'');const r=await p.evaluate(()=>{const E=__esq,{P,cars,K}=E,out=[],dt=1/60;const clr=()=>{for(const k in K)K[k]=(k=='sx'||k=='sy')?0:false};
+let best=null;for(const e of E.edges){if(e.w<8)continue;const n=e.pts.length,d=Math.hypot(e.pts[n-2]-e.pts[0],e.pts[n-1]-e.pts[1]);if(d/e.len>.995&&(!best||d>best.d))best={e,d}}const q=best.e.pts,n=q.length,al=Math.atan2(q[n-1]-q[1],q[n-2]-q[0]);
+const ONLY=__only;const M={};for(const k of ['naked','trail','scooter'])M[k]=__carDbg.mkCar({x:0,z:0,a:0,type:'free',moto:true,car:k,col:'#c23b2e',vx:0,vz:0});const all=cars.slice();
+const run=(k,name,v,T,ctl)=>{const c=M[k];cars.length=0;cars.push(c);E.wanted=0;clr();const px=q[0]+Math.cos(al)*30,pz=q[1]+Math.sin(al)*30;Object.assign(c,{x:px,z:pz,a:al,vx:Math.cos(al)*v,vz:Math.sin(al)*v,pf:v,dmg:0,yr:0,steer:0,ok:null,gl:undefined,vg:0,vgp:0,air:0,vy:0,wh:0,wv:0,wly:false,nse:0,bd:0,wPl:0,wPu:0,lay:0,thr:0,ly:0});P.car=c;P.fall=0;P.mesh.visible=false;
+ let t=0,mx=0,sus=0,ang=[],end='';let vf=0,ld=0;const st={};for(let i=0;i<T*60;i++){ctl(t,c,K,st);const wv0=c.wv,wh0=c.wh;E.step(dt);t+=dt;if(P.car!==c){end='CAE '+t.toFixed(1);break}const w=c.wh;if(wh0>0&&!(w>0))ld=Math.max(ld,-wv0);mx=Math.abs(w)>Math.abs(mx)?w:mx;if(w>.25)sus+=dt;if(i%15==0)ang.push(Math.round(w*57.3));vf=c.pf;if((c.x-px)**2+(c.z-pz)**2>120*120){c.x=px;c.z=pz;c.ok=null;c.gl=undefined}}
+ out.push([k,name,'v'+v,'max',Math.round(mx*57.3),'>14º',sus.toFixed(1)+'s','m',Math.round(c.wD||0),'vf',Math.round(vf*3.6),'golpe '+ld.toFixed(1),end,ang.join(' ')].join(' | '));P.car=null;P.fall=0;c.lay=0};
+for(const k in M){if(ONLY&&k!==ONLY)continue;if(!M[k]){out.push('no '+k);continue}
+ run(k,'gas',0,4,(t,c,K)=>{K.up=true});run(k,'gas+atras',0,5,(t,c,K)=>{K.up=true;K.sy=1});run(k,'gas+atras .6',3,6,(t,c,K)=>{K.up=true;K.sy=.6});run(k,'gas+atras',20,4,(t,c,K)=>{K.up=true;K.sy=1});
+ run(k,'boton fijo',8,7,(t,c,K)=>{K.up=K.hb=true});run(k,'boton .7s y suelta',8,5,(t,c,K)=>{K.up=true;K.hb=t<.7});run(k,'boton+corta gas',10,3.5,(t,c,K)=>{K.up=K.hb=t<.9});run(k,'boton+freno',10,3.5,(t,c,K)=>{K.up=K.hb=t<.9;K.down=t>=.9});run(k,'boton+adelante',10,4,(t,c,K)=>{K.up=true;K.hb=t<.9;K.sy=t<.9?0:-1});
+ // torpe: decide cada .35 s con la aguja de hace .25 s, botón dentro/fuera
+ run(k,'torpe boton',10,20,(t,c,K,s)=>{(s.h=s.h||[]).push(c.wh);K.up=true;if(!(s.n>t)){s.n=t+.3+.15*Math.abs(Math.sin(t*7));const w=s.h[Math.max(0,s.h.length-15)];K.hb=w<.6}});
+ run(k,'torpe joystick',10,20,(t,c,K,s)=>{(s.h=s.h||[]).push(c.wh);K.up=true;K.hb=t<.6;if(!(s.n>t)){s.n=t+.3;const w=s.h[Math.max(0,s.h.length-15)];K.sy=w>.8?-.3:w>.65?.45:.95}});
+ run(k,'invertido fijo',22,4,(t,c,K)=>{K.down=K.hb=true});run(k,'invertido .8',22,4,(t,c,K)=>{K.down=true;K.hb=t<.8});run(k,'freno+adelante',22,4,(t,c,K)=>{K.down=true;K.sy=-1})}
+cars.length=0;cars.push(...all);return out});for(const l of r)console.log(l)}

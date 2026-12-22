@@ -1,0 +1,1 @@
+module.exports=async p=>{console.log(await p.evaluate(()=>{const M=__ms,o=[];for(const q of M.MISSIONS)for(const n of [q.start,...(q.steps||[])]){let r;try{r=M.PT(n)}catch(e){}if(!r||!isFinite(r.x))o.push(q.id+': '+n)}return 'sin punto: '+(o.join(', ')||'ninguno')}))}
