@@ -46,7 +46,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Carga | `async function load`, `async function main`, `const paso`, `const barra` | Descarga el mapa y construye el mundo por partes con barra | `data.json` |
 | Escala | `const MK=`, `WP=` | `MK` = escala; `WP(x,z)` pasa metros reales a juego | `D.k`, `D.z` |
-| Relieve | `---------- relieve real`, `function hAt` | Altura del terreno | Shader de los materiales |
+| Relieve | `---------- relieve real`, `function hAt`; `herramientas/relieve_datos.py` y luego `relieve.py` | Altura del terreno, malla del IGN a 6 m (se regenera, no se edita) | Shader `terr` |
+| Asiento en cuesta | `gndGeo` (suelo), `nTr`/`rdFit` (calzadas), `LVF`, `fachH(x,z,nx,nz)`, `nvUp` (casas niveladas) | Toda pieza nueva pegada a una fachada usa `fachH` y `nvUp` | `hAt` |
 | Rejilla de calles | `---------- road segment grid`, `function nearRoad` | Responde si un punto está en calzada | `D.roads` |
 | Suelo y campos | `---------- ground texture` | Pinta el suelo del mapa | `D.land` |
 | Calles | `---------- roads`, `---------- road graph` | Asfalto y grafo para el tráfico | `D.roads` |
