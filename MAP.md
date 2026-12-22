@@ -61,7 +61,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
 | Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
-| Solares | `---------- solares del pueblo` | Huertos, obras y aparcamientos | Rejilla de calles |
+| Solares | `---------- solares del pueblo`, `function hoja` (hojas y cañizo en piezas de color liso) | Huertos, obras y aparcamientos | Rejilla de calles |
 | Colisiones | `---------- collision`, `function collide` | Choque contra muros | `grid` |
 
 ### Vehículos y gente
@@ -74,7 +74,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
-| Motos | `---------- motos:`, `function motoWh`, `motoTq`, `motoLand`, `motoSus`, `mrkPose`, `---------- circuito de motocross` | Caballito por fuerzas (empuje contra peso, cuerpo del piloto), horquilla, postura, caídas y circuito | Física |
+| Motos | `---------- motos:`, `function motoWh`, `motoTq`, `motoLand`, `motoSus`, `mrkPose`, `motoRide` (giro, agarre, derrape), `motoPit`, `motoHit`, `motoThrow`, `motoRemount`, `MOTO_DEF`, `---------- circuito de motocross` | Caballito por fuerzas (empuje contra peso, cuerpo del piloto), horquilla, postura, caídas y circuito | Física |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
 | Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
@@ -97,7 +97,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Módulo | Buscar | Qué hace | Dependencias clave |
 |---|---|---|---|
 | Tiempo | `---------- tiempo:`, `const WX` | Lluvia, tormenta y niebla | Física, sonido, luces |
-| Día y noche | `---------- day / night` | Sol, luna y color del cielo | `hour` |
+| Día y noche | `---------- day / night`, `skyU` | Sol, luna y color del cielo | `hour` |
 | Luces y sombras | `---------- luces:`, `const LX` | Sombras, faros y resolución dinámica | Calidad |
 | Efectos y reflejos | `---------- post-processing`, `function updCube` | Color, brillo y reflejos de carrocería | Calidad |
 | Calidad | `let GFX`, `let LITE`, `const lk`, `const gfxLbl` | Modos bajo, medio, alto y ultra | `localStorage` |
@@ -122,6 +122,7 @@ Todos se procesan en `index.html`.
 - **API, base de datos e inicio de sesión:** no hay.
 
 ## 5. Convenciones: dónde poner cosas nuevas
+- En materiales Lambert no uses `cameraPosition` (three.js no la pasa): `-(viewMatrix[3].xyz*mat3(viewMatrix))`.
 
 - **Código nuevo:** en la sección de su módulo. Si no encaja, abre otra con `// ---------- título ----------`.
 - **Misión:** en `MISSIONS`; con reglas propias, añade su `kind` en `---------- jugabilidad: tipos nuevos`.
