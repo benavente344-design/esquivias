@@ -107,6 +107,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Buscar código y probar | `herramientas/ver.py`, `herramientas/pruebas/probar.sh`, `.claude/skills/esquivias` | Ver definiciones sueltas y lanzar pruebas | — |
 | Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
+| Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
+| Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
