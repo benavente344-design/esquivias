@@ -3019,8 +3019,8 @@ function pedsDraw(dt){RNW=clamp(+(window.__wx&&window.__wx.rain)||0,0,1);
 // puntos de acera para repartir peatones: cerca del jugador, mas en la Plaza y calles con tiendas
 let HSP=null,HSG=null;const HCS=96;
 function hSpots(){if(HSP)return;HSP=[];HSG=new Map();const pm=POI['Plaza Mayor'];
-  for(const e of longEdges)for(let s=8;s<e.len-6;s+=26){const q=pointOn(e,s,1,0),dp=Math.hypot(q.x-pm.x,q.z-pm.z),sp={e,s,x:q.x,z:q.z,w:dp<160?3.2:dp<380?1.9:1},k=Math.floor(q.x/HCS)+','+Math.floor(q.z/HCS);HSP.push(sp);let l=HSG.get(k);if(!l)HSG.set(k,l=[]);l.push(sp)}
-  for(const sh of SHOPS){const cx=Math.floor(sh.x/HCS),cz=Math.floor(sh.z/HCS);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=HSG.get((cx+i)+','+(cz+j));if(l)for(const sp of l)if((sp.x-sh.x)**2+(sp.z-sh.z)**2<900)sp.w=Math.min(6,sp.w+1.2)}}}
+  for(const e of longEdges)if(edgeHu(e)>0)for(let s=8;s<e.len-6;s+=26){const q=pointOn(e,s,1,0),dp=Math.hypot(q.x-pm.x,q.z-pm.z),sp={e,s,x:q.x,z:q.z,w:dp<160?3.2:dp<380?1.9:1},k=Math.floor(q.x/HCS)+','+Math.floor(q.z/HCS);HSP.push(sp);let l=HSG.get(k);if(!l)HSG.set(k,l=[]);l.push(sp)}
+  for(const sh of SHOPS){const cx=Math.floor(sh.x/HCS),cz=Math.floor(sh.z/HCS);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=HSG.get((cx+i)+','+(cz+j));if(l)for(const sp of l)if((sp.x-sh.x)**2+(sp.z-sh.z)**2<900)sp.w=Math.min(6,sp.w+1.2)}}for(const sp of HSP)sp.w*=sp.e.hu}
 function hCands(ref,r0,r1){hSpots();const out=[],c0=Math.floor((ref.x-r1)/HCS),c1=Math.floor((ref.x+r1)/HCS),d0=Math.floor((ref.z-r1)/HCS),d1=Math.floor((ref.z+r1)/HCS);
   for(let i=c0;i<=c1;i++)for(let j=d0;j<=d1;j++){const l=HSG.get(i+','+j);if(l)for(const sp of l){const d2=(sp.x-ref.x)**2+(sp.z-ref.z)**2;if(d2>=r0*r0&&d2<=r1*r1)out.push(sp)}}return out}
 function hPick(c,ref,noView){for(let t=0;t<20;t++){const sp=c[(Math.random()*c.length)|0];if(Math.random()*6>sp.w)continue;if(noView&&(sp.x-ref.x)**2+(sp.z-ref.z)**2<85*85&&pedInView(sp.x,sp.z))continue;return sp}return null}
@@ -3028,9 +3028,9 @@ function hPlace(p,sp){const dir=Math.random()<.5?1:-1,s=clamp(sp.s+(Math.random(
   const o0=[p.e,p.dir,p.s,p.side];p.e=sp.e;p.dir=dir;p.s=ss;p.side=side;const q=pedPt(p,false);if(insideB(q.x,q.z)){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}if(p.of<.3&&sp.w<9&&Math.random()<.85){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}p.cz=-1;p.xt=undefined;p.pe=null;p.sdT=0;p.trap=p.bn=0;p.x=q.x;p.z=q.z;p.a=Math.atan2(q.tz,q.tx);p.flee=0;p.down=0;pedActEnd(p);p.os=p.of>-5?p.of:-.35;p.ot=0;p.dg=0;if(p.A){p.A.lx=p.x;p.A.lz=p.z;p.A.spd=0}
   if(p.mem)for(const m of p.mem){const lg=m.lag||.4,s2=Math.max(0,p.s-lg),q2=1;m.e=p.e;m.dir=p.dir;m.s=s2;m.side=p.side;const r=pedPt(m,false);m.x=r.x;m.z=r.z;m.a=p.a;m.flee=0;m.down=0;m.hid=p.hid;if(m.A){m.A.lx=m.x;m.A.lz=m.z;m.A.spd=0}}
   return true}
-function pedReloc(ref,nf){let c=null,n=0;
+function pedReloc(ref,nf){let c=null,n=0,cu=0;for(const p of peds)if(!p.hid&&!p.bar&&(p.x-ref.x)**2+(p.z-ref.z)**2<120*120)cu++;
   for(const p of peds){if(p.bar||p.lead||p.rank===undefined||p.flee>0||p.down>0)continue;const d2=(p.x-ref.x)**2+(p.z-ref.z)**2;if(p.trap?pedInView(p.x,p.z):d2<120*120||(d2<155*155&&pedInView(p.x,p.z)))continue;
-    if(!c){c=hCands(ref,40,110);if(!c.length)return}const sp=hPick(c,ref,true);if(!sp)continue;p.hid=p.rank>pedLvl(nf);if(hPlace(p,sp)&&++n>=12)break;if(!p.mem&&!p.hid&&Math.random()<.55)pedSeat(p,true)}}
+    if(!c){c=hCands(ref,40,110);if(!c.length)return;let m=0;for(const s of c)m+=s.e.hu;if(cu>=m*.45)return;n=Math.max(0,12-Math.ceil(m*.45-cu))}const sp=hPick(c,ref,true);if(!sp)continue;p.hid=p.rank>pedLvl(nf);if(hPlace(p,sp)&&++n>=12)break;if(!p.mem&&!p.hid&&Math.random()<.55)pedSeat(p,true)}}
 function pedsInit(){const ref=P,c=hCands(ref,10,115);if(!c.length)return;for(const p of peds){if(p.bar||p.lead)continue;for(let t=0;t<16;t++){const sp=hPick(c,ref,false);if(sp&&hPlace(p,sp)){if(!p.mem&&Math.random()<.4)pedSeat(p,true);break}}}}
 function pedCrowd(n){let k=0;while(k<n){const l0=spawnPed();l0.rank=rnd();k++;const r=Math.random(),m=r<.2?1:r<.28?2:r<.31?3:0;
     if(m&&l0.L.age==='a'){l0.mem=[];l0.lat=m>1?0:.3;for(let j=0;j<m&&k<n;j++){const f=spawnPed(l0.e,l0.s);f.lead=l0;f.lag=.4+.35*j;f.lat=m>1?(j?.55:-.55):-.3;f.dir=l0.dir;f.side=l0.side;f.v=l0.v;f.rank=l0.rank;f.L=f.mesh.L=hLook(false,j===0&&Math.random()<.4?'k':undefined);f.A=f.mesh.A;l0.mem.push(f);k++}}}}
@@ -3046,6 +3046,7 @@ function pedTrap(p){p.bn=time-(p.bt||-99)<14?(p.bn||0)+1:0;p.bt=time;if(p.bn>=2)
 function pedBack(p){pedTrap(p);p.side=-p.side;p.dir=-p.dir;p.s=Math.max(0,p.e.len-p.s);p.cz=-1;p.xt=undefined;p.ot=0;pedPlan(p)}
 function pedPlan(p){if(p.pe===p.e&&p.pd===p.dir&&p.ps===p.side)return;p.pe=p.e;p.pd=p.dir;p.ps=p.side;const e=p.e,nd=p.dir>0?e.b:e.a,N=nodes[nd],A=pointOn(e,e.len,p.dir,0);let o=null,ba=-9;
   for(const k of N.adj){if(k.e===e)continue;const B=pointOn(k.e,0,k.dir,0),g=p.side*Math.atan2(A.tx*B.tz-A.tz*B.tx,A.tx*B.tx+A.tz*B.tz);if(g>ba){ba=g;o={e:k.e,dir:k.dir,B}}}
+  if(o&&!(p.flee>0)&&edgeHu(o.e)<edgeHu(e))o=null;
   let a=0,b=0;if(o){const B=o.B,D=A.tx*B.tz-A.tz*B.tx;if(Math.abs(D)>.2){const o1=p.side*(e.w/2+1),o2=p.side*(o.e.w/2+1),vx=-A.tz*o1+B.tz*o2,vz=A.tx*o1-B.tx*o2;a=clamp((vx*B.tz-vz*B.tx)/D,0,Math.min(14,e.len*.45));b=clamp(-(vx*A.tz-vz*A.tx)/D,0,Math.min(14,o.e.len*.45))}}
   if(o&&!(p.flee>0)&&swQ(o.e,o.dir,p.side)<.8&&swQ(e,p.dir,p.side)>=.5)o=null;p.nx=o;p.nb=b;p.end=e.len-a;const z=e.len-5.5;p.cz=!p.nocz&&N.adj.length>=3&&e.w>=6&&e.len>=16&&z<=p.end+.5&&p.s<z&&Math.hypot(N.x-PMZ.x,N.z-PMZ.z)<700&&Math.random()<.3&&swAt(e,z,p.dir,-p.side)&&swAt(e,z,p.dir,p.side)?z:-1;p.nocz=false}
 function pedNext(p){if(p.nx){p.e=p.nx.e;p.dir=p.nx.dir;p.s=p.nb}else{pedTrap(p);p.side=-p.side;p.dir=-p.dir;p.s=Math.max(0,p.e.len-p.s)}pedPlan(p)}
@@ -3156,16 +3157,20 @@ let wanted=0,calm=0,bust=0,crimeCd=0,mission=null,msgs=[],inStart=null,time=0,sh
 function mkCar(o){const c=Object.assign({vx:0,vz:0,a:0,dmg:0,pf:0,lat:0,acc:0,roll:0,pitch:0,col:pick(CARCOL),type:'free',stuck:0,rev:0,model:rnd()<.5?'hatch':rnd()<.8?'sedan':'van',spin:0},o);c.mesh=carMesh(c);cars.push(c);carSnap();return c}
 function removeCar(i){const c=cars[i];scene.remove(c.mesh);if(c.l1)c.l1.dispose();if(c.l2)c.l2.dispose();cars.splice(i,1);carSnap()}
 const longEdges=edges.filter(e=>e.len>25);
+// vida a pie de cada calle: 1 con viviendas alrededor, .1 en el poligono, 0 en carretera o campo
+const PZH=new Map(),pzk=(x,z)=>Math.floor(x/40)+','+Math.floor(z/40);for(const b of D.b){const r=b[2][0];let x=0,z=0;const n=r.length/2-1;if(n<3)continue;for(let i=0;i<n*2;i+=2){x+=r[i]/n;z+=r[i+1]/n}const a=area(r);if(a<30)continue;const k=pzk(x,z);let l=PZH.get(k);if(!l)PZH.set(k,l=[]);l.push(x,z,b[1]==='industrial'||a>3000?1:0)}
+function edgeHu(e){if(e.hu!==undefined)return e.hu;const n=Math.max(2,Math.min(9,Math.ceil(e.len/22)));let c=0,ind=0;for(let i=0;i<n;i++){const q=pointOn(e,e.len*(i+.5)/n,1,0),X=Math.floor(q.x/40),Z=Math.floor(q.z/40);let h=0,w=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const l=PZH.get((X+a)+','+(Z+b));if(l)for(let k=0;k<l.length;k+=3)if((l[k]-q.x)**2+(l[k+1]-q.z)**2<1600)l[k+2]?w++:h++}if(h>=3)c++;else if(w)ind++}return e.hu=c>=n*.6?1:c+ind>=n*.6?.1:0}
+const townEdges=longEdges.filter(e=>edgeHu(e)===1);
 function spawnNPC(moto){const e=pick(longEdges),dir=rnd()<.5?1:-1,s=rnd()*e.len,off=e.w>=7?1.6:.9,p=pointOn(e,s,dir,off);
   mkCar({type:'npc',moto:!!moto,e,dir,s,off,v:0,cruise:8+rnd()*5,x:p.x,z:p.z,a:Math.atan2(p.tz,p.tx),block:0,ghost:0})}
-function spawnPed(e,s){e=e||pick(longEdges);const side=rnd()<.5?1:-1,dir=rnd()<.5?1:-1;s=s??rnd()*e.len;const p=pointOn(e,s,dir,side*(e.w/2+1.3));
+function spawnPed(e,s){e=e||pick(townEdges);const side=rnd()<.5?1:-1,dir=rnd()<.5?1:-1;s=s??rnd()*e.len;const p=pointOn(e,s,dir,side*(e.w/2+1.3));
   const pd={e,dir,s,side,v:1.1+rnd()*.6,x:p.x,z:p.z,a:0,down:0,col:pick(CARCOL),skin:pick(SKIN)};pd.mesh=pedMesh(pd);peds.push(pd);return pd}
 // ---------- vida: corrillos en bares, sustos, coches aparcados, pitidos ----------
 let barList=null,lifeT=0,barT=0;const parked=[];window.__vida={peds,parked,nearRoad};
 function spawnBarPed(g,k){const pd={bar:true,g,slot:k,x:0,z:0,a:0,down:0,v:1.2,hx:0,hz:0,cx:0,cz:0,col:pick(CARCOL),skin:pick(SKIN),walk:rnd()*9,idle:true,rank:k/5+rnd()*.05,hid:true,home:null,fx:1,fz:0,role:k?null:'waiter'};pd.mesh=pedMesh(pd);pd.mesh.visible=false;peds.push(pd);return pd}
 function placeBar(p,b){const cx=b.x+b.nx*2.3,cz=b.z+b.nz*2.3,an=p.slot*1.257+p.g,r=.72+.14*Math.sin(p.slot*3.7);p.cx=cx;p.cz=cz;p.hx=cx+Math.cos(an)*r;p.hz=cz+Math.sin(an)*r;{const h={x:p.hx,z:p.hz};if(insideB(h.x,h.z)){h.x=cx;h.z=cz}collide(h,.4);p.hx=h.x;p.hz=h.z}p.x=p.hx;p.z=p.hz;p.a=Math.atan2(cz-p.hz,cx-p.hx);p.home=b;p.flee=0;p.down=0}
 function lifeSpawn(){
-  const NW=isMobile?62:120,NG=isMobile?3:5,GS=isMobile?4:5;
+  const NW=isMobile?30:54,NG=isMobile?3:5,GS=isMobile?4:5;
   pedCrowd(NW);
   for(let g=0;g<NG;g++)for(let k=0;k<GS;k++)spawnBarPed(g,k);
   const pm=POI['Plaza Mayor'],res=longEdges.filter(e=>e.w===6.5&&e.len>30&&Math.hypot(e.pts[0]-pm.x,e.pts[1]-pm.z)<700),NP=isMobile?10:20;
