@@ -7,7 +7,8 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 | Tarea | Comando |
 |---|---|
 | dev | `python3 -m http.server` y abrir `http://localhost:8000` |
-| build | No hay: se sirve `index.html` tal cual |
+| build (web) | No hay: se sirve `index.html` tal cual |
+| build (APK) | `SDK=… CLAVE=… PASE=… android/compilar.sh salida.apk N` (N sube en cada entrega) |
 | test | No hay pruebas en el repo |
 | lint | No hay |
 | Listar secciones del código | `grep -n "// ------" index.html \| cut -c1-160` |
@@ -21,6 +22,8 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 ```
 index.html      el juego completo: <style>, interfaz y un único <script>
 data.json       mapa real (OpenStreetMap): calles, edificios, suelos, lugares y tiendas
+manifest.webmanifest, icono-*.png   instalación desde el navegador
+android/        app: compilar.sh, MainActivity.java (WebView a pantalla completa), fuentes y three.js locales
 README.md       presentación y cómo jugar en local
 CLAUDE.md       normas de trabajo en el repo
 MAP.md          este mapa
@@ -58,6 +61,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
+| Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
+| Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
 | Motos | `---------- motos:`, `---------- circuito de motocross` | Equilibrio, trucos, caídas y circuito | Física |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
@@ -71,7 +76,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
 | Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
-| Sonido | `function initAudio`, `function audioTick`, `function soundAmb`, `---------- sound: extras` | Motores, ambiente y golpes | WebAudio |
+| Sonido | `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
 | Radio | `const STATIONS`, `function radioStep` | Música generada | Sonido |
 
 ### Imagen, tiempo e interfaz
@@ -116,4 +121,5 @@ Todos se procesan en `index.html`.
 - **Carga:** los bucles largos ceden el paso con `await paso()`.
 - **Rendimiento:** en móvil manda `LITE`; objetivo de 50 fps en gama media.
 - **Textos y comentarios:** en español.
+- **App de Android:** detecta `APP` (agente `EsquiviasApp`). La clave de firma no va en el repo, que es público.
 - **Este mapa:** actualízalo al crear, mover o eliminar un módulo o archivo importante.
