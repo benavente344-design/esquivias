@@ -73,7 +73,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
-| Motos | `---------- motos:`, `---------- circuito de motocross` | Equilibrio, trucos, caídas y circuito | Física |
+| Motos | `---------- motos:`, `function motoWh`, `motoTq`, `motoLand`, `motoSus`, `mrkPose`, `---------- circuito de motocross` | Caballito por fuerzas (empuje contra peso, cuerpo del piloto), horquilla, postura, caídas y circuito | Física |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
 | Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
