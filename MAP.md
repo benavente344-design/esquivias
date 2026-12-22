@@ -10,6 +10,7 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 | build (web) | No hay: se sirve `index.html` tal cual |
 | build (APK) | `SDK=… CLAVE=… PASE=… android/compilar.sh salida.apk N` (N sube en cada entrega) |
 | test | No hay pruebas en el repo |
+| Regenerar el mapa | `python3 herramientas/escalar_mapa.py herramientas/mapa_real.json data.json .75` |
 | lint | No hay |
 | Listar secciones del código | `grep -n "// ------" index.html \| cut -c1-160` |
 | Localizar algo | `grep -n "texto" index.html \| cut -c1-160` |
@@ -21,8 +22,10 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 
 ```
 index.html      el juego completo: <style>, interfaz y un único <script>
-data.json       mapa real (OpenStreetMap): calles, edificios, suelos, lugares y tiendas
-herramientas/   recortar_casas.py: quita de la calzada las casas de data.json (hay que pasarlo si cambia el mapa)
+data.json       mapa a escala de juego (75 %), GENERADO: no se edita a mano
+herramientas/   mapa_real.json: mapa a tamaño real, el que se edita (OpenStreetMap y comercios)
+                escalar_mapa.py: lo reduce y crea data.json; las gasolineras y el hotel no encogen
+                recortar_casas.py: quita de la calzada las casas (ya aplicado a mapa_real.json)
 manifest.webmanifest, icono-*.png   instalación desde el navegador
 android/        app: compilar.sh, MainActivity.java (WebView a pantalla completa), fuentes y three.js locales
 README.md       presentación y cómo jugar en local
@@ -31,7 +34,7 @@ MAP.md          este mapa
 graphify-out/   grafo generado; puede estar desfasado, no editar a mano
 ```
 
-`data.json`: `names` · `roads` [tipo, nombre, puntos] · `b` edificios [plantas, tipo, anillos] · `land` [uso, anillos] · `pois` [nombre, x, z] · `shops` [nombre, x, z, tipo]
+`data.json`: `names` · `roads` [tipo, nombre, puntos] · `b` edificios [plantas, tipo, anillos] · `land` [uso, anillos] · `pois` [nombre, x, z] · `shops` [nombre, x, z, tipo] · `k` escala · `z` zonas que no encogen [x, z, radio, dx, dz]
 
 ## 3. Módulos
 
@@ -42,11 +45,12 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Módulo | Buscar | Qué hace | Dependencias clave |
 |---|---|---|---|
 | Carga | `async function load`, `async function main`, `const paso`, `const barra` | Descarga el mapa y construye el mundo por partes con barra | `data.json` |
+| Escala | `const MK=`, `WP=` | `MK` = escala; `WP(x,z)` pasa metros reales a juego | `D.k`, `D.z` |
 | Relieve | `---------- relieve real`, `function hAt` | Altura del terreno | Shader de los materiales |
 | Rejilla de calles | `---------- road segment grid`, `function nearRoad` | Responde si un punto está en calzada | `D.roads` |
 | Suelo y campos | `---------- ground texture` | Pinta el suelo del mapa | `D.land` |
 | Calles | `---------- roads`, `---------- road graph` | Asfalto y grafo para el tráfico | `D.roads` |
-| Aceras y señales | `---------- calzada:` | Marcas viales, bordillos, señales y mobiliario | Grafo de calles |
+| Aceras y señales | `---------- calzada:` | Marcas viales (`enCalz` evita pintar en otra calzada), bordillos, señales y mobiliario | Grafo de calles |
 | Casas | `---------- buildings`, `function bldg`, `function roofLife` | Muros y tejados | `D.b` |
 | Ventanas y balcones | `function winDet`, `function winDo`, `function winTick` | Detalle de fachadas, construido al acercarse | Casas |
 | Polígonos | `---------- poligonos industriales` | Naves y parcelas | `D.b` |
@@ -79,6 +83,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Módulo | Buscar | Qué hace | Dependencias clave |
 |---|---|---|---|
 | Misiones | `const MISSIONS`, `function misStart`, `function missionTick` | Lista y lógica | `POI`, `S` |
+| Ofrecer encargos | `const ofrecer`, `function ofAcepta`, `#gpo` | Botón «Hacer misión»: nada empieza sin pulsarlo | Misiones, retos, carreras |
+| Dinero | `const RICO` | Sin límite mientras se prueba; `RICO=0` devuelve los precios. Usa `puede(n)` y `paga(n)` | `S` |
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
 | Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
@@ -123,6 +129,8 @@ Todos se procesan en `index.html`.
 - **Geometría fija:** créala antes de `requestAnimationFrame(loop)`. Su copia en CPU se borra al subirla: no la leas después.
 - **Listas grandes de vértices:** `FA` + `attr` + `slim`, nunca arrays normales; la memoria llegó a impedir la carga en el móvil.
 - **Azar:** `hsh` o `Math.random`. No añadas `rnd()` ni `R2()`: llevan semilla y cambiarían el pueblo.
+- **Coordenadas fijas:** en metros reales y a través de `WP`; las distancias al centro, por `MK`.
+- **Encargo nuevo:** se ofrece con `ofrecer(id, título, detalle, fn)`, no arranca al pisar el punto.
 - **Coordenadas:** la lógica es 2D (`x`, `z`); la altura la dan el shader y `hAt`.
 - **Carga:** los bucles largos ceden el paso con `await paso()`.
 - **Rendimiento:** en móvil manda `LITE`; objetivo de 50 fps en gama media.

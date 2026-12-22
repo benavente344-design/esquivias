@@ -1481,6 +1481,9 @@ await paso(61);
  const dq=(cx,cz,fx,fz,hl,hw,S2,y)=>{const rx=-fz,rz=fx,P=[[cx-fx*hl-rx*hw,cz-fz*hl-rz*hw,S2[0],S2[1]],[cx-fx*hl+rx*hw,cz-fz*hl+rz*hw,S2[2],S2[1]],[cx+fx*hl+rx*hw,cz+fz*hl+rz*hw,S2[2],S2[3]],[cx+fx*hl-rx*hw,cz+fz*hl-rz*hw,S2[0],S2[3]]];for(const k of [0,1,2,0,2,3]){DC.push(P[k][0],y,P[k][1]);DU.push(P[k][2],P[k][3])}};
  const deg=i=>nodes[i].adj.length,jwN=i=>Math.max(...nodes[i].adj.map(a=>a.e.w))/2+1;
  for(const e of edges){e._t0=deg(e.a)>=3?jwN(e.a):0;e._t1=deg(e.b)>=3?jwN(e.b):0;const m=pointOn(e,e.len/2,1,0),m1=pointOn(e,e.len*.15,1,0),m2=pointOn(e,e.len*.85,1,0);e._u=urbanAt(m.x,m.z)||urbanAt(m1.x,m1.z)&&urbanAt(m2.x,m2.z)}
+ // enCalz: ¿cae el punto dentro de la calzada de OTRA vía? Donde dos ramas se juntan (entradas en Y de las rotondas) no se pinta nada encima
+ const EG=new Map();for(const e of edges)if(e.w>=5)for(let i=0;i+3<e.pts.length;i+=2){const a=e.pts[i],b=e.pts[i+1],c=e.pts[i+2],d=e.pts[i+3],h=e.w/2,s=[a,b,c,d,h,e];for(let u=Math.floor((Math.min(a,c)-h)/CS);u<=Math.floor((Math.max(a,c)+h)/CS);u++)for(let v=Math.floor((Math.min(b,d)-h)/CS);v<=Math.floor((Math.max(b,d)+h)/CS);v++)addCell(EG,cellKey(u,v),s)}
+ const sigue=(e,o)=>(nodes[e.a].adj.length===2&&(o.a===e.a||o.b===e.a))||(nodes[e.b].adj.length===2&&(o.a===e.b||o.b===e.b)),enCalz=(e,x,z,m)=>{const l=EG.get(cellKey(Math.floor(x/CS),Math.floor(z/CS)));if(l)for(const s of l){if(s[5]===e)continue;const dx=s[2]-s[0],dz=s[3]-s[1],L=dx*dx+dz*dz||1,u=((x-s[0])*dx+(z-s[1])*dz)/L;if(u<-.02||u>1.02)continue;if(Math.abs((x-s[0])*dz-(z-s[1])*dx)/Math.sqrt(L)<s[4]-m&&!sigue(e,s[5]))return true}return false};
  // ---- atlas de señales: fila 0 frentes, fila 1 reversos ----
  const SC=document.createElement('canvas');SC.width=1024;SC.height=256;const x=SC.getContext('2d');
  const oct=(cx,cy,r)=>{x.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath()};
@@ -1506,12 +1509,12 @@ await paso(61);
   x.lineWidth=5;x.strokeStyle='rgba(60,64,70,.6)';if(i===1)tri(cx,by-18,72,1);else shape(i,cx,by,2);x.stroke();x.fillStyle='#5d6268';x.fillRect(cx-6,by-40,12,80);x.fillStyle='#4b5056';x.fillRect(cx-16,by-30,32,8);x.fillRect(cx-16,by+22,32,8);x.restore()}
  const stex=new THREE.CanvasTexture(SC);stex.anisotropy=8;const smat=new THREE.MeshLambertMaterial({map:stex,alphaTest:.5});
  // ---- recorrido de cruces: pasos de cebra, lineas de detencion, STOP/ceda pintados, flechas, señales y placas ----
- const JNS=nodes.filter(n=>n.adj.length>=3).map(n=>[n.x,n.z,Math.max(...n.adj.map(a=>a.e.w))/2+1.2,n]),ZC=window.__zc=[],clr=(x2,z2,r,me)=>{for(const j of JNS)if(j[3]!==me&&(j[0]-x2)**2+(j[1]-z2)**2<(j[2]+r)**2)return false;return true};
+ const JNS=nodes.filter(n=>n.adj.length>=3).map(n=>[n.x,n.z,Math.max(...n.adj.map(a=>a.e.w))/2+1.2,n]),ZC=window.__zc=[],clr0=(x2,z2,r,me)=>{for(const j of JNS)if(j[3]!==me&&(j[0]-x2)**2+(j[1]-z2)**2<(j[2]+r)**2)return false;return true};
  const SG=[],POLES=[],PLQ=[],NAMES=new Map(),rbAt=(x2,z2)=>RB.find(r=>Math.hypot(r.x-x2,r.z-z2)<r.r+4);
  const wallFor=(px,pz,tx,tz,rx,rz)=>{let best=null,bd=4.2*4.2;const ix=Math.floor(px/CS),iz=Math.floor(pz/CS);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=grid.get(cellKey(ix+i,iz+j));if(l)for(const e of l){if(e[4]<2.8)continue;const ex=e[2]-e[0],ez=e[3]-e[1],L2=Math.hypot(ex,ez);if(L2<1.4||Math.abs((ex*tx+ez*tz)/L2)<.86)continue;
    let u=((px-e[0])*ex+(pz-e[1])*ez)/(L2*L2);u=clamp(u,.55/L2,1-.55/L2);const fx=e[0]+ex*u,fz=e[1]+ez*u,d2=(fx-px)**2+(fz-pz)**2;if(d2<bd&&((fx-px)*rx+(fz-pz)*rz)>-.5){bd=d2;let nx=-ez/L2,nz=ex/L2;if(nx*rx+nz*rz>0){nx=-nx;nz=-nz}best=[fx,fz,nx,nz]}}}return best};
  for(const nd of nodes){if(nd.adj.length<3)continue;const dpm=Math.hypot(nd.x-pm[1],nd.z-pm[2]);if(dpm>800)continue;const maxW=Math.max(...nd.adj.map(a=>a.e.w)),jwn=maxW/2+1,rb=rbAt(nd.x,nd.z);
-  for(const ad of nd.adj){const e=ad.e;if(e.len<12||e.w<5)continue;
+  for(const ad of nd.adj){const e=ad.e;if(e.len<12||e.w<5)continue;const clr=(x2,z2,r,me)=>clr0(x2,z2,r,me)&&!enCalz(e,x2,z2,.1);
    const at=(s,o)=>{const q=pointOn(e,s,ad.dir,0);return{x:q.x+q.tz*o,z:q.z-q.tx*o,tx:q.tx,tz:q.tz}};// o>0: derecha de quien llega al cruce
    const far=pointOn(e,e.len,ad.dir,0),inRing=rb&&Math.hypot(far.x-rb.x,far.z-rb.z)<rb.r+5;if(inRing)continue;
    let ty=-1;if(rb)ty=1;else if(e.w<maxW)ty=e.w<maxW-1.5?0:1;else if(e.len>90&&RC()<.45)ty=e.w>=10?3:2;
@@ -1539,7 +1542,7 @@ await paso(61);
     POLES.push([sx,sz,ph])}
    if(plq){if(!NAMES.has(plq.ni))NAMES.set(plq.ni,NAMES.size);PLQ.push(plq)}}}
  // ---- lineas: eje (continuo antes de los cruces, discontinuo segun via) y bordes en carretera ----
- const strip=(e,s0,s1,o,hw,dash,gap,y)=>{if(s1-s0<.4)return;const per=dash+gap;for(let s=s0;s<s1-.05;s+=per){const se=Math.min(s1,s+dash);for(let a2=s;a2<se-.05;a2+=3){const b2=Math.min(se,a2+3),A=pointOn(e,a2,1,o),B=pointOn(e,b2,1,o),dx=B.x-A.x,dz=B.z-A.z,l=Math.hypot(dx,dz)||1;dq((A.x+B.x)/2,(A.z+B.z)/2,dx/l,dz/l,l/2+.03,hw,PT,y)}}};
+ const strip=(e,s0,s1,o,hw,dash,gap,y)=>{if(s1-s0<.4)return;const per=dash+gap;for(let s=s0;s<s1-.05;s+=per){const se=Math.min(s1,s+dash);for(let a2=s;a2<se-.05;a2+=3){const b2=Math.min(se,a2+3),A=pointOn(e,a2,1,o),B=pointOn(e,b2,1,o),dx=B.x-A.x,dz=B.z-A.z,l=Math.hypot(dx,dz)||1;if(!enCalz(e,(A.x+B.x)/2,(A.z+B.z)/2,.25))dq((A.x+B.x)/2,(A.z+B.z)/2,dx/l,dz/l,l/2+.03,hw,PT,y)}}};
  for(const e of edges){if(e.w<7.5)continue;const s0=e._t0,s1=e.len-e._t1;if(s1-s0<2)continue;const rur=!e._u;
   if(e.w>=9.9||rur){const dash=rur?4.5:3,gap=rur?7.5:5,cA=deg(e.a)>=3?Math.min(15,(s1-s0)/2):0,cB=deg(e.b)>=3?Math.min(15,(s1-s0)/2):0;
    strip(e,s0,s0+cA,0,.075,1e9,0,.09);strip(e,s0+cA,s1-cB,0,.075,dash,gap,.09);strip(e,s1-cB,s1,0,.075,1e9,0,.09)}
