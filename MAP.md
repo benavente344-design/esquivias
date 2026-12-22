@@ -22,6 +22,7 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 ```
 index.html      el juego completo: <style>, interfaz y un único <script>
 data.json       mapa real (OpenStreetMap): calles, edificios, suelos, lugares y tiendas
+herramientas/   recortar_casas.py: quita de la calzada las casas de data.json (hay que pasarlo si cambia el mapa)
 manifest.webmanifest, icono-*.png   instalación desde el navegador
 android/        app: compilar.sh, MainActivity.java (WebView a pantalla completa), fuentes y three.js locales
 README.md       presentación y cómo jugar en local
