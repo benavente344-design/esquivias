@@ -70,6 +70,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Coches | `---------- car models`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
+| Motor | `const MTR`, `mCar`, `mStep` | Rpm, marcha, turbo y retención en `c.eg`; lo usan la física y el sonido (en motos, solo el sonido) | `PHY` |
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
@@ -88,7 +89,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
 | Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
-| Sonido | `const ENG`, `function engReq` (hilo aparte), `function hitBufs`, `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
+| Sonido | `const ENG`, `cook` y `wkRun` (hilo aparte), `hornTick`, `STP` (pasos), `window.__isCob` (adoquín), `function hitBufs`, `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
 | Radio | `const STATIONS`, `function radioStep` | Música generada | Sonido |
 
 ### Imagen, tiempo e interfaz
