@@ -3881,7 +3881,9 @@ function initAudio(){
   const nb=AC.createBuffer(1,sr*1.5|0,sr),nd=nb.getChannelData(0),wb=AC.createBuffer(1,sr*2,sr),wd=wb.getChannelData(0);{let s=(Math.random()*4e9)|1;for(let i=0;i<wd.length;i++){s^=s<<13;s^=s>>>17;s^=s<<5;wd[i]=s/2147483648}let b0=0;for(let i=0;i<nd.length;i++){b0=.97*b0+.03*wd[i];nd[i]=b0*4}}SND.noise=nb;SND.white=wb;
   const src=(buf,r)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;if(r)s.playbackRate.value=r;s.start(0,Math.random()*buf.duration);return s};SND.src=src;
   // eco de calle: respuesta corta de fachadas (primeros rebotes y cola que se apaga)
-  const cv=AC.createConvolver();cv.connect(gn(.55,comp));SND.rev=cv;cookB('eco',b=>{cv.buffer=b},sr);
+  const cv=AC.createConvolver();cv.connect(gn(.55,comp));SND.rev=cv;if(isMobile){cv.channelCount=1;cv.channelCountMode='explicit'}
+  // en el móvil, eco mono y más corto: era casi la mitad del trabajo del hilo de audio y, si ese hilo no llega, el sonido se corta
+  cookB('eco',b=>{if(isMobile){const n=sr*.24|0,q=AC.createBuffer(1,n,sr),s=b.getChannelData(0),d=q.getChannelData(0);for(let i=0;i<n;i++)d[i]=s[i]*Math.min(1,(n-i)/(sr*.09))*1.1;b=q}cv.buffer=b},sr);
   // motor propio: cinco capas a distinto régimen, siempre en fase. Cada bucle trae cuatro pistas: escape empujando, escape en retención, admisión y mecánica;
   // el escape satura con la carga y las tres resonancias finales no se mueven con las vueltas, como el tubo y la carrocería de verdad
   SND.eg=gn(0,SND.em);SND.er=gn(.16,cv);SND.eg.connect(SND.er);SND.ef=fl('lowpass',900,.6,SND.eg);

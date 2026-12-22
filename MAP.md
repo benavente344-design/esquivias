@@ -11,6 +11,7 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 | build (APK) | `SDK=… CLAVE=… PASE=… android/compilar.sh salida.apk N` (N sube en cada entrega) |
 | test | No hay pruebas en el repo |
 | Regenerar el mapa | `python3 herramientas/escalar_mapa.py herramientas/mapa_real.json data.json .75` |
+| Oír el juego sin altavoz | En la carpeta de `instrumenta.py`: `OUT=x.raw node …/pruebas/nav.js i …/pruebas/grabar.js`, luego `chasquidos.py x.raw` |
 | lint | No hay |
 | Listar secciones del código | `grep -n "// ------" index.html \| cut -c1-160` |
 | Localizar algo | `grep -n "texto" index.html \| cut -c1-160` |
@@ -24,6 +25,7 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 index.html      el juego completo: <style>, interfaz y un único <script>
 data.json       mapa a escala de juego (75 %), GENERADO: no se edita a mano
 herramientas/   mapa_real.json: mapa a tamaño real, el que se edita (OpenStreetMap y comercios)
+                alturas.py: plantas y altura de cada casa medidas por el LiDAR del IGN (ya aplicado a mapa_real.json: b[3]=altura, b[4]=casa de la que se partió)
                 escalar_mapa.py: lo reduce y crea data.json; las gasolineras y el hotel no encogen
                 recortar_casas.py: quita de la calzada las casas (ya aplicado a mapa_real.json)
 manifest.webmanifest, icono-*.png   instalación desde el navegador
