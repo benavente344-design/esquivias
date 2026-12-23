@@ -1,5 +1,6 @@
 // piloto que juega misiones enteras con los mandos: SOLO=id,id
 module.exports=async(p)=>{for(const id of (process.env.SOLO||'queso,sigue,fuga,oliva,uva,traca').split(','))console.log(await p.evaluate(id=>{const E=__esq,{P,cars,K,nodes,edges,step}=E,M=__ms;M.lv();const q=M.MISSIONS.find(q=>q.id===id),c=q.moto?cars.find(c=>c.moto&&c.type!=='npc'&&c.car!=='scooter'):cars.find(c=>c.gti),s=M.PT(q.start),ang=d=>Math.atan2(Math.sin(d),Math.cos(d));
+const _n=(X,Z)=>{let b=0,d0=1e18;nodes.forEach((n,i)=>{const d=(n.x-X)**2+(n.z-Z)**2;if(d<d0){d0=d;b=i}});return b};if(!window.__lk){window.__lk=1;const a=_n(68,-200),b=_n(75,-170),e={pts:[nodes[a].x,nodes[a].z,72,-184,nodes[b].x,nodes[b].z],len:31,cum:[0,15.5,31],hu:0,w:5,a,b,ow:0,ni:-1};nodes[a].adj.push({e,dir:1});nodes[b].adj.push({e,dir:-1})}
 const near=(x,z)=>{let b=0,bd=1e18;nodes.forEach((n,i)=>{const d=(n.x-x)**2+(n.z-z)**2;if(n.adj.length&&d<bd){bd=d;b=i}});return b};
 const dens=o=>{const a=[];for(let i=0;i<o.pts.length;i+=2)a.push([o.pts[i],o.pts[i+1]]);const b=[];for(let i=1;i<a.length;i++){const L=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]),m=Math.ceil(L/4)||1;for(let j=0;j<m;j++)b.push([a[i-1][0]+(a[i][0]-a[i-1][0])*j/m,a[i-1][1]+(a[i][1]-a[i-1][1])*j/m])}b.push(a[a.length-1]);return b};
 const DN=new Map(),dn2=e=>DN.get(e)||(DN.set(e,dens(e)),DN.get(e));

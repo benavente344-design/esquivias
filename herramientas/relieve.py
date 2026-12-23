@@ -46,11 +46,11 @@ def nodo(x,z,w,new=False):
     else:W[N[k]]=max(W[N[k]],w)
     return N[k]
 JC={}
-for c,n,p in D['roads']:
+for c,n,p,*_ in D['roads']:
     if c in WID:
         P=list(zip(p[::2],p[1::2]))
         for i,a in enumerate(P):JC[key(*a)]=JC.get(key(*a),0)+(1 if i in(0,len(P)-1) else 2)
-for c,n,p in D['roads']:
+for c,n,p,*_ in D['roads']:
     if c not in WID:continue
     w=WID[c];P=np.array(p).reshape(-1,2);ids=[nodo(*P[0],w)]
     for a,b in zip(P,P[1:]):
@@ -175,11 +175,17 @@ for nm,r,w in(('Plaza Mayor',30,1.6),('Plaza de Toros',34,3),('Piscina municipal
 A=sp.csr_matrix((np.concatenate(V),(np.concatenate(I),np.concatenate(J))),(nr,NM));b=np.concatenate(RH)
 print('sistema',A.shape);H=splu((A.T@A).tocsc(),permc_spec='MMD_AT_PLUS_A').solve(A.T@b).reshape(M,M)
 m=np.maximum(np.abs(X),np.abs(Z));w=np.clip((m-1105)/(R-1105-6),0,1);w=w*w*(3-2*w);H=H+(lej(X,Z)-H)*w
-# cerca de las calles se liman los quiebros que dejan dos rasantes distintas muy juntas (el asfalto no puede doblarse de golpe)
-vi=np.zeros((M,M));np.add.at(vi,(np.clip(np.round((zs+R)/PASO).astype(int),0,M-1),np.clip(np.round((xs+R)/PASO).astype(int),0,M-1)),1);vi=np.clip(gaussian_filter((vi>0).astype(float),1.)*2,0,1)
-for _ in range(12):
+# el asfalto no puede doblarse de golpe, pero limar toda la calle mete el talud del vecino en la calzada y la deja ladeada:
+# se alisan solo los nudos junto a un quiebro medido a lo largo del eje
+hB=lambda H,x,z:(lambda c,v:(H.ravel()[c]*v).sum(1))(*bil(x,z))
+E=np.array([(*(PX[i]+(PX[j]-PX[i])*(k+.5)/m),*((PX[j]-PX[i])/L(i,j))) for i,j,_,_ in SEG for m in [max(1,round(L(i,j)/3))] for k in range(m)]);E=E[np.abs(E[:,:2]).max(1)<R-7].T
+qb=lambda H,d:np.abs(hB(H,E[0]+E[2]*d,E[1]+E[3]*d)+hB(H,E[0]-E[2]*d,E[1]-E[3]*d)-2*hB(H,E[0],E[1]))/d
+for _ in range(40):
+    b=np.maximum(qb(H,2.5),qb(H,5)/2)>.06
+    if not b.any():break
+    vi=np.zeros((M,M));vi[np.round((E[1][b]+R)/PASO).astype(int),np.round((E[0][b]+R)/PASO).astype(int)]=1;vi=np.clip(gaussian_filter(vi,.7)*3.7,0,1)
     a=np.pad(H,1,mode='edge');e=(a[:-2,1:-1]+a[2:,1:-1]+a[1:-1,:-2]+a[1:-1,2:])/4-H;dg=(a[:-2,:-2]+a[2:,2:]+a[:-2,2:]+a[2:,:-2])/4-H
-    H+=vi*(.45*(e-np.clip(e,-.16,.16))+.2*(dg-np.clip(dg,-.3,.3)))
+    H+=vi*(.45*(e-np.clip(e,-.1,.1))+.2*(dg-np.clip(dg,-.3,.3)))
 F=np.round(H*100/Q).astype(int)
 # ---------- compresión: predictor lineal + Rice adaptativo ----------
 # pesos/16 de los vecinos izq, arriba, arriba-izq, arriba-der, 2 izq, 2 arriba

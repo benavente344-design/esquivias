@@ -112,6 +112,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
 | Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
 | Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
+| Ruta al objetivo | `gpsRoute`, `gpsAim`, `GPS` | Línea en el minimapa, flecha y tiempo de las misiones según el recorrido real | `nodes`, `drawHUD1` |
+| Recolocar vehículo | `recoloca`, `rcTick`, tecla V | Botón al quedarse atascado y en el menú | `edges` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
