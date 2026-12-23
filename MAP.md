@@ -110,6 +110,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
 | Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
+| Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
 | Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
