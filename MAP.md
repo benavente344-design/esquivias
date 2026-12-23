@@ -115,6 +115,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Ruta al objetivo | `gpsRoute`, `gpsAim`, `GPS` | Línea en el minimapa, flecha y tiempo de las misiones según el recorrido real | `nodes`, `drawHUD1` |
 | Recolocar vehículo | `recoloca`, `rcTick`, tecla V | Botón al quedarse atascado y en el menú | `edges` |
 | Sombras en móvil | `const SC=` (capa cercana de 52 m, doble búfer que se rehace a trozos), `FA` (capa lejana de 210 m), `lmSh`/`lmFS` (shader), `blobCar` (contacto) | `castShadow`/`receiveShadow` de cada malla | `sun`, `frame` |
+| Fluidez | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
