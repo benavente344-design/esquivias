@@ -127,6 +127,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
 | Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
 | Marchas y volúmenes | `engOf`, `EQV`, `MAN`/`MRQ` (manual), `VOL`, `SND.am`, `tacho` | Mismo cambio para física y sonido; se guardan en `esqman` y `esqvol`; prueba `pruebas/motores.js` | `MTR` |
+| Fluidez | `OCC` (no dibuja lo tapado; `OCC.clu` celdas, `OCC.lot` copias, `OCC.off=true` para comparar), `GEM(material)`, `WRM` (se preparan en la carga) | Si se abren o quitan los muros de una casa: `HTOP.delete(anillo)`, o seguirá tapando | `D.b` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |

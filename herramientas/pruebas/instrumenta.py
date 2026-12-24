@@ -3,7 +3,7 @@ import sys,os,shutil
 o,d=sys.argv[1:];os.makedirs(d,exist_ok=True);shutil.copy(o+'/data.json',d)
 t=open(o+'/index.html').read();a='requestAnimationFrame(loop);barra(100)';assert t.count(a)==1
 b="""window.__rn=ren;window.__sc=scene;window.__lkf=()=>[LKF,lk(),LITE,ECON];window.__pp=(e,s,q)=>pointOn(e,s,q,0);
-window.__ms={MISSIONS,misStart,failMission,get m(){return mission},PT,S,lv:n=>{S.fama=1e6;S.fr=1e6;S.fame=1e6;S.xp=1e6},GP,run:v=>{running=v}};window.__tg=gpTgt;
+window.__ms={MISSIONS,misStart,failMission,get m(){return mission},PT,S,lv:n=>{S.fama=1e6;S.fr=1e6;S.fame=1e6;S.xp=1e6},GP,stX,run:v=>{running=v}};window.__tg=gpTgt;
 """
 c="window.__zau={ENG,JOBS,audioTick,initAudio,SND,K,RADIO,EBUF,EWP,HB:typeof HB=='undefined'?0:HB,crashClank,noiseHit,footstep,horn,thunder,dog,plates,WX,hr:h=>{hour=h},set ac(v){AC=v},get AC(){return AC},run:v=>{running=v}};"
 t=t.replace(a,b+'requestAnimationFrame(loop);'+c+'barra(100)').replace('function failMission(why){',"function failMission(why){window.__why=why+' estrellas '+wanted;")

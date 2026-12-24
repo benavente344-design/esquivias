@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.view.Display;
 import android.view.View;
 import android.view.WindowInsets;
@@ -34,9 +35,12 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    // el WebView ya es opaco y llena la pantalla: sin fondo de ventana hay una capa menos que pintar en cada fotograma
+    getWindow().setBackgroundDrawable(null);
     refresco();
     cargando(true);
     crear();
+    if (Build.VERSION.SDK_INT >= 29) calor();
   }
 
   // pide el refresco más alto de la pantalla sin cambiar su resolución: el juego dibuja a 60, y a 120 Hz un fotograma que llega tarde espera 8 ms en vez de 17
@@ -51,6 +55,27 @@ public class MainActivity extends Activity {
       p.preferredDisplayModeId = m.getModeId();
       getWindow().setAttributes(p);
     } catch (RuntimeException e) { /* el móvil decide */ }
+  }
+
+  // en frío, toda la potencia. Cuando el móvil avisa de que se calienta se pide el ritmo sostenido (si lo tiene): algo menos de pico, pero sin los bajones de golpe del freno por temperatura
+  @android.annotation.TargetApi(29)
+  private void calor() {
+    PowerManager p = getSystemService(PowerManager.class);
+    if (p == null || !p.isSustainedPerformanceModeSupported()) return;
+    try { p.addThermalStatusListener(getMainExecutor(), new Calor(this)); } catch (RuntimeException e) { /* sin aviso de temperatura */ }
+  }
+
+  @android.annotation.TargetApi(29)
+  private static final class Calor implements PowerManager.OnThermalStatusChangedListener {
+    final MainActivity a;
+    boolean on;
+    Calor(MainActivity a) { this.a = a; }
+    @Override public void onThermalStatusChanged(int s) {
+      boolean q = on ? s >= PowerManager.THERMAL_STATUS_LIGHT : s >= PowerManager.THERMAL_STATUS_MODERATE;
+      if (q == on || a.isDestroyed()) return;
+      on = q;
+      a.getWindow().setSustainedPerformanceMode(q);
+    }
   }
 
   // avisa al sistema de que está cargando (sube la frecuencia del procesador) o jugando
