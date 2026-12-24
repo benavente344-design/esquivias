@@ -1,0 +1,19 @@
+// prueba sin navegador: node r3_gait.js [index.html]  → deslizamiento del pie apoyado, subida de la cadera, rodilla, penetracion
+const fs=require('fs'),t=fs.readFileSync(process.argv[2]||'../R3/index.html','utf8');
+const cut=(a,b)=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw a;return t.slice(i,j)};
+const src=cut('// matriz base de la persona','// aspecto aleatorio')+cut('const _t=[0,0]','function hDog(');
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,angDiff=(a,b)=>{let d=(b-a)%6.283185;if(d>Math.PI)d-=6.283185;if(d<-Math.PI)d+=6.283185;return d};
+const HM={sk:true,rows:9,rowN:0,bt:new Float32Array(9*256),lodB:30,lodC:8,maxC:9,lod2:1e4,B:{},G:new Proxy({},{get:()=>({n:0,max:0})})};for(const b of '012')for(const l of 'cnf')HM.B['b'+b+l]={n:0,max:9,ar:[]};
+const f=new Function('HM','clamp','angDiff','nearRoad','hAt','P','emit','SMK','hDog','RNW','THREE','hLook',src+';return hAnim')(HM,clamp,angDiff,()=>true,()=>0,{x:999,z:999},()=>{},0,()=>{},0,{},0);
+const L0={h:1,wk:1,lean:0,hz:.088,sw:.2,seed:3.3,gA:0,tk:1,bd:1,bw:1,hs:1,arm:1,po:0,pw:0,sp:0,fall:1,skC:[0,0,0],tc:[0,0,0],hip:[0,0,0],sk:[0,0,0],ua:[0,0,0],fa:[0,0,0],th:[0,0,0],sh:[0,0,0],shoe:[0,0,0],hc:[0,0,0],fx:[0,0,0,0,0,0,0,0],hst:0,me:true};
+const pt=(ro,b,x,y)=>{const e=HM.bt,o=ro+b*12;return[e[o]*x+e[o+1]*y+e[o+3],e[o+4]*x+e[o+5]*y+e[o+7],e[o+8]*x+e[o+9]*y+e[o+11]]};
+function sim(name,vf,af,T,lk,dc){const L=Object.assign({},L0,lk||{}),A={lx:0,lz:0,spd:0,ph:0,t:0,dog:null,ff:0,go:0,la:undefined,yr:0,ac:0,py:.9,F:null,sl:0,wg:0,gk:0,gy:.085,pp:0,wv:0,ub:0,hr_:0,sy:0,hy:0,rn:0,tk:0};let x=0,z=0,a=0;const dt=1/(+process.env.FPS||60),C=[[0,0,0,0,0],[0,0,0,0,0]];let mx=0,sl=[],kn=[9,-9],pyv=[9,-9],pen=9,jump=0,lp=null;
+ for(let i=0;i<T/dt;i++){const tt=i*dt,v=vf(tt);a+=(af?af(tt):0)*dt;x+=Math.cos(a)*v*dt;z+=Math.sin(a)*v*dt;HM.rowN=0;for(const k in HM.B)HM.B[k].n=0;f(L,A,x,z,a,false,dt,dc||4);
+  const h=pt(0,0,0,0),K=[];for(const b of [0,1]){for(const k of [0,1]){const q=pt(0,11+b,k?.12:-.05,-.08),c=C[b];const y=q[1]-.085;pen=Math.min(pen,y);const s=c[k]||(c[k]=0);if(!c.p)c.p=[];if(y<.006){if(c.p[k]){c[k]+=Math.hypot(q[0]-c.p[k][0],q[2]-c.p[k][2])}c.p[k]=q}else{if(c.p[k]){sl.push(c[k]);mx=Math.max(mx,c[k])}c.p[k]=null;c[k]=0}}
+   const e=HM.bt,t1=Math.atan2(e[(7+b)*12+4],e[(7+b)*12]),t2=Math.atan2(e[(9+b)*12+4],e[(9+b)*12]);K.push(t1-t2);if(i>30){kn[0]=Math.min(kn[0],t1-t2);kn[1]=Math.max(kn[1],t1-t2)}}
+  if(i>30){pyv[0]=Math.min(pyv[0],h[1]-.085);pyv[1]=Math.max(pyv[1],h[1]-.085)}
+  const q=[pt(0,9,0,0),pt(0,10,0,0),pt(0,11,0,0),pt(0,12,0,0)].map(q=>[q[0]-x,q[1],q[2]-z]);if(lp)for(let k=0;k<4;k++)jump=Math.max(jump,Math.hypot(q[k][0]-lp[k][0],q[k][1]-lp[k][1],q[k][2]-lp[k][2]));lp=q;
+  if(process.env.V===name&&i>60&&i<130)console.log(tt.toFixed(2),(h[1]-.085).toFixed(3),q.map(e=>e.slice(0,2).map(v=>v.toFixed(2)).join(',')).join(' | '),K.map(v=>(v*57.3).toFixed(0)).join('/'))}
+ sl.sort((a,b)=>a-b);console.log(name.padEnd(14),'desliz med',(sl[sl.length>>1]*100||0).toFixed(1),'p90',(sl[sl.length*.9|0]*100||0).toFixed(1),'max',(mx*100).toFixed(1),'cm | cadera',pyv.map(v=>v.toFixed(3)).join('-'),'| rodilla',kn.map(v=>(v*57.3).toFixed(0)).join('..'),'| min',(pen*100).toFixed(1),'| salto',(jump*100).toFixed(1))}
+sim('andar .9',()=>.9,null,10);sim('andar 1.4',()=>1.4,null,10);sim('andar 2',()=>2,null,10);sim('trote 3',()=>3,null,10);sim('correr 4.2',()=>4.2,null,10);sim('esprint 7.5',()=>7.5,null,10);sim('mayor .8',()=>.8,null,10,{age:'o',wk:.85,h:.93});sim('nino 1.3',()=>1.3,null,10,{age:'k',h:.7});
+const st=t=>clamp((t%4)*3,0,1.4)*(t%4<2.5?1:Math.max(0,1-(t%4-2.5)*3));sim('arranca/para',st,null,16);sim('curva 1.4',()=>1.4,()=>1.2,10);sim('curva 4.2',()=>4.2,()=>1.6,10);sim('gira parado',()=>0,t=>t%4<2?1.6:0,12);sim('acelera',t=>clamp((t%6)*2,0,7.5)*(t%6<4.5?1:Math.max(0,1-(t%6-4.5)*2)),null,18);sim('lejos 1.4',()=>1.4,null,10,null,25);

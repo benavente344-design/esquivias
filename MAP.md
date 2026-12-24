@@ -27,6 +27,7 @@ data.json       mapa a escala de juego (75 %), GENERADO: no se edita a mano
 herramientas/   mapa_real.json: mapa a tamaño real, el que se edita (OpenStreetMap y comercios)
                 alturas.py: plantas y altura de cada casa medidas por el LiDAR del IGN (ya aplicado a mapa_real.json: b[3]=altura, b[4]=casa de la que se partió)
                 escalar_mapa.py: lo reduce y crea data.json; las gasolineras y el hotel no encogen
+                sentidos.json: sentido real de cada calle y su fuente, el que se edita; sentidos_aplica.py MAPA --quita lo pasa al mapa; sentidos_red.py mira que nadie quede atrapado; sentidos_{ign,esri,flechas}.py y r10_geo.py sacan los datos
                 recortar_casas.py: quita de la calzada las casas (ya aplicado a mapa_real.json)
 manifest.webmanifest, icono-*.png   instalación desde el navegador
 android/        app: compilar.sh, MainActivity.java (WebView a pantalla completa), fuentes y three.js locales
@@ -105,7 +106,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Efectos y reflejos | `---------- post-processing`, `function updCube` | Color, brillo y reflejos de carrocería | Calidad |
 | Calidad | `let GFX`, `let LITE`, `const lk`, `const gfxLbl` | Modos bajo, medio, alto y ultra | `localStorage` |
 | Rendimiento | `---------- rendimiento:`, `const FAR`, `function farTick`, `class FA`, `function slim` | Trocea mallas, recorta por distancia y ahorra memoria | Calidad |
-| Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`) | `edges[].ow` |
+| Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`). `e.uno` = una sola fila; se corrige en `sentidos.json`, nunca a mano | `edges[].ow` |
 | Buscar código y probar | `herramientas/ver.py`, `herramientas/pruebas/probar.sh`, `.claude/skills/esquivias` | Ver definiciones sueltas y lanzar pruebas | — |
 | Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
@@ -116,6 +117,16 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Recolocar vehículo | `recoloca`, `rcTick`, tecla V | Botón al quedarse atascado y en el menú | `edges` |
 | Sombras en móvil | `const SC=` (capa cercana de 52 m, doble búfer que se rehace a trozos), `FA` (capa lejana de 210 m), `lmSh`/`lmFS` (shader), `blobCar` (contacto) | `castShadow`/`receiveShadow` de cada malla | `sun`, `frame` |
 | Fluidez | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |
+| Aceras y soleras | claves `ac` (baldosa) y `ah` (hormigón) de `data.json`, `wkLate`, `limpia()` (quita bordillos de los cruces) | La acera llega hasta la fachada; las genera `escalar_mapa.py` | `D.b`, `D.roads` |
+| Rotondas y accesos | `GLO`, `ISF` (isletas), `e.rm` (ramal), `enE`/`CZ`/`STO` (cebras y stops reales), `STR` (árboles de calle), `__cab` (cables) | Marcas y mobiliario según la foto aérea | `edges` |
+| Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
+| Naves de cerca | `NVW`, `cellQ`/`TQ`, `SOL`, `CPR`; `GATE`/`gateAt` (portones y puertas: no poner nada delante) | Portones, muelles, patio y parcela | `D.b` |
+| Entorno de carretera | `__rur`, `OBR` (zanjas) | Cunetas, postes, pacas | `edges` |
+| Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
+| Personas: andar | `hAnim` (pies fijos en `A.F`), `hBody`, `hLook`, `hRopa`; prueba `pruebas/pasos.js` | Todo campo nuevo de `A` se inicia en `pedMesh` | `hAt` |
+| Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
+| Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
+| Marchas y volúmenes | `engOf`, `EQV`, `MAN`/`MRQ` (manual), `VOL`, `SND.am`, `tacho` | Mismo cambio para física y sonido; se guardan en `esqman` y `esqvol`; prueba `pruebas/motores.js` | `MTR` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
@@ -153,4 +164,5 @@ Todos se procesan en `index.html`.
 - **Rendimiento:** en móvil manda `LITE`; objetivo de 50 fps en gama media.
 - **Textos y comentarios:** en español.
 - **App de Android:** detecta `APP` (agente `EsquiviasApp`). La clave de firma no va en el repo, que es público.
+- **Sentidos:** una calle de sentido único en la realidad lo es en el juego. Marcas y señales se calculan con `edges[].ow`.
 - **Este mapa:** actualízalo al crear, mover o eliminar un módulo o archivo importante.
