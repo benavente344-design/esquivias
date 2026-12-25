@@ -112,7 +112,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
 | Acción | `---------- acción:`, `---------- acrobacias`, `---------- puntos de derrape` | Nitro, saltos y combos | Física |
-| Sonido | `const ENG`, `cook` y `wkRun` (hilo aparte), `hornTick`, `STP` (pasos), `window.__isCob` (adoquín), `function hitBufs`, `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras` | Motores, tráfico, eco, pueblo y golpes | WebAudio |
+| Sonido | `const ENG`, `cook` y `wkRun` (hilo aparte), `hornTick`, `STP` (pasos), `window.__isCob` (adoquín), `function hitBufs`, `function initAudio`, `function audioTick`, `function soundAmb`, `function ambOut`, `---------- sound: extras`, `r6` (Deportiva 600), `SND.nzg`/`nzf` (soplido), `SND.irg` (irregularidad), `tiA` (tirón), `vox` (tope de voces) | Motores, tráfico, eco, pueblo y golpes | WebAudio |
 | Radio | `const STATIONS`, `function radioStep` | Música generada | Sonido |
 
 ### Imagen, tiempo e interfaz
@@ -152,7 +152,7 @@ Todos se procesan en `index.html`.
 - **Código nuevo:** en la sección de su módulo. Si no encaja, abre otra con `// ---------- título ----------`.
 - **Misión:** en `MISSIONS`; con reglas propias, añade su `kind` en `---------- jugabilidad: tipos nuevos`.
 - **Vehículo:** modelo en `car models` y su carácter en `PHY` o `PHM`.
-- **Sonido:** se conecta a `SND.out`; si es corto, usa `sndBurst`, `noiseHit` o `tone`.
+- **Sonido:** se conecta a `SND.out`; si es corto, usa `sndBurst`, `noiseHit` o `tone`. Ganancia nueva: `gain.value=0` antes de programarla, o chasquea.
 - **Emisora:** en `STATIONS` y su rama en `radioStep`.
 - **Objeto en la calle:** comprueba antes `calz` o `nearRoad`, e `insideB`.
 - **Botón de menú:** dentro de `<div id="top">`.
