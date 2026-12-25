@@ -9,15 +9,14 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 | dev | `python3 -m http.server` y abrir `http://localhost:8000` |
 | build (web) | No hay: se sirve `index.html` tal cual |
 | build (APK) | `SDK=… CLAVE=… PASE=… android/compilar.sh salida.apk N` (N sube en cada entrega) |
-| test | No hay pruebas en el repo |
+| Localizar por tema | `python3 herramientas/ver.py -m policia sonido` (solo esas líneas de este mapa) |
+| Leer código | `python3 herramientas/ver.py NOMBRE` · `-u` usos · `-s` secciones · `-l A B` líneas |
+| Probar | `herramientas/pruebas/probar.sh [carpeta] @zona` |
+| Agentes: copia, comprobar, juntar, APK | `python3 herramientas/taller.py` |
 | Regenerar el mapa | `python3 herramientas/escalar_mapa.py herramientas/mapa_real.json data.json .75` |
 | Oír el juego sin altavoz | En la carpeta de `instrumenta.py`: `OUT=x.raw node …/pruebas/nav.js i …/pruebas/grabar.js`, luego `chasquidos.py x.raw` |
-| lint | No hay |
-| Listar secciones del código | `grep -n "// ------" index.html \| cut -c1-160` |
-| Localizar algo | `grep -n "texto" index.html \| cut -c1-160` |
-| Leer un tramo | `sed -n 'A,Bp' index.html \| cut -c1-600` |
 
-`index.html` tiene unas 5.000 líneas, algunas larguísimas: no lo leas entero ni sin `cut`.
+`index.html` tiene unas 7.400 líneas, alguna de 90.000 letras: léelo solo con `ver.py`.
 
 ## 2. Estructura
 
@@ -29,6 +28,8 @@ herramientas/   mapa_real.json: mapa a tamaño real, el que se edita (OpenStreet
                 escalar_mapa.py: lo reduce y crea data.json; las gasolineras y el hotel no encogen
                 sentidos.json: sentido real de cada calle y su fuente, el que se edita; sentidos_aplica.py MAPA --quita lo pasa al mapa; sentidos_red.py mira que nadie quede atrapado; sentidos_{ign,esri,flechas}.py y r10_geo.py sacan los datos
                 recortar_casas.py: quita de la calzada las casas (ya aplicado a mapa_real.json)
+                ver.py (leer código), taller.py (copias, comprobación, fusión, APK), pruebas/
+.claude/        skills/esquivias (flujo de trabajo), agents/ (constructor y revisor)
 manifest.webmanifest, icono-*.png   instalación desde el navegador
 android/        app: compilar.sh, MainActivity.java (WebView a pantalla completa), fuentes y three.js locales
 README.md       presentación y cómo jugar en local
@@ -55,9 +56,17 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Suelo y campos | `---------- ground texture` | Pinta el suelo del mapa | `D.land` |
 | Calles | `---------- roads`, `---------- road graph` | Asfalto y grafo para el tráfico | `D.roads` |
 | Aceras y señales | `---------- calzada:` | Marcas viales (`enCalz` evita pintar en otra calzada), bordillos, señales y mobiliario | Grafo de calles |
+| Aceras y soleras | claves `ac` (baldosa) y `ah` (hormigón) de `data.json`, `wkLate`, `limpia()` (quita bordillos de los cruces) | La acera llega hasta la fachada; las genera `escalar_mapa.py` | `D.b`, `D.roads` |
+| Rotondas y accesos | `GLO`, `ISF` (isletas), `e.rm` (ramal), `enE`/`CZ`/`STO` (cebras y stops reales), `STR` (árboles de calle), `__cab` (cables) | Marcas y mobiliario según la foto aérea | `edges` |
+| Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`). `e.uno` = una sola fila; se corrige en `sentidos.json`, nunca a mano | `edges[].ow` |
+| Entorno de carretera | `__rur`, `OBR` (zanjas) | Cunetas, postes, pacas | `edges` |
 | Casas | `---------- buildings`, `function bldg`, `function roofLife` | Muros y tejados | `D.b` |
+| Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
+| Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
+| Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
 | Ventanas y balcones | `function winDet`, `function winDo`, `function winTick` | Detalle de fachadas, construido al acercarse | Casas |
 | Polígonos | `---------- poligonos industriales` | Naves y parcelas | `D.b` |
+| Naves de cerca | `NVW`, `cellQ`/`TQ`, `SOL`, `CPR`; `GATE`/`gateAt` (portones y puertas: no poner nada delante) | Portones, muelles, patio y parcela | `D.b` |
 | Vegetación y farolas | `---------- trees`, `---------- vegetation`, `---------- street lamps` | Árboles, plantas y luces de calle | Rejilla de calles |
 | Edificios singulares | `---------- ayuntamiento y monumentos`, `---------- edificios singulares`, `---------- Hotel Hidalgo` | Iglesia, ayuntamiento, convento, hotel… | `POI`, `window.__mon` |
 | Plaza Mayor | `// monumento al Quijote en el centro` | Estatua, verjas, bancos, bolardos | `POI`, `D.land` (plaza) |
@@ -65,7 +74,9 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
 | Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
+| Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
 | Solares | `---------- solares del pueblo`, `function hoja` (hojas y cañizo en piezas de color liso) | Huertos, obras y aparcamientos | Rejilla de calles |
+| Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
 | Colisiones | `---------- collision`, `function collide` | Choque contra muros | `grid` |
 
 ### Vehículos y gente
@@ -75,13 +86,18 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Coches | `---------- car models`, `CB` (medidas), `CBART` (dibujo), `cbGeo`, `cbFar`, `CLOD` (salto de detalle), `cpaint`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
 | Motor | `const MTR`, `mCar`, `mStep` | Rpm, marcha, turbo y retención en `c.eg`; lo usan la física y el sonido (en motos, solo el sonido) | `PHY` |
+| Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
+| Marchas y volúmenes | `engOf`, `EQV`, `MAN`/`MRQ` (manual), `VOL`, `SND.am`, `tacho` | Mismo cambio para física y sonido; se guardan en `esqman` y `esqvol`; prueba `pruebas/motores.js` | `MTR` |
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
 | Motos | `---------- motos:`, `function motoWh`, `motoTq`, `motoLand`, `motoSus`, `mrkPose`, `motoRide` (giro, agarre, derrape), `motoPit`, `motoHit`, `motoThrow`, `motoRemount`, `MOTO_DEF`, `---------- circuito de motocross` | Caballito por fuerzas (empuje contra peso, cuerpo del piloto), horquilla, postura, caídas y circuito | Física |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
+| Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
+| Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
 | Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
+| Personas: andar | `hAnim` (pies fijos en `A.F`), `hBody`, `hLook`, `hRopa`; prueba `pruebas/pasos.js` | Todo campo nuevo de `A` se inicia en `pedMesh` | `hAt` |
 
 ### Juego y sonido
 
@@ -89,6 +105,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Misiones | `const MISSIONS`, `function misStart`, `function missionTick` | Lista y lógica | `POI`, `S` |
 | Ofrecer encargos | `const ofrecer`, `function ofAcepta`, `#gpo` | Botón «Hacer misión»: nada empieza sin pulsarlo | Misiones, retos, carreras |
+| Ruta al objetivo | `gpsRoute`, `gpsAim`, `GPS` | Línea en el minimapa, flecha y tiempo de las misiones según el recorrido real | `nodes`, `drawHUD1` |
+| Recolocar vehículo | `recoloca`, `rcTick`, tecla V | Botón al quedarse atascado y en el menú | `edges` |
 | Dinero | `const RICO` | Sin límite mientras se prueba; `RICO=0` devuelve los precios. Usa `puede(n)` y `paga(n)` | `S` |
 | Progreso y garaje | `---------- jugabilidad: fama`, `const GP=`, `function chStart` | Niveles, garaje, retos y sucesos | `S`, misiones |
 | Actividades | `---------- taxi`, `---------- robo de coches`, `---------- carreras callejeras`, `---------- retos de la peña motera` | Trabajos y carreras | Coches, `S` |
@@ -103,31 +121,13 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Tiempo | `---------- tiempo:`, `const WX` | Lluvia, tormenta y niebla | Física, sonido, luces |
 | Día y noche | `---------- day / night`, `skyU` | Sol, luna y color del cielo | `hour` |
 | Luces y sombras | `---------- luces:`, `const LX` | Sombras, faros y resolución dinámica | Calidad |
+| Sombras en móvil | `const SC=` (capa cercana de 52 m, doble búfer que se rehace a trozos), `FA` (capa lejana de 210 m), `lmSh`/`lmFS` (shader), `blobCar` (contacto) | `castShadow`/`receiveShadow` de cada malla | `sun`, `frame` |
 | Efectos y reflejos | `---------- post-processing`, `function updCube` | Color, brillo y reflejos de carrocería | Calidad |
 | Calidad | `let GFX`, `let LITE`, `const lk`, `const gfxLbl` | Modos bajo, medio, alto y ultra | `localStorage` |
 | Rendimiento | `---------- rendimiento:`, `const FAR`, `function farTick`, `class FA`, `function slim` | Trocea mallas, recorta por distancia y ahorra memoria | Calidad |
-| Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`). `e.uno` = una sola fila; se corrige en `sentidos.json`, nunca a mano | `edges[].ow` |
-| Buscar código y probar | `herramientas/ver.py`, `herramientas/pruebas/probar.sh`, `.claude/skills/esquivias` | Ver definiciones sueltas y lanzar pruebas | — |
-| Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
-| Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
-| Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
-| Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
-| Ruta al objetivo | `gpsRoute`, `gpsAim`, `GPS` | Línea en el minimapa, flecha y tiempo de las misiones según el recorrido real | `nodes`, `drawHUD1` |
-| Recolocar vehículo | `recoloca`, `rcTick`, tecla V | Botón al quedarse atascado y en el menú | `edges` |
-| Sombras en móvil | `const SC=` (capa cercana de 52 m, doble búfer que se rehace a trozos), `FA` (capa lejana de 210 m), `lmSh`/`lmFS` (shader), `blobCar` (contacto) | `castShadow`/`receiveShadow` de cada malla | `sun`, `frame` |
-| Fluidez | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |
-| Aceras y soleras | claves `ac` (baldosa) y `ah` (hormigón) de `data.json`, `wkLate`, `limpia()` (quita bordillos de los cruces) | La acera llega hasta la fachada; las genera `escalar_mapa.py` | `D.b`, `D.roads` |
-| Rotondas y accesos | `GLO`, `ISF` (isletas), `e.rm` (ramal), `enE`/`CZ`/`STO` (cebras y stops reales), `STR` (árboles de calle), `__cab` (cables) | Marcas y mobiliario según la foto aérea | `edges` |
-| Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
-| Naves de cerca | `NVW`, `cellQ`/`TQ`, `SOL`, `CPR`; `GATE`/`gateAt` (portones y puertas: no poner nada delante) | Portones, muelles, patio y parcela | `D.b` |
-| Entorno de carretera | `__rur`, `OBR` (zanjas) | Cunetas, postes, pacas | `edges` |
-| Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
-| Personas: andar | `hAnim` (pies fijos en `A.F`), `hBody`, `hLook`, `hRopa`; prueba `pruebas/pasos.js` | Todo campo nuevo de `A` se inicia en `pedMesh` | `hAt` |
-| Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
-| Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
-| Marchas y volúmenes | `engOf`, `EQV`, `MAN`/`MRQ` (manual), `VOL`, `SND.am`, `tacho` | Mismo cambio para física y sonido; se guardan en `esqman` y `esqvol`; prueba `pruebas/motores.js` | `MTR` |
-| Fluidez | `OCC` (no dibuja lo tapado; `OCC.clu` celdas, `OCC.lot` copias, `OCC.off=true` para comparar), `GEM(material)`, `WRM` (se preparan en la carga) | Si se abren o quitan los muros de una casa: `HTOP.delete(anillo)`, o seguirá tapando | `D.b` |
+| Fluidez: ocultación | `OCC` (no dibuja lo tapado; `OCC.clu` celdas, `OCC.lot` copias, `OCC.off=true` para comparar), `GEM(material)`, `WRM` (se preparan en la carga) | Si se abren o quitan los muros de una casa: `HTOP.delete(anillo)`, o seguirá tapando | `D.b` |
+| Fluidez: orden y precarga | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |

@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),R=__dirname+'/apkt5/assets/juego/';
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),R=process.argv[2];
 const T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',woff2:'font/woff2'};
 const s=http.createServer((q,r)=>{const f=R+(q.url=='/'?'index.html':q.url.slice(1));if(!fs.existsSync(f)){console.log('404',q.url);r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]});r.end(fs.readFileSync(f))}).listen(0,async()=>{
 const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});try{

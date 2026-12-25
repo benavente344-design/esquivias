@@ -1,0 +1,6 @@
+// nombres sin definir en un guion: node indefinidos.mjs guion.js  (necesita eslint global)
+import {execSync} from 'child_process';import {createRequire} from 'module';import fs from 'fs';
+const R=createRequire(execSync('npm root -g').toString().trim()+'/eslint/package.json'),{Linter}=R('eslint');
+const ok='THREE window document console performance navigator localStorage requestAnimationFrame cancelAnimationFrame setTimeout clearTimeout setInterval clearInterval fetch location Image AudioContext Worker Blob URL addEventListener removeEventListener innerWidth innerHeight devicePixelRatio screen matchMedia OffscreenCanvas Event MediaMetadata caches indexedDB queueMicrotask MessageChannel AbortController Response CustomEvent DOMMatrix Path2D getComputedStyle history self globalThis alert confirm requestIdleCallback ResizeObserver TextDecoder atob'.split(' ');
+const m=new Linter().verify(fs.readFileSync(process.argv[2],'utf8'),[{languageOptions:{ecmaVersion:2024,sourceType:'script',globals:Object.fromEntries(ok.map(k=>[k,'readonly']))},rules:{'no-undef':'error'}}]);
+const o=m.filter(e=>!/'__/.test(e.message)).map(e=>e.line+': '+e.message);if(o.length){console.log([...new Set(o)].slice(0,20).join('\n'));process.exit(1)}

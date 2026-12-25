@@ -1,5 +1,6 @@
 #!/bin/bash
 # uso: probar.sh [CARPETA_DEL_JUEGO] prueba…   Sintaxis + copia instrumentada + pruebas de dos en dos; salida corta, detalle en $W/NOMBRE.log
+# zonas: @coche @moto @calles @gente @misiones @fluidez @sonido @mapa @tactil @todo
 # W=carpeta de trabajo (def. /tmp/esq)  N=líneas  V=… SOLO=… pasan a la prueba
 H=$(cd "$(dirname "$0")" && pwd); D=$H/../..; [ -f "$1/index.html" ] && { D=$1; shift; }; D=$(cd "$D" && pwd); W=${W:-/tmp/esq}; mkdir -p "$W"
 python3 - "$D/index.html" "$W/_s.js" <<'P' && node --check "$W/_s.js" || exit 1
@@ -8,5 +9,9 @@ open(sys.argv[2],'w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',op
 P
 python3 "$H/instrumenta.py" "$D" "$W/i" || exit 1; cd "$W"; export H W N
 [ -f "$H/three.min.js" ] || (cd "$H" && npm pack three@0.128.0 --silent >/dev/null && tar xzf three-0.128.0.tgz package/build/three.min.js && mv package/build/three.min.js .)
+L=(); for a in "$@"; do case $a in
+ @coche) L+=(coche);; @moto) L+=(moto caballito);; @calles) L+=(trafico sentidos);; @gente) L+=(gente_fuera entrar_salir);; @misiones) L+=(puntos_mision piloto);;
+ @fluidez) L+=(triangulos tiempos basura);; @sonido) L+=(audio);; @mapa) L+=(sentidos gente_fuera puntos_mision fotos);; @tactil) L+=(camara_dedo);;
+ @todo) L+=(nan coche moto caballito trafico sentidos gente_fuera entrar_salir puntos_mision camara_dedo audio triangulos tiempos basura);; *) L+=("$a");; esac; done; set -- "${L[@]}"
 [ $# -gt 0 ] && printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'timeout 110 node "$H/nav.js" "$W/i" "$H/{}.js" > "$W/{}.log" 2>&1; r=$?; echo "== {} $r"; tail -${N:-8} "$W/{}.log" | cut -c1-500'
 exit 0

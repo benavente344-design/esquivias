@@ -1,5 +1,5 @@
 // prueba sin navegador: node r3_gait.js [index.html]  → deslizamiento del pie apoyado, subida de la cadera, rodilla, penetracion
-const fs=require('fs'),t=fs.readFileSync(process.argv[2]||'../R3/index.html','utf8');
+const fs=require('fs'),t=fs.readFileSync(process.argv[2]||(process.argv[2]||__dirname+'/../../index.html'),'utf8');
 const cut=(a,b)=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw a;return t.slice(i,j)};
 const src=cut('// matriz base de la persona','// aspecto aleatorio')+cut('const _t=[0,0]','function hDog(');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,angDiff=(a,b)=>{let d=(b-a)%6.283185;if(d>Math.PI)d-=6.283185;if(d<-Math.PI)d+=6.283185;return d};
