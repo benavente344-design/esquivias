@@ -942,7 +942,7 @@ let dirtM;{const m=dirtM=dsm({color:CAMP?'#b5a37f':'#b48f62'},1);detPatch(m,'dir
   diffuseColor.rgb*=1.+(1.-smoothstep(-pw,pw,d))*on*(fract(h*37.)-.62)*.42;diffuseColor.rgb*=1.-.34*on*nq*lnA(abs(d+.02),.035,lnW(d));
   // grieta transversal sellada con alquitrán, y de cerca las grietas finas del firme viejo
   float cr=abs(S-(c+.5)*13.+4.+(n2-.5)*2.6+(n3-.5)*.5);diffuseColor.rgb*=1.-.34*nq*step(.72,h)*fd*lnA(cr,.03,lnW(S));
-  if(nq>0.){vec4 f=texture2D(nzT,wq*.083+.61);float v=abs(f.r-.5+(f.b-.5)*.16);diffuseColor.rgb*=1.-.36*nq*fd*smoothstep(.5,.64,n1*.55+k1*.45)*(1.-smoothstep(.004,.012+vd*.0009,v));diffuseColor.rgb*=1.+(f.a-.5)*.1*nq;}
+  if(nq>0.){vec4 f=texture2D(nzT,wq*.083+.61);float v=abs(f.r-.5+(f.b-.5)*.16);diffuseColor.rgb*=1.-.2*nq*fd*smoothstep(.54,.7,n1*.55+k1*.45)*smoothstep(.42,.6,f.a*.5+n2*.5)*(1.-smoothstep(.002,.007+vd*.0009,v));diffuseColor.rgb*=1.+(f.a-.5)*.1*nq;}
   diffuseColor.rgb*=1.-.2*nr*fd*step(1.06,tn)*smoothstep(.5,.62,n2)*lnA(abs(vRl.x+.17+(n3-.5)*.05),.02,lnW(vRl.x));}
  float du=smoothstep(.85,.0,e+(n3-.5)*.8+(n2-.5)*.5)*fd;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.465,.40)*(.8+.4*n3),du*.55);
 if(al>hw+.02){float o=abs(vRl.x)-hw,jo=1.-.42*lnA(abs(fract(vRl.w)-.5)-.5,.012,lnW(vRl.w));vec4 w1=texture2D(nzT,vUv*.068),w2=texture2D(nzT,vUv*.372);vec3 b=texture2D(wkT,vUv).rgb*vec3(.84,.827,.804);b=mix(b,vec3(dot(b,vec3(.33)))*vec3(1.03,1.,.94),.45)*(.70+.26*w1.r+.3*w2.g)*(1.-.2*smoothstep(.56,.72,w2.a*.6+w1.g*.45));
