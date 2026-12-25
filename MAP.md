@@ -86,7 +86,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Coches | `---------- car models`, `CB` (medidas), `CBART` (dibujo), `cbGeo`, `cbFar`, `CLOD` (salto de detalle), `cpaint`, `function mkCar` | Modelos y creación | `mat` |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
 | Motor | `const MTR`, `mCar`, `mStep` | Rpm, marcha, turbo y retención en `c.eg`; lo usan la física y el sonido (en motos, solo el sonido) | `PHY` |
-| Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide` | `hAt`, `CB` |
+| Física del coche | `carDyn` (ruedas y agarre), `carK` (ejes), `SUS`/`susp`/`whG` (suspensión), `vC`/`vR` (círculos de choque) | Solo coches; la moto va por `motoRide`. `PHY` = cifras reales ×1,33 (mapa al 75 %); `c.abF` ABS o bloqueo; `nPeg` recula si queda clavado; `kI` inercia en choques; `PRW`/`PRB` peso y rebote de objetos | `hAt`, `CB` |
 | Marchas y volúmenes | `engOf`, `EQV`, `MAN`/`MRQ` (manual), `VOL`, `SND.am`, `tacho` | Mismo cambio para física y sonido; se guardan en `esqman` y `esqvol`; prueba `pruebas/motores.js` | `MTR` |
 | Golpes en la chapa | `function golpe`, `function golpeTick` | Abolladuras, faros rotos y reparación, por shader | Física, taller |
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
