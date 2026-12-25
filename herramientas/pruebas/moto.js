@@ -7,7 +7,10 @@ const a0=m.a;K.up=true;let t=0;const X=m.x,Z=m.z;run(90);o.vel90=(m.pf*3.6)|0;K.
 // velocidad punta en recta
 let best=null;for(const e of E.edges){if(e.w<8)continue;const n=e.pts.length,d=Math.hypot(e.pts[n-2]-e.pts[0],e.pts[n-1]-e.pts[1]);if(d/e.len>.995&&(!best||d>best.d))best={e,d}}const q=best.e.pts,n=q.length,al=Math.atan2(q[n-1]-q[1],q[n-2]-q[0]);
 const pos=(c,s,v)=>Object.assign(c,{x:q[0]+Math.cos(al)*s,z:q[1]+Math.sin(al)*s,a:al,vx:Math.cos(al)*v,vz:Math.sin(al)*v,pf:v,dmg:0,yr:0,steer:0,ok:null,gl:undefined});
-pos(m,5,0);P.car=m;K.up=true;t=0;while(m.pf<27.8&&t<9){E.step(dt);t+=dt}o['moto 0-100']=+t.toFixed(2);clr();
+// la recta se despeja cada paso: antes un coche del tráfico parado 8 m delante la frenaba y salían 5-9 s
+const estor=cars.filter(c=>c!==m&&!(c.moto&&c.type==='npc')),motosN=cars.filter(c=>c!==m&&c.moto&&c.type==='npc');cars.length=0;cars.push(m);const oc=peds.filter(p=>!p.hid);oc.forEach(p=>{p.hid=true});
+pos(m,5,0);P.car=m;K.up=true;t=0;while(m.pf<27.8&&t<9){for(let i=cars.length;i--;)if(cars[i]!==m)cars.splice(i,1);E.step(dt);t+=dt}
+cars.push(...estor,...motosN);oc.forEach(p=>{p.hid=false});o['moto 0-100']=+t.toFixed(2);clr();
 // caida contra un coche
 if(P.car!==m){P.car=m}pos(m,40,16);const w=cars.find(c=>c.type=='free'&&!c.moto&&!c.gti);Object.assign(w,{x:q[0]+Math.cos(al)*55,z:q[1]+Math.sin(al)*55,a:al+1.57,vx:0,vz:0});run(60);o.caida=[P.car===null,+(P.fall||0).toFixed(2)];run(120);o.levanta=!(P.fall>0);
 // tirar a un motorista
