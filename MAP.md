@@ -135,6 +135,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Efectos y reflejos | `---------- post-processing`, `function updCube` | Color, brillo y reflejos de carrocería | Calidad |
 | Calidad | `let GFX`, `let LITE`, `const lk`, `const gfxLbl` | Modos bajo, medio, alto y ultra | `localStorage` |
 | Rendimiento | `---------- rendimiento:`, `const FAR`, `function farTick`, `class FA`, `function slim` | Trocea mallas, recorta por distancia y ahorra memoria | Calidad |
+| Prueba de rendimiento | `PRUE` (`#prb`, `window.__prb`) | Recorrido fijo de 5 tramos en Ajustes > Imagen; tarjeta con fps, ms, GPU y ajuste recomendado (`rec`, `usa`) | `loop`, `gpsRoute`, `LX.esc`, `WX` |
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
 | Fluidez: ocultación | `OCC` (no dibuja lo tapado; `OCC.clu` celdas, `OCC.lot` copias, `OCC.off=true` para comparar), `GEM(material)`, `WRM` (se preparan en la carga) | Si se abren o quitan los muros de una casa: `HTOP.delete(anillo)`, o seguirá tapando | `D.b` |
 | Fluidez: orden y precarga | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |

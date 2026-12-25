@@ -47,12 +47,17 @@ def mapa(d,rel=False):
 def junta(ds):
     mal=0
     for d in ds:
-        d=os.path.abspath(d);q=sp.run(['git','merge-file','-p','--diff3','-L','repo','-L','base','-L','copia',R+'/index.html',d+'/base/index.html',d+'/index.html'],capture_output=True,text=True,encoding='utf8');n=q.returncode
+        d=os.path.abspath(d);q=sp.run(['git','merge-file','-p','--diff3','-L','repo','-L','base','-L','copia',R+'/index.html',d+'/base/index.html',d+'/index.html'],capture_output=True,text=True,encoding='utf8');n=q.returncode;sal=q.stdout
+        if n:# misma línea larga tocada en sitios distintos: se vuelve a juntar palabra a palabra
+            with tempfile.TemporaryDirectory() as T:
+                for k,f in enumerate((R+'/index.html',d+'/base/index.html',d+'/index.html')):open(f'{T}/{k}','w',encoding='utf8').write(''.join(('¶' if w=='\n' else w)+'\n' for w in re.findall(r'\w+|[^\S\n]+|\n|[^\w\s]',rd(f))))
+                w=sp.run(['git','merge-file','-p']+[f'{T}/{k}' for k in range(3)],capture_output=True,text=True,encoding='utf8')
+                if w.returncode==0:sal=''.join('\n' if l=='¶' else l for l in w.stdout[:-1].split('\n'));n=0;print(os.path.basename(d),'juntado por palabras')
         if n:
             x=d+'/choques.html';open(x,'w',encoding='utf8').write(q.stdout);print(os.path.basename(d),n,'choques →',x);choques(q.stdout);mal=1;continue
         a,b,c=(json.loads(rd(f)) for f in(H+'/mapa_real.json',d+'/base/mapa_real.json',d+'/mapa_real.json'));ks=[k for k in c if c[k]!=b.get(k)];ch=[k for k in ks if a.get(k)!=b.get(k)]
         if ch:print(os.path.basename(d),'el mapa choca en',ch);mal=1;continue
-        t=d+'/junto.html';open(t,'w',encoding='utf8').write(q.stdout);e=comprueba(t)
+        t=d+'/junto.html';open(t,'w',encoding='utf8').write(sal);e=comprueba(t)
         if e:print(os.path.basename(d),'junta mal:',*e);mal=1;continue
         shutil.copy(t,R+'/index.html')
         if ks:
