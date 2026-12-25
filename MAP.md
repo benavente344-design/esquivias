@@ -83,6 +83,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
 | Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz`, `placeBar` (clientes; prueba `gente_bar`) | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
+| Locales reales | `herramientas/locales.json` (decisión, dirección y fuente de cada uno); `sh('local','nombre')` enlaza misiones | En `shops` solo van los confirmados; nave sin local, solo número | `D.shops` |
 | Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
 | Solares | `---------- solares del pueblo`, `function hoja` (hojas y cañizo en piezas de color liso) | Huertos, obras y aparcamientos | Rejilla de calles |
 | Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
@@ -114,6 +115,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
 | Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
 | Personas: andar | `hAnim` (pies fijos en `A.F`), `hBody`, `hLook`, `hRopa`; prueba `pruebas/pasos.js` | Todo campo nuevo de `A` se inicia en `pedMesh` | `hAt` |
+| Protagonista a pie | rama a pie de `update`: `P.sp` velocidad, `P.va` dirección real, `P.tw` giro, `P.gs` pendiente, `P.wl`/`P.wa` deslizar por muro | Poses y sonido de pasos en `hAnim` | `hAt` |
 | Personas: cara y ropa | `L.fm` (hLook, cara propia, texels 59-60 de `HM.bt`; libres 235 y 244-255), `G.gor`/`L.cf` (gorra de paño), `L.gc` (gafas), `L.hv` (volumen de pelo), `HM.own/owi/owt` | Los colores y rasgos solo se escriben al cambiar de dueño o ropa, con repaso cada 16 imágenes | `hAnim` |
 | Personas: luz y tonel | Luz directa Lambert recortada a 0 en `LX` (con MSAA salía negativa: puntos negros); normal del cuello en `hSkinMats`; tonel de bar `barrilG`/`barrilM` (3 piezas lisas con `mat()` para que se junten), `placeBar` reserva su hueco | | `hSkinMats` |
 | Vida por horas | `tramo`, `HGEN`/`HTER`, `vidaW`, `pedEdad`, `pedBanco`, `pedCorro`, `pedMira` | Cuánta gente, dónde y qué hace según hora y lluvia; reacciones | `hour`, `SHOPS`, `HCOL`, `BNK` |

@@ -1,0 +1,1940 @@
+{
+ "nota": "Contraste de los locales del juego con la guía comercial municipal, CartoCiudad, OpenStreetMap y directorios (dic. 2026). Solo entran en el mapa los confirmados.",
+ "locales": [
+  {
+   "nombre": "Hayana Garden Pet",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Madiport",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Grupo Alindor",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Bar Cafetería Centro de Día",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Agricultural TTS",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Indara Sanación Energética",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Stulz",
+   "decision": "se mueve",
+   "direccion": "Calle Overa 20",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada; estaba a 192 m"
+  },
+  {
+   "nombre": "Bandas Toledo S.l.",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Aluminios Y Montajes Godoy",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Ríocamping",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Elena Sound Yoga",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Can De L’ausina",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Talleres Yepes",
+   "decision": "se queda",
+   "direccion": "Carretera de Serranillos s/n",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Talleres V12",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Locoex Ascoel S.a.l.",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Muelles Toledo",
+   "decision": "se queda",
+   "direccion": "Calle La Rioja 36",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Magon Aceros Perfilados",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Rolanman Grafic, S.l.",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Aceges Aceites Usados",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Atlántida Homes (Fábrica)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Restaurante Hermanos Romero",
+   "decision": "se queda",
+   "direccion": "Calle La Rioja 14",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/hnos-romero",
+   "motivo": "Dirección confirmada",
+   "antes": "Hermanos Romero"
+  },
+  {
+   "nombre": "Chatarrería de Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Cabisuar",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Plataforma Madrid",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Armarios Trialux 2000 S.l.",
+   "decision": "se queda",
+   "direccion": "Camino de Toledo 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "DOS x DOS",
+   "decision": "se queda",
+   "direccion": "Calle Islas Baleares 20",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Floorquimia",
+   "decision": "se queda",
+   "direccion": "Camino de Toledo 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Redama Soluciones Energéticas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Vencasa La Sagra",
+   "decision": "se queda",
+   "direccion": "Calle Cataluña 17",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Metalisteriamedular",
+   "decision": "se queda",
+   "direccion": "Calle Cataluña 7",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "CENTRO CANINO DOGQUIJOTE",
+   "decision": "se queda",
+   "direccion": "Camino de los Quemadales s/n",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Aceites El Amigo",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "De otro municipio o sin dirección en Esquivias"
+  },
+  {
+   "nombre": "Campa Automoción",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Cobra Safes",
+   "decision": "se queda",
+   "direccion": "Calle Islas Baleares 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Viveros Esquivias",
+   "decision": "se queda",
+   "direccion": "CM-4010 km 7",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Masterpanel Oficinas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Dogs & Sports",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Mercería Mari Carmen",
+   "decision": "se mueve",
+   "direccion": "Calle Pozas 5",
+   "fuente": "https://www.cylex.es/esquivias/mercer%C3%ADa-mari-carmen-12973168.html",
+   "motivo": "Dirección confirmada; estaba a 45 m"
+  },
+  {
+   "nombre": "De Marpisan Alimentación Animal",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Stoianov Electric",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Cafetería La Fuente",
+   "decision": "se mueve",
+   "direccion": "Plaza Mayor 5",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/cafeteria-la-fuente",
+   "motivo": "Dirección confirmada; estaba a 38 m"
+  },
+  {
+   "nombre": "Academia EnseñArte",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 6",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Luma Automatismos",
+   "decision": "se queda",
+   "direccion": "Calle Asturias 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Talleres Chiri",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Esquivias Doner Kebab",
+   "decision": "se queda",
+   "direccion": "Calle Tahona 2",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/doner-kebab",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Centro de Estética Esther Díaz",
+   "decision": "se queda",
+   "direccion": "Plaza de Don Quijote 2",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Aceites Hermida",
+   "decision": "se queda",
+   "direccion": "Plaza del Carril 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Transformados del Acero",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Embasur Embalajes De Madera S.l.u.",
+   "decision": "se queda",
+   "direccion": "Avenida de Castilla-La Mancha 11",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Terrazos San Sebastián",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Cerrado, extinguido o en liquidación"
+  },
+  {
+   "nombre": "Viajes Moya Travel",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "De otro municipio o sin dirección en Esquivias"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Mundopanel Centro",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Alucohi Fernando Martín Fernández",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Trucks & Bus Esquivias 2016 S.L.",
+   "decision": "se mueve",
+   "direccion": "Camino de Madrid 40",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada; estaba a 1370 m"
+  },
+  {
+   "nombre": "Clínica Podológica",
+   "decision": "se queda",
+   "direccion": "Calle Jabonería 11",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Pan Luismi",
+   "decision": "se queda",
+   "direccion": "Calle Barranco 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Farmacia Óptica Dorrego",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 13",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Punto Joven De Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "La actividad municipal existe, pero no ahí"
+  },
+  {
+   "nombre": "Pelu De Princesas",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 1",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Rústicas El Regacho S A T",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "De otro municipio o sin dirección en Esquivias"
+  },
+  {
+   "nombre": "Sandra PM Fotografía",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 9",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Supermercados Sánchez García",
+   "decision": "se queda",
+   "direccion": "Cuesta del Carril 3",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Montajes Electricos Torrejon Hnos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Magon Aceros",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Dogquijote Solcan",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Adaix Correduría de Seguros",
+   "decision": "se mueve",
+   "direccion": "Plaza Mayor 6",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada; estaba a 64 m"
+  },
+  {
+   "nombre": "Servicios Sociales",
+   "decision": "se queda",
+   "direccion": "Calle Jabonería 14",
+   "fuente": "https://www.esquivias.es/instalaciones/oficina-de-la-vivienda",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Carnicerías Paco",
+   "decision": "se queda",
+   "direccion": "Calle Barranco 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Churrería La Rosca",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 2",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "MAPFRE",
+   "decision": "se queda",
+   "direccion": "Travesía Granados 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Cervecería Lórien",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 6",
+   "fuente": "https://www.tripadvisor.es/Restaurants-g1078702-Esquivias_Province_of_Toledo_Castile_La_Mancha.html",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Taxi Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Centro de Asistencia Social",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "El Despacho de Inma",
+   "decision": "se queda",
+   "direccion": "Calle Cura Pero Pérez 2",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Materiales Fernando Martín",
+   "decision": "se queda",
+   "direccion": "Calle Valdemigas 11",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Diven Plus Pvc Y Aluminio-fabricante",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Bar Restaurante Hnos. Romero",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "La Flor de Esquivias",
+   "decision": "se queda",
+   "direccion": "Calle Alcalá de Henares 19",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Mesón Cervantes",
+   "decision": "se queda",
+   "direccion": "Plaza de España 4",
+   "fuente": "https://www.tripadvisor.es/Restaurants-g1078702-Esquivias_Province_of_Toledo_Castile_La_Mancha.html",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Soliss Seguros",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 12",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Club de Boxeo Daniel Fadina",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Centro de Salud",
+   "decision": "se queda",
+   "direccion": "Centro de Salud",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Banco Santander",
+   "decision": "se queda",
+   "direccion": "Calle Lepanto 8",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Unicaja Banco",
+   "decision": "se queda",
+   "direccion": "Calle Cura Pero Pérez 1",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Casino Rock Bar",
+   "decision": "se queda",
+   "direccion": "Plaza de España 14",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/casino-rock-bar",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Autoescuela Hermisán",
+   "decision": "se queda",
+   "direccion": "Calle Sancho Panza 5",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Tucolonia",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Toledo Rótulos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Ekv Seguridad",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Fisioterapia MSD",
+   "decision": "se queda",
+   "direccion": "Plaza de España 10",
+   "fuente": "https://redmedica.es/medico-en-esquivias-fisioterapia-msd-31920/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "BBVA",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Ávalos 1",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Ferretería Hermida",
+   "decision": "se queda",
+   "direccion": "Paseo de los Álamos 10",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Panificadora Esquiviana",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 18",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Pintura y Decoración",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Enredes",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Eurocaja Rural",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Ávalos 12",
+   "fuente": "https://eurocajarural.es/oficina/68",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Ganoderma y Espirulina",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Stetic Ceres",
+   "decision": "se queda",
+   "direccion": "Calle Luisa Biaggi 30",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Ignis Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Vinted Go Parcel Shop",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Lápiz y Color",
+   "decision": "se queda",
+   "direccion": "Calle Doctor Pedro Recio 8",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Sara Peluquería y Estética",
+   "decision": "se queda",
+   "direccion": "Calle Doctor Pedro Recio 13",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Irene Moreno Fisioterapia",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 29",
+   "fuente": "https://redmedica.es/medico-en-esquivias-fisioterapia-y-osteopatia-irene-moreno-32138/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "M R Estilistas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Tris Tras",
+   "decision": "se queda",
+   "direccion": "Calle Luisa Biaggi 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Clínica Dental Esquivias",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Ávalos 8",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Aceitunas Simón",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Farmacia Fátima Nebot",
+   "decision": "se queda",
+   "direccion": "Plaza de Don Quijote 5",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Reformas Y Construcciones Jnr",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Joyería Relojería May",
+   "decision": "se queda",
+   "direccion": "Calle Gitanilla 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Clínica Dental Cristina Ramírez",
+   "decision": "se queda",
+   "direccion": "Calle Catalina de Palacios 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Terrazos La Ontanilla Sa",
+   "decision": "se queda",
+   "direccion": "Calle Luisa Biaggi 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "El Patio Lounge",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Gaper",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "De otro municipio o sin dirección en Esquivias"
+  },
+  {
+   "nombre": "Planet Fitness",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 22",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "DIA",
+   "decision": "se queda",
+   "direccion": "Calle Finados 20",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Trialux 2000",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Carlos de Diego Fotografía",
+   "decision": "se queda",
+   "direccion": "Calle San Roque 12",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Hostal Dulcinea",
+   "decision": "se queda",
+   "direccion": "Camino de Madrid 18",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Deluxir",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Intecsecurity",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "BDG Arquitectura",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Correos",
+   "decision": "se queda",
+   "direccion": "Oficina de Correos",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Banda De Música Villa De Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "La actividad municipal existe, pero no ahí"
+  },
+  {
+   "nombre": "Guitarras Manuel Rodriguez And Sons",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Cerrado, extinguido o en liquidación"
+  },
+  {
+   "nombre": "Complejo Hh",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Peluquería Líos De Liar",
+   "decision": "se queda",
+   "direccion": "Calle Caridad 18",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Casa de Cultura de Esquivias",
+   "decision": "se queda",
+   "direccion": "Casa de Cultura",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "EURO-TLM",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Farmacia Isabel García Bonet",
+   "decision": "se queda",
+   "direccion": "Calle Tajo 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Autoescuela Esquivias",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 30",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Repsol",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 35",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Recambios Luma",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Weberp",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Peluquería Mari Carmen",
+   "decision": "se queda",
+   "direccion": "Calle Santa Rita 5",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Magón Aceros Oficinas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Magon Aceros",
+   "decision": "se queda",
+   "direccion": "Calle Persiles y Segismunda 15",
+   "fuente": "https://magon.es/contacto/",
+   "motivo": "Dirección confirmada",
+   "antes": "Magon Metales Perfilados"
+  },
+  {
+   "nombre": "Fisioterapia Natalia Torrejón",
+   "decision": "se queda",
+   "direccion": "Calle Plata 18",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Tienda-Cooperativa El Quijote",
+   "decision": "se queda",
+   "direccion": "Calle Rinconete y Cortadillo 8",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Bar Asador Genesis",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 40",
+   "fuente": "https://www.paginasamarillas.es/f/esquivias/bar-asador-genesis_230621898_000000001.html",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Hexagon the Club",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 33",
+   "fuente": "https://www.facebook.com/hexagontheclub/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Supercor Stop & Go",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "GASOLEOS TOLEDO SL",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Hitoil, S.L.",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 30",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "HH-Complejo Bodas Eventos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Sintrastos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Rejillas Y Difusores",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 51",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Hicomat Logística Y Transporte",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Cerrado, extinguido o en liquidación"
+  },
+  {
+   "nombre": "Ahorramas",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 48",
+   "fuente": "https://www.ahorramas.com",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Masterpanel",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Consultorio de Ginecologia",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Dogquijote Escuela De Adiestramiento",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Citoit System",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Eurohielo",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Peña Taurina El Puyazo",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Acomatic",
+   "decision": "se queda",
+   "direccion": "Calle Overa 7",
+   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Xdsystem",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Van Your Way Autocaravanas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Peluquería y Estética Vanessa",
+   "decision": "se mueve",
+   "direccion": "Calle Alcalá de Henares 5",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada; estaba a 552 m"
+  },
+  {
+   "nombre": "Servivending Esquivias S.l.",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Gruas Javier Martin Portero",
+   "decision": "se queda",
+   "direccion": "Avenida de Castilla-La Mancha 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Battlefield Laser Combat Madrid",
+   "decision": "fuera",
+   "direccion": "Calle Techoso 18",
+   "fuente": "https://battlefieldlasercombat.com",
+   "motivo": "Existe, pero el punto del mapa queda a 220 m de su calle; sin sitio seguro"
+  },
+  {
+   "nombre": "Cyges Gestión",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Producciones Candilejas SL",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Restaurante Deleite",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Cerrado, extinguido o en liquidación"
+  },
+  {
+   "nombre": "Psmanser",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Club Deportivo Judo Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Abc Sweetcake Tartas",
+   "decision": "se queda",
+   "direccion": "Calle Chile 8",
+   "fuente": "https://www.miltartas.com",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Covaz Promociones S L",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Acasa10",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Grupo Yco",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Grupo Kesher",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "ECUAJARDIN",
+   "decision": "se queda",
+   "direccion": "Calle Valdemigas 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "A Productos Y Servicios",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Cromados Y Pulidos Decometal",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "DelCarmen detalles",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Instalaciones Yañez",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Hidalgo Hotel Esquivias",
+   "decision": "se queda",
+   "direccion": "Carretera de Borox (Pol. La Serna)",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Reciclajes Cano",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Aceitunas Delgado",
+   "decision": "se queda",
+   "direccion": "Calle Salvador Dalí 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Lotería Miguel de Cervantes",
+   "decision": "se queda",
+   "direccion": "Paseo de los Álamos 13",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Solados",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Transportes",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Alfombras Mas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Alimentación Torrejón",
+   "decision": "se queda",
+   "direccion": "Calle Juan Palacios 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Salón de Estética",
+   "decision": "se queda",
+   "direccion": "Calle Plata 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Autoescuela Jarama",
+   "decision": "se queda",
+   "direccion": "Plaza de Astrana Marín 6",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Autotalleres Esquivias, Sla.",
+   "decision": "se queda",
+   "direccion": "Avenida de Castilla-La Mancha 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Barricas de Madera",
+   "decision": "se queda",
+   "direccion": "Calle Asturias 14",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Frutos Secos y Encurtidos",
+   "decision": "se queda",
+   "direccion": "Calle Pozas 30",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Arquitectos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Calzados y Deportes Porto",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Ávalos 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Carnicería Miguel Ángel",
+   "decision": "se queda",
+   "direccion": "Calle Finados 20",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Centro Veterinario Esquivias",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Cerrajería Hnos. Amor",
+   "decision": "se queda",
+   "direccion": "Carretera de Illescas 2",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Chup Chup",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 10",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Zumba y Voleibol Esquivias",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Clínica Dental Rosalía Cikacz",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 28",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Coaliment",
+   "decision": "se queda",
+   "direccion": "Calle Valdemigas 2",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Comercial MG-Clean",
+   "decision": "se queda",
+   "direccion": "Calle Montes 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Instalación Eléctrica",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Marpisan Mascotas",
+   "decision": "se queda",
+   "direccion": "Calle Pedro Chicote 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "El Corte Chino",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 46",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Tabacos",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 25",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Fábrica de Hielos Eurohielo",
+   "decision": "se queda",
+   "direccion": "Avenida de Castilla-La Mancha 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Frutas Javier Ocaña",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 46",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "La Huerta de Mohamed",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 21",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Frutos Secos Chemi",
+   "decision": "se queda",
+   "direccion": "Calle Cura Pero Pérez 3",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Full And Go",
+   "decision": "se queda",
+   "direccion": "Camino de Madrid (Full and Go)",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Sentidos Logopedia",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 34",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Gallardo Automoción",
+   "decision": "se queda",
+   "direccion": "Avenida de Castilla-La Mancha 15",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Beauty Graci",
+   "decision": "se queda",
+   "direccion": "Calle Valdemigas 63",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Gráficas Cervantes",
+   "decision": "se queda",
+   "direccion": "Carretera de Borox 29",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Colchones Hermida",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Transportes",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Arquitectos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Iberstand",
+   "decision": "se queda",
+   "direccion": "Calle Toledo 6",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Illescar",
+   "decision": "se queda",
+   "direccion": "Calle Ugena 6",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Indeca Cajoneras",
+   "decision": "se queda",
+   "direccion": "Camino de Toledo 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Inmobiliaria Gestioland",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 12",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Arquitectos",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Construcción",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Transportes",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Logística Xpo Logistic",
+   "decision": "se queda",
+   "direccion": "Calle Cataluña 29",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Makrodesguaces",
+   "decision": "se queda",
+   "direccion": "Desguace Makrodesguaces",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Pinturas",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Marsan",
+   "decision": "se queda",
+   "direccion": "Calle Malvar 50",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Master Panel",
+   "decision": "se queda",
+   "direccion": "Calle Toledo 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Moblaje Anchelu",
+   "decision": "se queda",
+   "direccion": "Calle La Rioja 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Asesoría Olivares Pascual",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Ávalos 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Cerrajería",
+   "decision": "se queda",
+   "direccion": "Calle La Rioja 16",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Palets Rempal",
+   "decision": "se queda",
+   "direccion": "Calle Asturias 24",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Peluquería Pauli",
+   "decision": "se queda",
+   "direccion": "Calle Juan Palacios 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Industria del Metal",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Nombre genérico: la única ficha parecida es una dirección fiscal"
+  },
+  {
+   "nombre": "Peluquería Canina Leticia",
+   "decision": "se queda",
+   "direccion": "Calle Santa Rita 4",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Peluquería Paula",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 8",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Prisca Projects",
+   "decision": "se queda",
+   "direccion": "Plaza de Astrana Marín 8",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Construcción",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Regalos Yoli",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 44",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Servicios de Agua Herit Esquivias",
+   "decision": "se queda",
+   "direccion": "Calle Catalina de Palacios 11",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Solinser",
+   "decision": "se queda",
+   "direccion": "Travesía Granados 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Subzero",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 12",
+   "fuente": "https://www.cylex.es/esquivias/",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "UDACO Supermercados",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "Vinos y Aceites Ángel Mateo",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Duplicado de otro local ya confirmado"
+  },
+  {
+   "nombre": "Gastrobar La Línea",
+   "decision": "se queda",
+   "direccion": "Plaza Mayor 2",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/gastro-bar-linea",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Paquito's Bar",
+   "decision": "se queda",
+   "direccion": "Calle Juan de Austria 24",
+   "fuente": "https://www.esquivias.es/lugares/donde-comer/paquitos-bar",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Café Bar Ático",
+   "decision": "se queda",
+   "direccion": "Paseo de la Galatea 26",
+   "fuente": "https://www.tripadvisor.es/Restaurants-g1078702-Esquivias_Province_of_Toledo_Castile_La_Mancha.html",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Churrería En Roscate",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "",
+   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+  },
+  {
+   "nombre": "Frutería Miguel Ángel Mateo",
+   "decision": "se queda",
+   "direccion": "Calle Barranco 1",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Chari Mercería",
+   "decision": "se queda",
+   "direccion": "Cuesta del Carril 10",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Electrocasión",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Existe, pero no hay dirección fiable"
+  },
+  {
+   "nombre": "Peluquería Centro de Día",
+   "decision": "se queda",
+   "direccion": "Calle Jabonería 14",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada",
+   "antes": "Peluquería La Barbacana"
+  },
+  {
+   "nombre": "Biblioteca Rafael Alberti",
+   "decision": "se queda",
+   "direccion": "Calle Sancho Panza 21",
+   "fuente": "https://www.esquivias.es/mapas/biblioteca-publica-rafael-alberti",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Autocares F. Guardia",
+   "decision": "se queda",
+   "direccion": "Plaza de Astrana Marín 5",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Restauración de Muebles Hermida",
+   "decision": "se queda",
+   "direccion": "Calle Carranque 14",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "CEIP Miguel de Cervantes",
+   "decision": "se queda",
+   "direccion": "CEIP Miguel de Cervantes",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "CEIP Catalina de Palacios",
+   "decision": "se queda",
+   "direccion": "CEIP Catalina de Palacios",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Escuela Infantil Sancho Panza",
+   "decision": "se queda",
+   "direccion": "Escuela Infantil Sancho Panza",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "(profesional autónomo)",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
+   "motivo": "Autónomo o empresa con domicilio en una vivienda: no hay prueba de local a pie de calle"
+  },
+  {
+   "nombre": "CEE Reino de Tule",
+   "decision": "se queda",
+   "direccion": "CEE Reino de Tule",
+   "fuente": "https://www.openstreetmap.org/#map=16/40.1035/-3.7700",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Policía Local",
+   "decision": "se queda",
+   "direccion": "Plaza de Don Quijote 2",
+   "fuente": "https://www.esquivias.es",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Punto Limpio",
+   "decision": "se queda",
+   "direccion": "Carretera de Borox 39E",
+   "fuente": "https://www.esquivias.es/instalaciones/punto-limpio",
+   "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Parador Ruta Quijote",
+   "decision": "se queda",
+   "direccion": "Parque Ruta del Quijote",
+   "fuente": "https://www.esquivias.es/mapas/parador-ruta-quijote",
+   "motivo": "Dirección confirmada"
+  }
+ ]
+}
