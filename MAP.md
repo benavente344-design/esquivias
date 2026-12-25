@@ -101,6 +101,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Personas | `---------- gente:`, `---------- cuerpos de superficie`, `---- actividades` | Cuerpos, andares y vida en la calle | Rejilla de calles |
 | Personas: andar | `hAnim` (pies fijos en `A.F`), `hBody`, `hLook`, `hRopa`; prueba `pruebas/pasos.js` | Todo campo nuevo de `A` se inicia en `pedMesh` | `hAt` |
 | Vida por horas | `tramo`, `HGEN`/`HTER`, `vidaW`, `pedEdad`, `pedBanco`, `pedCorro`, `pedMira` | Cuánta gente, dónde y qué hace según hora y lluvia; reacciones | `hour`, `SHOPS`, `HCOL`, `BNK` |
+| Pasos de peatones y gente | `e.zb` (se llena al pintar la cebra), `pedPlan`, `pedBord`, `pedCross` | Solo se cruza por paso pintado | `cebra` |
+| Perros por raza | `H_RZ` (talla, ancho, pata), `hDog` | Tamaño y forma | `hLook` |
 
 ### Juego y sonido
 
