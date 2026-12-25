@@ -10,8 +10,8 @@ P
 python3 "$H/instrumenta.py" "$D" "$W/i" || exit 1; cd "$W"; export H W N
 [ -f "$H/three.min.js" ] || (cd "$H" && npm pack three@0.128.0 --silent >/dev/null && tar xzf three-0.128.0.tgz package/build/three.min.js && mv package/build/three.min.js .)
 Z=(); for a in "$@"; do case $a in
- @coche) Z+=(coche);; @moto) Z+=(moto caballito);; @calles) Z+=(trafico sentidos);; @gente) Z+=(gente_fuera gente_bar entrar_salir);; @misiones) Z+=(puntos_mision piloto);;
+ @coche) Z+=(coche cuestas);; @moto) Z+=(moto caballito);; @calles) Z+=(trafico sentidos);; @gente) Z+=(gente_fuera gente_bar entrar_salir);; @misiones) Z+=(puntos_mision piloto);;
  @fluidez) Z+=(triangulos tiempos basura);; @sonido) Z+=(audio);; @mapa) Z+=(sentidos gente_fuera puntos_mision fotos);; @tactil) Z+=(camara_dedo);;
- @todo) Z+=(nan coche moto caballito trafico sentidos gente_fuera gente_bar entrar_salir puntos_mision camara_dedo audio triangulos tiempos basura);; *) Z+=("$a");; esac; done; set -- "${Z[@]}"
+ @todo) Z+=(nan coche cuestas moto caballito trafico sentidos gente_fuera gente_bar entrar_salir puntos_mision camara_dedo audio triangulos tiempos basura);; *) Z+=("$a");; esac; done; set -- "${Z[@]}"
 [ $# -gt 0 ] && printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'timeout 110 node "$H/nav.js" "$W/i" "$H/{}.js" > "$W/{}.log" 2>&1; python3 "$H/resumen.py" {} $? "$W/{}.log"'
 exit 0

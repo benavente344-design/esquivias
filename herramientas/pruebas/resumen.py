@@ -7,7 +7,7 @@ m=lambda r:[float(x) for x in re.findall(r,t)]
 B={'nan':lambda:'carga ms' in t and 'NaN' not in t,'coche':lambda:m(r'"ins":(\d+)')==[0] and m(r'"stk":(\d+)')==[0] and m(r'golpes/km":([\d.]+)')[0]<4,
 'trafico':lambda:'"colas"' in t and sum(m(r'"colas":(\d+)'))==0,'gente_fuera':lambda:m(r'fuera de casco (\d+)')[0]<=5,'gente_bar':lambda:m(r'en calzada (\d+)')==[0],
 'sentidos':lambda:m(r'"contra":(\d+)')==[0],'puntos_mision':lambda:'sin punto: ninguno' in t,'audio':lambda:m(r'ganancias mal (\d+)')==[0] and 'running' in t,
-'entrar_salir':lambda:t.count('-> true')==2,'moto':lambda:'levanta true' in t,'caballito':lambda:'scooter' in t,'camara_dedo':lambda:'alto' in t,
+'entrar_salir':lambda:t.count('-> true')==2,'moto':lambda:'levanta true' in t,'cuestas':lambda:max(m(r'deforma cm",([\d.]+)'))<.5 and max(m(r'rueda-suelo cm",([\d.]+)'))<2 and m(r'cambio medio °",([\d.]+)')[0]<.3,'caballito':lambda:'scooter' in t,'camara_dedo':lambda:'alto' in t,
 'triangulos':lambda:len(m(r'max (\d+)k'))>=4 and max(m(r'max (\d+)k'))<520 and max(m(r'calls (\d+)'))<260}
 try:ok=c=='0' and n in B and B[n]()
 except (IndexError,ValueError):ok=False
