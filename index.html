@@ -4399,7 +4399,7 @@ else if(xo.w>1.5&&xo.w<2.5){float sd=max(am*step(fx.w>.5?.181:.205,abs(q.z)),lg*
 else if(xo.w>2.5&&xo.w<3.5){float vv=step(.02+.3*max(0.,q.y-1.16),abs(q.z)+step(q.x,.02));hb=mix(hb,xo.rgb,tm*vv);float ap=step(-.01,q.x)*step(.56,q.y)*step(q.y,hp.y+.01)*step(.3,tt+lg);hb=mix(hb,xo.rgb*1.6+.01,ap);}
 else if(xo.w>3.5&&xo.w<4.5){float up=max(tm,am)*step(1.215,q.y);hb=mix(hb,vec3(.62,.78,.06),up);float dy=(q.y-1.185)/.03;if(dy>0.&&dy<1.&&tm>.1){float ck=step(.5,fract(floor(dy*2.)*.5+floor(atan(q.z,q.x)*11.)*.5));hb=mix(hb,mix(vec3(.02,.05,.2),vec3(.85),ck),tm);}}
 else if(xo.w>4.5&&xo.w<5.5){hb=mix(hb,xo.rgb,max(tm,am)*step(.56,fract(q.y*17.)));}
-else if(xo.w>5.5&&xo.w<6.5&&tm>.1){vec2 g=vec2(atan(q.z/.15,q.x/.1)*(q.y>.98?3.8197:4.7746),q.y*(q.y>.98?26.:20.));g.x+=.5*mod(floor(g.y),2.);vec2 c=fract(g)-.5;float a=atan(c.y,c.x);hb=mix(hb,xo.rgb,(1.-smoothstep(-.03,.03,length(c)-.25-.09*cos(a*5.)))*tm);}
+else if(xo.w>5.5&&xo.w<6.5&&tm>.1){vec2 g=vec2(atan(q.z/.15,q.x/.1)*(q.y>.98?3.8197:4.7746),q.y*(q.y>.98?26.:20.));g.x+=.5*mod(floor(g.y),2.);vec2 c=fract(g)-.5;float a=atan(c.y,c.x);hb=mix(hb,xo.rgb,(1.-smoothstep(-.03,.03,length(c)-.25-.09*cos(a*5.)))*tm*smoothstep(1.36,1.31,q.y));}
 else if(xo.w>7.5&&xo.w<8.5){float m=xo.r>.5?max(tm,am):tm,c=fract(q.y/.062+.12*sin(q.z*30.+sd)),pf=.80+.36*sin(3.1416*c)-.25*(1.-smoothstep(0.,.07,min(c,1.-c)));hb*=mix(1.,pf,m*fade);if(tm>.1)hb*=1.-.5*(1.-smoothstep(.002,.005,abs(q.z)))*step(.03,q.x);}
 else if(xo.w>8.5&&xo.w<9.5&&tm>.1&&q.x>.0){float co=(1.-smoothstep(.0022,.0040,abs(abs(q.z)-.026-.05*max(0.,1.36-q.y))))*step(1.27,q.y)*step(q.y,1.395);hb=mix(hb,xo.rgb,co);float pq=max(abs(q.z)-.105+.35*max(0.,q.y-1.05),abs(q.y-1.065)-.055);hb*=1.-.32*(1.-smoothstep(.0,.004,abs(pq)));float lg2=max(abs(q.z-.062)-.018,abs(q.y-1.262)-.006);hb=mix(hb,xo.rgb,(1.-smoothstep(0.,.003,lg2))*.85*step(fx.x,.6));}
 else if(xo.w>9.5&&xo.w<10.5){float st=step(abs(abs(q.z)-.078),.017),bb=step(abs(q.z),.105)*step(q.y,1.25)*step(.0,q.x),lo=step(q.y,1.035+.10*step(q.x,0.));float m=tm*max(max(st*step(1.02,q.y),bb),lo);hb=mix(hb,xo.rgb*(1.+.0),m);float pq=max(abs(q.z)-.05,abs(q.y-1.17)-.035);hb*=1.-.3*(1.-smoothstep(0.,.004,abs(pq)))*tm*step(0.,q.x);}
@@ -4412,7 +4412,7 @@ if(hd>.5){vec3 f=q-vec3(0.,1.46,0.);float ez=abs(f.z);
   if(hm>1.5){float bl=length(vec2((f.x-.028)/.104,f.z/.068));ha*=mix(1.,smoothstep(.84,1.12,bl+st*.03),smoothstep(.2,.235,f.y));ha*=1.-smoothstep(.03,.06,f.x)*.9;}
   hb=mix(hb,cHr*(.9+.16*st*fade)+cSk*.05,ha*.94);}
  {float jl=.082+.62*max(0.,.048-f.x);hb*=1.-.26*smoothstep(.5,.85,hd)*(1.-smoothstep(jl-.036,jl+.006,f.y))*smoothstep(-.045,.0,f.x)*(.55+.45*smoothstep(.0,.06,f.y));hb*=1.-.10*smoothstep(.040,.060,ez)*smoothstep(.19,.13,f.y)*smoothstep(jl,jl+.02,f.y)*step(.0,f.x);}
- hb*=mix(vec3(1.),vec3(1.02,.95,.925),max(1.-smoothstep(.0,.026,length(vec2(ez-.043,f.y-.158))),step(.079,ez)*step(f.x,.02)*.9)*.9);
+ hb*=mix(vec3(1.),vec3(1.03,.90,.86),max(1.-smoothstep(.0,.026,length(vec2(ez-.043,f.y-.158))),step(.079,ez)*step(f.x,.02)*.9)*.9);
  if(f.x>.03){hb*=mix(vec3(1.),vec3(1.02,.935,.91),1.-smoothstep(.003,.019,length(vec2(f.z,f.y-.165))));
  float be=smoothstep(.150,.105,f.y+.45*max(0.,.062-f.x))*smoothstep(-.01,.05,f.x);be=max(be,(1.-smoothstep(.004,.012,abs(f.y-.140+ez*.22)))*smoothstep(.034,.020,ez));be*=.82+.18*fade*sin(f.z*610.+2.*sin(f.y*390.+ez*170.))*sin(f.y*540.+1.7*sin(f.z*330.));hb=mix(hb,mix(cHr,hb,.35),be*fx.y*.5);
  vec4 fm=hT(60.);vec2 e=vec2(ez-.0325-fm.x,f.y-.2045)*fm.y;float so=1.-smoothstep(.55,1.5,length(e/vec2(.023,.0155)));hb*=mix(vec3(1.),vec3(.90,.82,.79),so*.6);
@@ -4420,7 +4420,7 @@ if(hd>.5){vec3 f=q-vec3(0.,1.46,0.);float ez=abs(f.z);
  vec3 ey=vec3(.92,.89,.86)*(1.-.25*smoothstep(.002,.008,e.y));vec4 ge=hT(58.);vec2 e0=e-vec2(ge.z*sign(f.z),.0008);float ri=length(e0);ey=mix(ey,irc*(1.15-.65*smoothstep(.0040,.0068,ri)-60.*min(e0.y,0.)),1.-smoothstep(.0062,.0071,ri));ey=mix(ey,vec3(.015),1.-smoothstep(.0026,.0034,ri));ey*=1.-.45*smoothstep(.0015,.0065,e.y);ey+=.85*(1.-smoothstep(.0009,.0019,length(e0-vec2(.0022*sign(f.z),.0022))));hb=mix(hb,ey,ew2);
  hb*=1.-.8*(1.-smoothstep(.0003,.0019,abs(lid-1.)*.0062))*step(-.0006,e.y);hb*=1.-.14*(1.-smoothstep(.0,.0014,abs(lid-1.45)*.0062))*step(0.,e.y);
  vec2 b=vec2(ez-.036-fm.x,f.y-(.2282+.09*(ez-.036)-9.*(ez-.036)*(ez-.036)));float bw=(1.-smoothstep(.45,1.1,length(b/vec2(.0205,fm.z*mix(.0056,.0026,smoothstep(-.012,.02,b.x))))))*(.86+.14*fade*sin(b.x*1500.+b.y*900.));hb=mix(hb,mix(cHr*.8,cSk*.6,.35),bw*(fx.z<-.5?.55:.84));
- float lm=.0052-.0045*pow(ez/.024,2.);vec2 l=vec2(f.z/fm.w,f.y-.1185);float lw=(1.-smoothstep(.7,1.05,length(l/vec2(.0235,.0078))));hb=mix(hb,cSk*mix(vec3(.90,.74,.70),vec3(.80,.40,.40),fx.w),lw*(.5+.3*fx.w));hb*=1.-.42*(1.-smoothstep(.0004,.0018,abs(f.y-.1184-.0034*pow(ez/.024,1.5))))*(1.-smoothstep(.019,.025,ez/fm.w));
+ float lm=.0052-.0045*pow(ez/.024,2.);vec2 l=vec2(f.z/fm.w,f.y-.1185);float lw=(1.-smoothstep(.7,1.05,length(l/vec2(.0235,.0078))));hb=mix(hb,cSk*mix(vec3(.86,.60,.56),vec3(.80,.38,.38),fx.w),lw*(.62+.2*fx.w));hb*=1.-.42*(1.-smoothstep(.0004,.0018,abs(f.y-.1184-.0034*pow(ez/.024,1.5))))*(1.-smoothstep(.019,.025,ez/fm.w));
  {float mo=ge.y;if(mo>.02)hb=mix(hb,vec3(.16,.05,.045),1.-smoothstep(.75,1.05,length(vec2(f.z/.0145,(f.y-.1165)/(.0075*mo+.0002)))));}hb*=1.-.13*(1.-smoothstep(.2,1.,length(vec2(f.z/.017,(f.y-.1045)/.0055))));hb*=1.-.12*(1.-smoothstep(.0,.0045,abs(ez-.0125-.10*max(0.,.2-f.y))))*smoothstep(.150,.165,f.y)*smoothstep(.212,.195,f.y);
  hb*=1.-.55*(1.-smoothstep(.0014,.0038,length(vec2(ez-.0065,(f.y-.1545)*1.4))))*step(.085,f.x);
  float wz=max(0.,fx.z)*.55;hb*=1.-.13*wz*(1.-smoothstep(0.,.0016,abs(f.y-(.158-1.1*(ez-.02)))))*step(.02,ez)*step(ez,.048);hb*=1.-.1*wz*(1.-smoothstep(0.,.0014,abs(fract((f.y-.236)/.011)-.5)*.011))*step(.236,f.y)*step(f.y,.266)*step(ez,.045);}}
@@ -4462,32 +4462,32 @@ function hPutW(G,col){const B=HMB,H=HH,i=G.n++,e=G.ma,th=B[15],ph=B[19],c=Math.c
   {const o=i*16;e[o+3]=e[o+7]=e[o+11]=0;e[o+15]=1}
   const k=G.co,j=i*3;k[j]=col[0];k[j+1]=col[1];k[j+2]=col[2]}
 // aspecto aleatorio (Math.random, no toca la semilla del juego)
-const H_SK=['#ecc5ad','#e6bba0','#dcab8c','#d09a78','#c48b68','#b57c5a','#9a6446','#74492f'],H_HY=['#17120f','#1d1612','#2a1d15','#33251c','#3d2c20','#4b392b','#6e5a42','#4a2e22'],H_HO=['#b9b2a8','#cfcbc4','#8d8a85','#5a534c'],
+const H_SK=['#e3b397','#dda888','#d49e7c','#d09a78','#c48b68','#b57c5a','#9a6446','#74492f'],H_HY=['#17120f','#1d1612','#2a1d15','#33251c','#3d2c20','#4b392b','#6e5a42','#4a2e22'],H_HO=['#aaa49b','#c4c0b9','#84807a','#55504a','#6b655e'],H_TO=['#6b5a45','#4a4e55','#74403a','#39465a','#8a8272','#59624f','#d9d3c4','#5a4a5c','#8b97a3'],H_TK=['#c8463a','#2f6fae','#e0b030','#3f8f5a','#d8809c','#efece4','#3a4a6e','#e07a3a','#6fa8c0'],
  H_JK=['#2b2f3a','#574a3a','#33433a','#5a3634','#6b6b6b','#2f4058'],H_JE=['#3b4f6b','#53698a','#27303d','#26262a','#4e4e50','#6b5f4e','#bfb298','#333f52'],H_SH=['#1a1a1a','#3a2a20','#e8e8e8','#4a4a4a','#26282e','#6a4a34','#1a1a1a'],
  H_DG=['#3a2a1c','#8a6a3a','#d8c8a0','#202020','#7d4424','#e8e4dc'],H_CP=['#c23b2e','#2f5d8a','#202020','#e8e2d0','#3c6e47'],H_BG=['#8a2b2b','#2b3a55','#d9a43a','#202020','#f4f4f0','#3c6e47','#b56a8a'];
 // razas: ratonero, teckel, bodeguero, mestizo, labrador, galgo
 const H_RZ=[[.5,1.15,.85],[.52,1.3,.5],[.56,1.1,.95],[.66,1.2,.85],[.76,1.4,.88],[.84,.95,1]];
 function hLook(me,fa,ro){
   const R=Math.random,pk=a=>a[(R()*a.length)|0],cv=(h,v)=>{const c=new THREE.Color(h),k=v===undefined?.88+R()*.2:v;return[Math.min(1,c.r*k),Math.min(1,c.g*k),Math.min(1,c.b*k)]};
-  const r=R(),age=me?'a':fa||(r<.09?'k':r<.3?'o':'a'),fem=me?false:ro?R()<.35:R()<.5,L={age,fem,seed:R()*100};
-  L.h=age==='k'?.6+R()*.2:(fem?.935:1)*(.95+R()*.1)*(age==='o'?.96:1);L.hs=age==='k'?1.3-(L.h-.6)*.7:.945;
-  {const g=age==='k'?0:Math.pow(R(),2.2);L.bw=age==='k'?.84:.9+R()*.08+g*.13;L.bd=age==='k'?.86:.9+R()*.07+g*.2+(age==='o'?.05:0)}L.tk=(L.bw+L.bd)/2*(age==='k'?.95:1);
+  const r=R(),age=me?'a':fa||(r<.09?'k':r<.3?'o':'a'),fem=me?false:ro?R()<.35:R()<.5,L={age,fem,seed:R()*100},jv=!me&&!ro&&age==='a'&&R()<.17,md=!me&&!jv&&age==='a'&&R()<.42;
+  L.h=age==='k'?.6+R()*.2:(fem?.935:1)*(.95+R()*.1)*(age==='o'?.96:jv?.95:1);L.hs=age==='k'?1.3-(L.h-.6)*.7:jv?.985:.945;
+  {const g=age==='k'?0:Math.pow(R(),2.2)*(jv?.25:md?1.25:1);L.bw=age==='k'?.84:.9+R()*.08+g*.13;L.bd=age==='k'?.86:.9+R()*.07+g*.2+(age==='o'?.05:0)}L.tk=(L.bw+L.bd)/2*(age==='k'?.95:1);
   L.sw=(fem?.168:.188)*L.bw;L.hz=.088*(fem?1.05:1)*(.9+.1*L.bw);L.lean=age==='o'?.1+R()*.08:R()*.03;L.vs=age==='k'?.95:age==='o'?.75:.9+R()*.2;
-  const skN=Math.min(age==='o'?3:7,Math.floor(Math.pow(R(),3.2)*8));L.sk=cv(H_SK[skN],.86+R()*.09);
-  L.hc=cv(age==='o'?pk(H_HO):skN>4?H_HY[R()*3|0]:pk(H_HY),1);L.hst=age==='o'?(fem?pk([0,2,0,2]):pk([4,4,0,4])):age==='k'?pk([0,3,1,0]):fem?pk([0,1,1,2,3,3,5]):pk([0,0,0,0,4,0,5]);
-  const jk=!me&&R()<.22;L.tcH=jk?pk(H_JK):pk(SHIRT.concat(['#f2f1ec','#2c4362','#9a4650','#d3a6ae','#6f8570']));L.tc=cv(L.tcH);
-  const sl=jk?0:(fem&&R()<.15?2:(R()<.4?0:1));L.ua=sl===2?L.sk:L.tc;L.fa=sl===0?L.tc:L.sk;
-  const skirt=fem&&age!=='k'&&R()<.32;L.skirt=skirt;
+  const skN=Math.min(age==='o'?3:7,Math.floor(Math.pow(R(),2.3)*8));L.sk=cv(H_SK[skN],.86+R()*.09);
+  L.hc=cv(age==='o'||md&&R()<(fem?.18:.45)?pk(H_HO):skN>4?H_HY[R()*3|0]:pk(H_HY),1);L.hst=age==='o'?(fem?pk([0,2,0,2]):pk([4,0,0,4,0])):age==='k'?pk([0,3,1,0]):fem?pk([0,1,1,2,3,3,5]):jv?pk([0,0,0,3,0,0]):pk(md?[0,0,4,0,4,0]:[0,0,0,0,4,0,5]);
+  const jk=!me&&R()<.22;L.tcH=jk?pk(H_JK):age==='o'&&R()<.7?pk(H_TO):(age==='k'||jv)&&R()<.6?pk(H_TK):pk(SHIRT.concat(['#f2f1ec','#2c4362','#9a4650','#d3a6ae','#6f8570']));L.tc=cv(L.tcH);
+  const sl=jk?0:(fem&&age!=='o'&&R()<.15?2:(R()<(age==='o'?.7:.4)?0:1));L.ua=sl===2?L.sk:L.tc;L.fa=sl===0?L.tc:L.sk;
+  const skirt=fem&&age!=='k'&&R()<(age==='o'?.6:.28);L.skirt=skirt;
   if(skirt){L.skC=R()<.45?L.tc:cv(pk(SHIRT));const tg=R()<.25?cv('#1b1b22',1):L.sk;L.th=tg;L.sh=tg;L.hip=tg}
   else{let pq=pk(H_JE.concat(PANTS));{const l=h=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]},a=l(pq),b=l(L.tcH);if(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])<.34)pq=b[0]+b[1]+b[2]<1.2?'#bfb298':'#2f3b4e'}const pc=cv(pq);const sho=!fem&&age!=='o'&&R()<.1;L.th=pc;L.sh=sho?L.sk:pc;L.hip=pc}
   L.shoe=cv(pk(H_SH),1);if(fem&&age==='o'&&R()<.5)L.hst=5;L.cf=!fem&&age==='o'&&R()<.5;L.cap=L.cf?cv(pk(['#4a443c','#5b564d','#33343a','#6a5c48','#2c3038']),1):(fem?R()<.04:R()<(age==='o'?.04:.1))?cv(pk(H_CP),1):null;L.gc=pk([HGL,[.06,.06,.07],[.06,.06,.07],[.2,.11,.06]]);L.hv=.985+R()*.05;L.gl=R()<(age==='o'?.3:.14);
-  L.bag=age==='k'?(R()<.6?'bp':null):age==='o'&&R()<.3?'tr':fem?pk([null,null,null,null,null,null,'h','h','s','s','sh','tr']):pk([null,null,null,null,'bp','sh']);L.bagC=cv(pk(H_BG),1);L.bagArm=R()<.5?0:1;
+  L.bag=age==='k'||jv&&R()<.5?(R()<.6?'bp':null):age==='o'&&R()<.3?'tr':fem?pk([null,null,null,null,null,null,'h','h','s','s','sh','tr']):pk([null,null,null,null,'bp','sh']);L.bagC=cv(pk(H_BG),1);L.bagArm=R()<.5?0:1;
   L.dog=!me&&age==='a'&&HM.dogs<14&&R()<.07;if(L.dog){HM.dogs++;const z=pk(H_RZ);L.ds=z[0]*(.93+R()*.14);L.dw=z[1];L.dl=z[2];L.dc=cv(pk(H_DG),.85)}
   L.wk=(age==='o'?.80:.93)+R()*.13;L.arm=.65+R()*.6;L.po=age==='k'?0:age==='o'&&!fem?pk([4,4,0,1]):fem?pk([0,3,5,0,1,2]):pk([0,1,1,5,3,0,2]);L.pw=age==='o'&&!fem?R()<.45?4:0:age==='a'&&R()<.16?1:0;L.sp=(R()*4)|0;L.pc=R()<.35;L.umb=age!=='k'&&R()<.6;L.uc=cv(pk(['#1b1d22','#1b1d22','#22304a','#6a2028','#2f5a48','#8a7a5a','#b8405a']),1);L.talk=R()<.6;L.gA=R()<.5?0:1;L.fall=R()<.5?-1:1;L.me=!!me;L.sst=jk?2:R()<.3?1:0;L.hem=skirt?.972:R()<.3?.955:.9;L.pst=1;
   // cara y prendas: [tono de ojos, barba, arrugas, labios, r,g,b de la prenda interior, largo de manga (altura)]
-  L.skirt&&(L.pst=0);const ic=cv(pk(['#f2f0ea','#d8d4cc','#2b2f3a','#7f97b0','#a33a3a']));L.fx=[R(),fem||age==='k'?0:R()<.4?.35+R()*.6:R()*.2,age==='o'?1:age==='k'?-1:0,fem&&age!=='k'?R()*.8:0,ic[0],ic[1],ic[2],sl===2?1.27:sl===0?.868:1.17+R()*.04];if(L.cap&&(L.hst===5||!L.hst))L.hst=4;
+  L.skirt&&(L.pst=0);const ic=cv(pk(['#f2f0ea','#d8d4cc','#2b2f3a','#7f97b0','#a33a3a']));L.fx=[R(),fem||age==='k'||jv?0:R()<.4?.35+R()*.6:R()*.2,age==='o'?1:age==='k'?-1:md?.35+R()*.35:0,fem&&age!=='k'?R()*.8:0,ic[0],ic[1],ic[2],sl===2?1.27:sl===0?.868:1.17+R()*.04];if(L.cap&&(L.hst===5||!L.hst))L.hst=4;
   // oficio o conjunto: chaleco reflectante, chandal, camarero, policia local, rayas, flores, cuadros
-  {const C=h=>cv(h,1),xo=(h,t)=>{const c=C(h);L.xo=[c[0],c[1],c[2],t,0,0,0,0]},pant=h=>{L.th=L.sh=L.hip=C(h);L.skirt=false},top=(h,lg)=>{L.tcH=h;L.tc=L.ua=C(h);L.fa=lg?L.tc:L.sk;L.fx[7]=lg?.868:1.19;L.sst=0},r2=age==='a'&&!me?R():1;let k=ro||(r2<.03?'poli':r2<.075?'obra':r2<.13?'chandal':r2<.15?'taller':null);L.role=k;
+  {const C=h=>cv(h,1),xo=(h,t)=>{const c=C(h);L.xo=[c[0],c[1],c[2],t,0,0,0,0]},pant=h=>{L.th=L.sh=L.hip=C(h);L.skirt=false},top=(h,lg)=>{L.tcH=h;L.tc=L.ua=C(h);L.fa=lg?L.tc:L.sk;L.fx[7]=lg?.868:1.19;L.sst=0},r2=age==='a'&&!me?R()*(jv?.4:1)+(jv?.08:0):1;let k=ro||(r2<.03?'poli':r2<.075?'obra':r2<.13?'chandal':r2<.15?'taller':null);L.role=k;
    if(k){L.skC=null;L.bag=null;if(k!=='chandal'&&L.dog){L.dog=false;HM.dogs--}}
    if(k==='poli'){top('#1b2a4a',R()<.4);pant('#1a2338');xo('#d8e04a',4);L.cap=C('#1b2a4a');L.shoe=C('#151515');L.hem=.955;L.pst=1}
    else if(k==='obra'){top(pk(['#4a5a6a','#d8d4cc','#3a4a3a']),R()<.5);pant(pk(['#2f4a73','#4a4a4a','#6b5a45']));xo(pk(['#e8f03a','#ff7a1a']),1);L.cap=R()<.65?C(pk(['#f2c21a','#f4f4f0','#f2c21a'])):null;L.shoe=C('#4a3828');L.hem=.9}
@@ -4497,14 +4497,14 @@ function hLook(me,fa,ro){
    else if(!me&&age!=='k'&&L.sst===2&&R()<.4){L.sst=0;L.hem=.915;xo('#ff2222',8)}
    else if(!me&&!L.skirt&&age!=='o'&&R()<.16){L.fa=L.ua=L.tc;L.fx[7]=.868;L.sst=0;L.hem=.915;const c=L.tc[0]+L.tc[1]+L.tc[2];xo(c>1.3?'#2b2f3a':'#efece4',9)}
    else if(!me&&!L.skirt&&age!=='k'&&R()<.08){const c=cv(pk(H_JK));L.ua=L.fa=cv(pk(['#8d8a85','#d8d4cc','#3b4f6b','#7a3a36']));L.fx[7]=.868;L.tc=c;L.sst=0;L.hem=.915;xo('#002222',8)}
-   else if(!me&&L.sst!==2){const t=R();if(L.skirt&&t<.55){if(R()<.7){L.skC=L.tc}xo(pk(['#f4f0e4','#f2c84a','#e87a8a','#2b3a55']),6)}else if(t<.16)xo(pk(['#f4f2ec','#1c2c4a','#b23a48']),5);else if(t<.27&&!fem)xo(pk(['#1a1c22','#f0ece0','#7a2a2a']),7)}
+   else if(!me&&L.sst!==2){const t=R();if(L.skirt&&t<.55){if(R()<.7){L.skC=L.tc}xo(pk(['#f4f0e4','#f2c84a','#e87a8a','#2b3a55']),6)}else if(t<.16)xo(pk(['#f4f2ec','#1c2c4a','#b23a48']),5);else if(t<(age==='o'?.5:.27)&&!fem)xo(pk(['#1a1c22','#f0ece0','#7a2a2a']),7)}
    if(L.bag==='bp'){if(!L.xo)L.xo=[0,0,0,0,0,0,0,0];L.xo[4]=1;L.xo[5]=L.bagC[0];L.xo[6]=L.bagC[1];L.xo[7]=L.bagC[2]}
    if(!me&&!k&&R()<.75){const c=L.sst===2||L.xo&&L.xo[3]===8?L.tc:cv(pk(H_JK)),x=L.xo?L.xo.slice():[0,0,0,0,0,0,0,0],f=L.fx.slice();x[0]=1;x[1]=x[2]=.13;x[3]=8;f[7]=.868;L.w=[[L.tc,L.ua,L.fa,L.sst,L.xo,L.fx,L.hem],[c,c,c,0,x,f,L.skirt?L.hem:.905]];L.wi=0}
    L.cane=age==='o'&&L.bag!=='tr'&&R()<.4;if(L.cap&&(L.hst===5||!L.hst))L.hst=4;L.lk=R()<.7}
   if(!me&&skN>4&&L.fx&&L.fx[0]>=.6)L.fx[0]-=.45;// piel oscura: ojos castanos
   {const b=me||age==='k'?0:age==='o'?(fem?.2+R()*.5:.35+R()*.65):fem?(R()<.35?R()*.55:.05):R()<.5?.2+R()*.8:.1;L.pst=(L.pst>.5?1:0)+.4*b}
   // cara propia: [mandibula, nariz, mejillas, corta/larga] y [separacion y tamano de ojos, grosor de cejas, ancho de boca]
-  {const v=k=>(R()+R()-1)*k,gd=clamp((L.bd-.98)*5,-.4,1);L.fm=age==='k'?[-.3+v(.4),-.7,.7+v(.4),.6,v(.002),.92,.75,.9]:[(fem?-.45:.15)+v(.95)+gd*.4,(fem?-.35:.2)+v(1.2)+(age==='o'?.45:0),v(.7)+gd-(age==='o'?.25:0),.3+v(1.1),v(.0032),(fem?.93:1.03)+v(.09),fem?.66+R()*.3:.85+R()*.55,(fem?1:1.08)+v(.18)];if(me)L.fm=[.35,.1,-.1,.25,0,1,1.05,1.06]}
+  {const v=k=>(R()+R()-1)*k,gd=clamp((L.bd-.98)*5,-.4,1);L.fm=age==='k'?[-.3+v(.4),-.7,.7+v(.4),.6,v(.002),.81,.75,.95]:[(fem?-.45:.15)+v(.95)+gd*.4,(fem?-.35:.2)+v(1.2)+(age==='o'?.45:0),v(.7)+gd-(age==='o'?.25:0),.3+v(1.1),v(.0032),(fem?.83:.91)+v(.09),fem?.66+R()*.3:.85+R()*.55,(fem?1.04:1.14)+v(.16)];if(me)L.fm=[.35,.1,-.1,.25,0,.89,1.05,1.12]}
   if(me||L.cap&&L.role)L.cf=false;L.bz=age==='a'&&!fem&&!me&&L.hst===0&&!L.cap&&R()<.16;if(me){L.bz=false;L.wk=1;L.arm=1;L.po=1;L.pw=0;L.umb=false;L.hem=.93;L.tcH='#8e3527';L.xo=null;L.fx=[.4,.6,0,0,.86,.85,.81,.868];L.h=1.01;L.hst=0;L.hc=cv('#2c1c13',1);L.tc=cv('#8e3527',1);L.ua=L.tc;L.fa=L.tc;L.th=L.sh=L.hip=cv('#202a3b',1);L.shoe=cv('#e8e8e8',1);L.sk=cv('#dcab8c',1);L.sst=2;L.bag=null;L.cap=null;L.gl=false;L.skirt=false;L.dog=false;L.bw=.97;L.bd=.96;L.tk=.97;L.sw=.190;L.hz=.088;L.lean=0;L.talk=false}
   return L}
 function pedMesh(p,me){const o=new THREE.Object3D();o.L=hLook(me,p&&p.fa,p&&p.role);o.A={lx:p?p.x||0:0,lz:p?p.z||0:0,spd:0,ph:Math.random()*6.28,t:Math.random()*50,dog:null,fr:0,lg:0,stg:0,sit:0,ff:0,go:0,la:undefined,yr:0,ac:0,py:.9,F:null,sl:0,wg:0,gk:0,pp:0,wv:0,ub:0,hr_:0,sy:0,hy:0,rn:0,tk:0,wave:0,phone:false,sm:0,pf:0,mi:0,gy:.05,hx:0,hyy:0,hz:0};if(!me){p.L=o.L;p.A=o.A;if(p.v)p.v*=o.L.vs}return o}
@@ -4524,7 +4524,7 @@ function hAnim(L,A,x,z,a,down,dt,dc){
   // paso: la zancada sale de la velocidad. De cerca cada pie apoyado queda clavado en su punto del suelo hasta que le toca despegar (tambien al arrancar, parar, girar o frenar); de lejos basta la formula
   const wk=L.wk||1,D=((.46+.70*Math.min(sB,2.6))*(1-run)+(1.2+.30*sB)*run)*wk,Tw=Math.min(D*(.60-.02*sB),.86)*(1-run)+Math.min(D*.40,.74)*run,du=Tw/D,Xf=Tw*(.40-.08*run),Xb=Xf-Tw;
   if(s>.03&&!down)A.ph=(A.ph+d/(H*D)*6.2832)%6.2832;
-  const near=dc<18&&!down&&sit<=0&&!kn&&!A.en,go=s>(A.go?.1:.2)?1:0,tk0=(L.fem?.066:.078)*(1-.5*run)*(.75+.25*mv)+.022*(1-mv)+.014*old;let F=A.F;
+  const near=dc<32&&!down&&sit<=0&&!kn&&!A.en,go=s>(A.go?.1:.2)?1:0,tk0=(L.fem?.066:.078)*(1-.5*run)*(.75+.25*mv)+.022*(1-mv)+.014*old;let F=A.F;
   if(!near)A.ff=0;else{if(!F)F=A.F=new Float64Array(L.me?20:18);
     if(!A.ff){A.ff=2;A.go=go}
     else if(go&&!A.go){const x0=(F[0]-x)*ca+(F[1]-z)*sa,x1=(F[9]-x)*ca+(F[10]-z)*sa,i=F[3]>0?0:F[12]>0?1:x0*rv<x1*rv?0:1,w=F[i*9+3]>0?.4:0;F[i*9+3]=0;A.ph=((du+(1-du)*w+.001-i*.5+1)%1)*6.2832;A.go=1}
@@ -4709,8 +4709,11 @@ function pedCross(p,v,dt){if(p.xt===undefined){p.xt=0;p.xw=0;p.xa=pedBord(p,p.si
   if(p.xt===0){const m=pointOn(p.e,p.cz,p.dir,0);let busy=Math.hypot(q.x-p.x,q.z-p.z)>.5;if(!busy){p.lk=(p.lk||0)+dt;p.A.mi=1.05*clamp(2*Math.sin(p.lk*3.6),-1,1);if(p.lk<1.7)busy=true}if(!busy)for(const c of cars){const sp=Math.hypot(c.vx||0,c.vz||0)||c.v||0,dx=m.x-c.x,dz=m.z-c.z,d=Math.hypot(dx,dz);if(d<(sp<.4&&c.type!=='npc'?2.7:5)||sp>1.5&&d<10+sp*2.2&&dx*Math.cos(c.a)+dz*Math.sin(c.a)>0){busy=true;break}}
     p.xw+=dt;if(busy){if(p.xw>8){p.cz=-1;p.xt=undefined}const f=off>0?-1:1;q.tx2=-q.tz*f;q.tz2=q.tx*f;q.tx=q.tx2;q.tz=q.tz2;return q}}
   p.lk=0;p.A.mi=p.side*(p.xt<.5?.55:-.55);p.xt+=v*1.15*dt/Math.abs(2*off);const f=off>0?-1:1,tx=q.tx,tz=q.tz;q.tx=-tz*f;q.tz=tx*f;if(p.xt>=1){p.s=p.cz;p.side=-p.side;p.xt=undefined;p.cz=-1;p.nocz=true;pedPlan(p)}return q}
+// nadie del grupo se mete dentro de otro: el que sigue cede el sitio, hacia fuera o hacia atras
+function pedHueco(p,dt){const L=p.lead,M=L.mem;for(let i=-1;M&&i<M.length;i++){const o=i<0?L:M[i];if(o===p)break;if(o.hid)continue;let dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz);if(d>.52)continue;if(d<.02){dx=-Math.sin(L.a);dz=Math.cos(L.a);d=1}
+  const w=Math.min(.55-Math.min(d,.5),2.4*dt);for(let k=0;k<3;k++){const c=k?.3:1,s=k?(k>1?-.95:.95):0,x=p.x+(dx*c-dz*s)/d*w,z=p.z+(dz*c+dx*s)/d*w;if(insideB(x,z)||wallNear(x,z,.27))continue;p.x=x;p.z=z;break}}}
 function pedWith(p){const L=p.lead,k=L.mem?L.mem.indexOf(p)+1:1,nar=L.of<.75||L.xt!==undefined,row=nar?k:k>>1,col=nar?0:k&1,c=Math.cos(L.a),s=Math.sin(L.a),lt=col?L.side*(L.os>1.1?-.62:.55):0,lg=row*.95+col*.12;let q={x:L.x-c*lg-s*lt,z:L.z-s*lg+c*lt,tx:c,tz:s};
-  if(insideB(q.x,q.z)||wallNear(q.x,q.z,.3))q={x:L.x-c*k*.8,z:L.z-s*k*.8,tx:c,tz:s};if(insideB(q.x,q.z))q={x:L.x,z:L.z,tx:c,tz:s};
+  if(insideB(q.x,q.z)||wallNear(q.x,q.z,.3))q={x:L.x-c*k*.8,z:L.z-s*k*.8,tx:c,tz:s};if(insideB(q.x,q.z)){const o=L.tr&&L.tr.length?L.tr[Math.max(0,L.tr.length-1-Math.round(k*2.2))]:null;q={x:o?o[0]:L.x,z:o?o[1]:L.z,tx:c,tz:s}}
   // en las esquinas pisa por donde ha pasado el primero en vez de atajar por la calzada
   const T=L.tr||(L.tr=[]),u=T[T.length-1];if(!u||(u[0]-L.x)**2+(u[1]-L.z)**2>.12){if(u&&(u[0]-L.x)**2+(u[1]-L.z)**2>9)T.length=0;T.push([L.x,L.z]);if(T.length>14)T.shift()}
   if(L.xt===undefined&&!(p.flee>0)&&nearRoad(q.x,q.z,-.7)){const o=T[Math.max(0,T.length-1-Math.round(k*2.2))];if(!nearRoad(o[0],o[1],-.7)){q.x=o[0];q.z=o[1]}}return q}
@@ -4718,10 +4721,12 @@ function wallNear(x,z,r){const ix=Math.floor(x/CS),iz=Math.floor(z/CS);for(let i
 function wallCross(x0,z0,x1,z1){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,z1-z0)/.8));for(let i=1;i<=n;i++)if(insideB(x0+(x1-x0)*i/n,z0+(z1-z0)*i/n))return true;return false}
 // al cambiar de calle se queda en la acera mas cercana en vez de cruzar por dentro de las casas
 function pedTurn(p){let b=null,bd=1e9;for(const s of [1,-1]){p.side=s;const q=pedPt(p,false),d=(q.x-p.x)**2+(q.z-p.z)**2+(wallCross(p.x,p.z,q.x,q.z)?400:0);if(d<bd){bd=d;b=s}}p.side=b}
-function pedMove(p,q,v,dt){const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);p.lagD=d;if(d<1e-4)return;const st=Math.min(d,v*(d>.5?1.4:1.15)*dt);p.x+=dx/d*st;p.z+=dz/d*st;
+// giro del cuerpo con velocidad maxima: media vuelta en ~0,7 s, no de un latigazo
+function pedGiro(p,a,k,dt){const w=(p.flee>0?11:4.6)*dt;p.a+=clamp(angDiff(p.a,a)*Math.min(1,dt*k),-w,w)}
+function pedMove(p,q,v,dt){const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);p.lagD=d;if(d<1e-4)return;if(!(p.flee>0))v*=clamp(.45+1.1*(dx*Math.cos(p.a)+dz*Math.sin(p.a))/d,.12,1);const st=Math.min(d,v*(d>.5?1.4:1.15)*dt);p.x+=dx/d*st;p.z+=dz/d*st;
   if(insideB(p.x,p.z)){if(!insideB(q.x,q.z)&&(d<1.3||p.okx===undefined||!pedInView(p.x,p.z))){p.x=q.x;p.z=q.z}else if(p.okx!==undefined){p.x=p.okx;p.z=p.okz}return}const x1=p.x-dx/d*st,z1=p.z-dz/d*st;collide(p,.3);if(!insideB(p.x,p.z)){p.okx=p.x;p.okz=p.z}
   {const mv=(p.x-x1)*dx/d+(p.z-z1)*dz/d;p.ox=d>.3&&mv<st*.35?Math.min(2.6,(p.ox||0)+1.8*dt):Math.max(0,(p.ox||0)-.6*dt);p.blk=mv<st*.35}
-  if(d>.8&&p.blk||d>14){p.stk=(p.stk||0)+dt;if(p.stk>3.5){p.stk=0;if(!pedInView(p.x,p.z)||d>9){p.x=q.x;p.z=q.z;p.ox=0}else if(!p.lead){p.dir=-p.dir;p.side=-p.side;p.s=p.e.len-p.s;p.cz=-1;p.xt=undefined;pedPlan(p)}}}else p.stk=0}
+  if(d>.8&&p.blk||d>14){p.stk=(p.stk||0)+dt;if(p.stk>3.5){p.stk=0;if(!pedInView(p.x,p.z)||d>9){p.x=q.x;p.z=q.z;p.ox=0}else if(!p.lead){p.dir=-p.dir;p.side=-p.side;p.s=p.e.len-p.s;p.cz=-1;/* y retoma la calle por donde está, no por donde debería ir */{const s0=p.s;let b=1e9;for(let u=-12;u<=12;u+=.8){const s=clamp(s0+u,0,p.e.len),o=pointOn(p.e,s,p.dir,0),k=(o.x-p.x)**2+(o.z-p.z)**2;if(k<b){b=k;p.s=s}}}p.xt=undefined;pedPlan(p)}}}else p.stk=0}
 function pedFollow(p){const L=p.lead;if(!L||L.down>0||L.flee>0||p.flee>0||p.down>0){p.lead=null;return false}p.v=L.v;if(L.e!==p.e){p.e=L.e;p.dir=L.dir;p.side=L.side}p.s=Math.max(0,L.s-p.lag);return true}
 
 // ---- caminar sin engancharse: el carril lateral se elige mirando un poco adelante, cambia poco a poco y esquiva coches quietos y peatones
@@ -4735,7 +4740,10 @@ function pedTrack(p,fl,dt){p.ot=(p.ot||0)-dt;if(p.ot<=0||p.oe!==p.e||p.osd!==p.s
   if(p.os===undefined)p.os=p.of;let t=p.of+(p.dv||0)-(p.ox||0);if(!fl&&p.of>-.4)t=Math.max(t,-.8);p.os+=clamp(t-p.os,-1.6*dt,1.6*dt);return pointOn(p.e,p.s,p.dir,p.side*Math.max(.1,p.e.w/2+p.os))}
 // vecinos delante: el que va por el bordillo se aparta hacia la calzada, el otro se pega a la fachada; a veces se paran a charlar
 function pedSep(p,dt){const o=p.nb_;if(!o||o.hid){p.A.stt=0;return}const dx=p.x-o.x,dz=p.z-o.z,d2=dx*dx+dz*dz;if(d2>.62){p.A.stt=0;if(d2>2)p.nb_=null;return}p.nbT=time;if(p.ch)return;const d=Math.sqrt(d2)||.01,c=Math.cos(p.a),s=Math.sin(p.a),l=dz*c-dx*s,sg=(l||p.L.seed-o.L.seed)<0?-1:1;p.A.stt=p.act?0:sg*.55*(1-d/.8);if(d>.52||p.act&&p.act.on)return;
-  const st=Math.min(.9*dt,(.54-d)*.5),x=p.x-s*sg*st,z=p.z+c*sg*st;if(!insideB(x,z)&&!nearRoad(x,z,-.8)&&!wallNear(x,z,.27)){p.x=x;p.z=z;p.os+=p.side*sg*st}else if(!p.act&&!p.lead&&dx*c+dz*s<0&&p.L.seed>o.L.seed)p.sl=.15}
+  const st=Math.min((d<.4?1.6:.9)*dt,(.54-d)*.5),rd=nearRoad(p.x,p.z,-.8);
+  // se aparta de lado; si no cabe, hacia fuera; y si tampoco, por el otro lado
+  for(let k=0;k<3;k++){const ux=k===1?dx/d:k?s*sg:-s*sg,uz=k===1?dz/d:k?-c*sg:c*sg,x=p.x+ux*st,z=p.z+uz*st;if(insideB(x,z)||!rd&&nearRoad(x,z,-.8)||wallNear(x,z,.27))continue;p.x=x;p.z=z;if(k!==1)p.os+=p.side*(k?-sg:sg)*st;break}
+  if(!p.act&&!p.lead&&dx*c+dz*s<0&&p.L.seed>o.L.seed)p.sl=.15}
 function pedNear(p){let dv=0,sl=1;let nb=null,nd=1.7;const c=Math.cos(p.a),s=Math.sin(p.a),px0=p.x,pz0=p.z;for(let pi=0;pi<peds.length;pi++){if(pi<PSN&&(PSX[pi]-px0)*(PSX[pi]-px0)+(PSZ[pi]-pz0)*(PSZ[pi]-pz0)>12)continue;const o=peds[pi];if(o===p||o.hid||o.down>0||o.lead===p||p.mem&&p.mem.includes(o))continue;const dx=o.x-p.x,dz=o.z-p.z;const d2=dx*dx+dz*dz;if(d2>7.3)continue;if(d2<nd){nd=d2;nb=o}if(dv||sl<1)continue;const f=dx*c+dz*s;if(f<-.15||Math.abs(dz*c-dx*s)>.75)continue;
     const op=Math.cos(o.a-p.a)<-.3&&!o.act&&!o.idle;if(!op&&f<.2&&!o.act&&!o.idle&&o.L.seed>p.L.seed)continue;dv=op?(p.side<0?-.62:.12):-.62;if(!op&&f<.9&&Math.abs(dz*c-dx*s)<.38)sl=Math.min(sl,f<.2?.3:.55);
     if(op&&f<1.9&&f>.7&&!p.act&&!p.mem&&!o.mem&&!o.lead&&!o.bar&&!(p.flee>0)&&!(o.flee>0)&&o.xt===undefined&&p.xt===undefined&&p.L.age!=='k'&&o.L.age!=='k'&&!(p.acd>time)&&p.os>-.2&&!nearRoad(p.x,p.z,-.4)&&!nearRoad(o.x,o.z,-.4)&&Math.random()<.16){const T=8+Math.random()*14;p.act={k:'chat',o,t:T};o.act={k:'chat',o:p,t:T};if(Math.random()<.5)pedSay(p,'hola')}
@@ -4750,11 +4758,11 @@ function pedActEnd(p){const a=p.act;if(a){if(a.k==='sit'||a.k==='sh')a.b.u[a.i]=
 let SHL=null;function pedShelter(p){if(!SHL){SHL=new Map();const add=(x,z,nx,nz,d)=>{const q={x:x+nx*d,z:z+nz*d,nx,nz,u:[null,null]};if(insideB(q.x,q.z))return;const k=Math.floor(x/12)+','+Math.floor(z/12);let l=SHL.get(k);if(!l)SHL.set(k,l=[]);l.push(q)};for(const s of SHOPS)add(s.x,s.z,s.nx,s.nz,.55);for(const d of HDOOR)add(d[0],d[1],d[4],d[5],.42)}
   let b=null,bd=49;const i0=Math.floor(p.x/12),j0=Math.floor(p.z/12);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=SHL.get((i0+i)+','+(j0+j));if(l)for(const q of l){if(q.u[0]&&q.u[1])continue;const d=(q.x-p.x)**2+(q.z-p.z)**2;if(d<bd&&!wallCross(p.x,p.z,q.x,q.z)){bd=d;b=q}}}
   if(!b||nearRoad((b.x+p.x)/2,(b.z+p.z)/2,-.9)||nearRoad(b.x,b.z,-.6))return false;const i=b.u[0]?1:0,o=i?.38:-.38;b.u[i]=p;p.act={k:'sh',b,i,t:25+Math.random()*50,x:b.x-b.nz*o,z:b.z+b.nx*o,a:Math.atan2(b.nz,b.nx)+(i?.25:-.25)};if(insideB(p.act.x,p.act.z)){p.act.x=b.x;p.act.z=b.z}return true}
-function pedAct(p,dt){const a=p.act,A=p.A;a.t-=dt;if(a.k==='sh'){if(RNW<.12&&a.t>4)a.t=Math.random()*4;if(a.t<=0||p.flee>0){pedActEnd(p);return}if(!a.on){const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz),st=Math.min(d,2.4*dt);a.w=(a.w||0)+dt;if(d<.08)a.on=1;else{p.x+=dx/d*st;p.z+=dz/d*st;p.a+=angDiff(p.a,Math.atan2(dz,dx))*Math.min(1,dt*8)}if(a.w>6)pedActEnd(p);return}p.idle=true;p.a+=angDiff(p.a,a.a)*Math.min(1,dt*5);A.phone=p.L.sp===2;return}
+function pedAct(p,dt){const a=p.act,A=p.A;a.t-=dt;if(a.k==='sh'){if(RNW<.12&&a.t>4)a.t=Math.random()*4;if(a.t<=0||p.flee>0){pedActEnd(p);return}if(!a.on){const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz),st=Math.min(d,2.4*dt);a.w=(a.w||0)+dt;if(d<.08)a.on=1;else{p.x+=dx/d*st;p.z+=dz/d*st;pedGiro(p,Math.atan2(dz,dx),8,dt)}if(a.w>6)pedActEnd(p);return}p.idle=true;pedGiro(p,a.a,5,dt);A.phone=p.L.sp===2;return}
   if(RNW>.25&&(a.k==='sit'||a.k==='chat'&&!p.L.umb)&&a.t>3)a.t=Math.random()*3;if(a.t<=0||p.flee>0||a.k==='chat'&&(!a.o.act||a.o.act.o!==p)){pedActEnd(p);return}
-  if(a.k==='sit'){if(!a.on){const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz),st=Math.min(d,p.v*dt);if(d<.06){a.on=1;p.x=a.x;p.z=a.z}else{p.x+=dx/d*st;p.z+=dz/d*st;if(d>.3)p.a+=angDiff(p.a,Math.atan2(dz,dx))*Math.min(1,dt*7);else p.a+=angDiff(p.a,a.a)*Math.min(1,dt*8);a.w=(a.w||0)+dt;if(a.w>6)pedActEnd(p)}return}
-    p.idle=true;p.a+=angDiff(p.a,a.a)*Math.min(1,dt*7);if(Math.abs(angDiff(p.a,a.a))<.35)A.sit=a.t<.7?Math.max(0,a.t/.7):Math.min(1,(A.sit||0)+dt*1.7);A.phone=a.ph&&A.sit>.9;return}
-  p.idle=true;if(a.k==='phone')A.phone=true;else if(a.k==='olf');else if(a.k==='corro'||a.k==='mira'){p.a+=angDiff(p.a,Math.atan2(a.z-p.z,a.x-p.x))*Math.min(1,dt*5);if(a.k==='corro')A.tk=(time*.31+a.x|0)%a.n===a.i?1:0;else{A.tk=a.g&&a.t>.6?1:0;if(a.g&&a.t>1&&A.wave<=0&&a.g>1){A.wave=.9;a.g=1}}}else{const o=a.o;p.a+=angDiff(p.a,Math.atan2(o.z-p.z,o.x-p.x))*Math.min(1,dt*5);A.tk=Math.sin(time*.5+(p.L.seed>o.L.seed?0:3.14))>0?1:0}}
+  if(a.k==='sit'){if(!a.on){const dx=a.x-p.x,dz=a.z-p.z,d=Math.hypot(dx,dz),st=Math.min(d,p.v*dt);if(d<.06){a.on=1;p.x=a.x;p.z=a.z}else{p.x+=dx/d*st;p.z+=dz/d*st;if(d>.3)pedGiro(p,Math.atan2(dz,dx),7,dt);else pedGiro(p,a.a,8,dt);a.w=(a.w||0)+dt;if(a.w>6)pedActEnd(p)}return}
+    p.idle=true;pedGiro(p,a.a,7,dt);if(Math.abs(angDiff(p.a,a.a))<.35)A.sit=a.t<.7?Math.max(0,a.t/.7):Math.min(1,(A.sit||0)+dt*1.7);A.phone=a.ph&&A.sit>.9;return}
+  p.idle=true;if(a.k==='phone')A.phone=true;else if(a.k==='olf');else if(a.k==='corro'||a.k==='mira'){pedGiro(p,Math.atan2(a.z-p.z,a.x-p.x),5,dt);if(a.k==='corro')A.tk=(time*.31+a.x|0)%a.n===a.i?1:0;else{A.tk=a.g&&a.t>.6?1:0;if(a.g&&a.t>1&&A.wave<=0&&a.g>1){A.wave=.9;a.g=1}}}else{const o=a.o;pedGiro(p,Math.atan2(o.z-p.z,o.x-p.x),5,dt);A.tk=Math.sin(time*.5+(p.L.seed>o.L.seed?0:3.14))>0?1:0}}
 // el grupo se para a hablar en corro: cada uno se vuelve hacia el centro y se turnan la palabra
 function pedCorro(p){let x=p.x,z=p.z,n=1;if(nearRoad(x,z,-.35))return;for(const m of p.mem){if(m.hid||m.lead!==p||m.act||m.flee>0||m.down>0||(m.x-p.x)**2+(m.z-p.z)**2>5||nearRoad(m.x,m.z,-.35))return;x+=m.x;z+=m.z;n++}x/=n;z/=n;const t=9+Math.random()*16;p.act={k:'corro',x,z,i:0,n,t};p.mem.forEach((m,i)=>m.act={k:'corro',x,z,i:i+1,n,t})}
 // se queda mirando algo (un susto, un herido); con g protesta con el brazo
@@ -4859,11 +4867,12 @@ function scare(p,sx,sz,vx,vz){if(p.down>0||p.flee>0)return;p.flee=1.4+rnd()*1.2;
 function threat(p){const pc=P.car;if(!pc||p.flee>0)return;const sp=Math.hypot(pc.vx,pc.vz);if(sp<3.5)return;const dx=p.x-pc.x,dz=p.z-pc.z,f=(dx*pc.vx+dz*pc.vz)/sp;if(f<-1||f>4+sp*1.5)return;
   const lt=(dz*pc.vx-dx*pc.vz)/sp;if(Math.abs(lt)<1.75){if(f<sp*1.1&&f>0&&!(p.act&&p.act.on)){p.dg=.5;const g=lt<0?-1:1;p.dgx=-pc.vz/sp*g*3.8;p.dgz=pc.vx/sp*g*3.8}if(Math.random()<.6)pedSay(p,'susto');scare(p,pc.x,pc.z,pc.vx,pc.vz);p.sus=[pc.x+pc.vx,pc.z+pc.vz]}}
 function barStep(p,dt){
-  if(p.flee>0){p.flee-=dt;p.idle=false;p.amp=1;const v=4.8;p.x+=p.fx*v*dt;p.z+=p.fz*v*dt;collide(p,.3);p.a+=angDiff(p.a,Math.atan2(p.fz,p.fx))*Math.min(1,dt*8);p.walk+=dt*v*3.2;return}
+  if(p.flee>0){p.flee-=dt;p.idle=false;p.amp=1;const v=4.8;p.x+=p.fx*v*dt;p.z+=p.fz*v*dt;collide(p,.3);pedGiro(p,Math.atan2(p.fz,p.fx),8,dt);p.walk+=dt*v*3.2;return}
   const dx=p.hx-p.x,dz=p.hz-p.z,d=Math.hypot(dx,dz);
-  if(d>.15){p.idle=false;p.amp=.6;const v=Math.min(1.3,d*3);p.x+=dx/d*v*dt;p.z+=dz/d*v*dt;p.a+=angDiff(p.a,Math.atan2(dz,dx))*Math.min(1,dt*6);p.walk+=dt*v*4.5}
-  else{p.idle=true;if(p.ch){const k=Math.min(1,dt*6);p.x+=dx*k;p.z+=dz*k;p.A.sit=Math.min(1,(p.A.sit||0)+dt*4.2);p.A.tk=Math.sin(time*.45+p.slot*3.14)>.1?1:0;p.a+=angDiff(p.a,Math.atan2(p.cz-p.z,p.cx-p.x))*k;return}p.a+=angDiff(p.a,Math.atan2(p.cz-p.z,p.cx-p.x))*Math.min(1,dt*3);p.walk+=dt*(1.1+p.rank)}}
+  if(d>.15){p.idle=false;p.amp=.6;const v=Math.min(1.3,d*3);p.x+=dx/d*v*dt;p.z+=dz/d*v*dt;pedGiro(p,Math.atan2(dz,dx),6,dt);p.walk+=dt*v*4.5}
+  else{p.idle=true;if(p.ch){const k=Math.min(1,dt*6);p.x+=dx*k;p.z+=dz*k;p.A.sit=Math.min(1,(p.A.sit||0)+dt*4.2);p.A.tk=Math.sin(time*.45+p.slot*3.14)>.1?1:0;p.a+=angDiff(p.a,Math.atan2(p.cz-p.z,p.cx-p.x))*k;return}pedGiro(p,Math.atan2(p.cz-p.z,p.cx-p.x),3,dt);p.walk+=dt*(1.1+p.rank)}}
 function honkAt(c){const d=Math.hypot(c.x-P.x,c.z-P.z);if(d>70)return;if(!AC||!SND.on)return;const o=ambOut(.16*(1-d/70)),k=.94+(c.sk||(c.sk=Math.random()))*.12,t=AC.currentTime,n=Math.random()<.35?2:1;for(let i=0;i<n;i++)for(const f of HRF[engOf(c)])voz(o,t+i*.24,n>1?.16:.36,f*k,f*k,f*k*.99,.6,1500,.7)}
+function pedLejos(p,ref){const d=(p.x-ref.x)**2+(p.z-ref.z)**2;return d>4900||d>900&&!pedInView(p.x,p.z)}
 function lifeTick(dt){
   const ref=P.car||P;lifeT-=dt;pksTick(dt);pkTick(dt);
   if(lifeT<=0){lifeT=.5;const nf=NF;
@@ -4875,7 +4884,8 @@ function lifeTick(dt){
       if(p.bar){const b=barList[p.g];if(!b){p.hid=true;continue}
         if(!p.home||p.home!==b&&(far||p.hid)&&(b.x-ref.x)**2+(b.z-ref.z)**2>45*45)placeBar(p,b);
         if(far||p.hid)p.hid=p.nob>0||p.rank>=1.02*tramo(HTER,hour)*(1-.8*RNW)}
-      else if(far||(p.x-ref.x)**2+(p.z-ref.z)**2>900&&!pedInView(p.x,p.z))p.hid=pedFuera(p,nf)}
+      // el grupo se recoge entero: si solo se iba el primero, los demás se quedaban tiesos en la acera
+      else if(pedLejos(p,ref)){if(p.lead){if(!p.lead.hid)p.hid=pedFuera(p,nf)}else{const h=pedFuera(p,nf);if(!h)p.hid=false;else if(!p.mem)p.hid=true;else if(!p.mem.some(m=>m.lead===p&&!m.hid&&!pedLejos(m,ref))){p.hid=true;for(const m of p.mem)if(m.lead===p)m.hid=true}}}}
     pedReloc(ref,nf);pedMob(ref);
     for(const c of parked)c.mesh.visible=(c.x-ref.x)**2+(c.z-ref.z)**2<200*200}
   const pc=P.car,ob=P,r=.35;
@@ -7076,7 +7086,7 @@ function update(dt,dw=dt){
     const fl=p.flee>0,v=p.v*(fl?3.2:p.jg>time?2.3:1+RNW*(p.L.umb?.12:.42));if(fl&&(p.flee-=dt)<=0&&p.sus){const u=p.sus;p.sus=null;if(pedMira(p,u[0],u[1],1.8+Math.random()*2.2,Math.random()<.6?2:1))pedSay(p,'queja')}p.amp=fl?1:.6;
     let q;if(p.lead&&pedFollow(p))q=pedWith(p);else{pedPlan(p);
       if(p.cz>0&&p.s>=p.cz&&!fl)q=pedCross(p,v,dt);else{if(!(p.lagD>.9))p.s+=v*(fl?1:p.sl||1)*dt;if(p.s>=p.end&&!(p.cz>0&&!fl))pedNext(p);q=pedTrack(p,fl,dt)}}
-    pedMove(p,q,v,dt);p.a+=angDiff(p.a,p.lagD>.35?Math.atan2(q.z-p.z,q.x-p.x):Math.atan2(q.tz,q.tx))*Math.min(1,dt*6);p.walk=(p.walk||0)+dt*v*(fl?3:4.5)}
+    pedMove(p,q,v,dt);if(p.lead)pedHueco(p,dt);pedGiro(p,p.lagD>.35?Math.atan2(q.z-p.z,q.x-p.x):Math.atan2(q.tz,q.tx),6,dt);p.walk=(p.walk||0)+dt*v*(fl?3:4.5)}
     if(p.nb_)pedSep(p,dt);pedTouch(p,dt);
   }
   const pol=cars.filter(c=>c.type==='police'),ref=P.car||P;
