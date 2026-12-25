@@ -97,6 +97,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Suspensión | `const SUS=`, `function whG`, `function susp` | Muelle por rueda, balanceo y cabeceo (solo cerca de la cámara) | Física, rejilla de calles |
 | Maniobras | `giro en J`, `c.bo=`, `c.ld` | Giro en J, trompos, quemada y agarre según la carga, dentro de `driveP` | Física |
 | Motos | `---------- motos:`, `function motoWh`, `motoTq`, `motoLand`, `motoSus`, `mrkPose`, `motoRide` (giro, agarre, derrape), `motoPit`, `motoHit`, `motoThrow`, `motoRemount`, `MOTO_DEF`, `---------- circuito de motocross`, `camMoto` (cámara), `MOTO_DEF` (`rr` inercia al tumbar, `tg` radio de giro, `eb` retención, `rc` deportiva) | Caballito por fuerzas (empuje contra peso, cuerpo del piloto), horquilla, postura, caídas y circuito; cifras con `pruebas/moto_banco.js` | Física |
+| Motos: ajuste | `MOTO_DEF` (`ent` entrada al giro, `sl` tumbada según velocidad), `driveP` `emp`/`emn` (empuje si se atasca), `camMoto` + `camFree` | Se mide con `pruebas/dedo.js` (variables en su cabecera) | Motos |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
 | Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |

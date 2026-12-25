@@ -3819,10 +3819,10 @@ function carMesh(c){if(c.moto)return motoMesh(c);
 }
 // ===== motos: naked, deportiva, scooter y trail. Chasis y piloto en mallas únicas con color por vértice; ruedas y horquilla aparte. Eje x = avance =====
 const MOTO_DEF={
-  naked:{n:'Naked 700',wb:1.42,tr:.31,tw:.13,seat:.80,hb:[.40,1.06],max:58,acc:9.9,ag:1.06,pw:1,g:1,br:13.4,m:.32,st:1,lat:18.6,rr:3.5,tg:.37,eb:[3,.10],ca:.70,ch:.42,tq:10.9,fb:11.8,jk:.95},
-  sport:{n:'Deportiva 600',wb:1.38,tr:.31,tw:.14,seat:.82,hb:[.45,.94],max:71,acc:12.2,ag:1.1,pw:1,g:1,br:14.2,m:.32,st:1,lat:19.9,rr:3.25,tg:.32,eb:[2.4,.09],ca:.75,ch:.41,tq:11.4,fb:12.6,jk:.9,rc:1},
-  scooter:{n:'Scooter 125',wb:1.30,tr:.235,tw:.11,seat:.76,hb:[.44,1.02],max:31,acc:5.6,ag:1.02,pw:.66,g:1,br:11.6,m:.28,st:1,lat:15.6,rr:4.4,tg:.48,eb:[1.7,.06],ca:.585,ch:.38,tq:6.4,fb:11.4,jk:.85},
-  trail:{n:'Trail 450',wb:1.47,tr:.34,tw:.11,seat:.92,hb:[.38,1.18],max:43,acc:9.2,ag:1.12,pw:.9,g:1,br:12.6,m:.30,st:1,lat:17.6,rr:3.9,tg:.43,eb:[3.5,.12],dirt:1,ca:.70,ch:.50,tq:9.5,fb:11.2,jk:1.05}};
+  naked:{n:'Naked 700',wb:1.42,tr:.31,tw:.13,seat:.80,hb:[.40,1.06],max:58,acc:9.9,ag:1.06,pw:1,g:1,br:13.4,m:.32,st:1,lat:18.6,rr:3.5,tg:.37,eb:[3,.10],ca:.70,ch:.42,tq:10.9,fb:11.8,ent:.55,sl:.6,jk:.95},
+  sport:{n:'Deportiva 600',wb:1.38,tr:.31,tw:.14,seat:.82,hb:[.45,.94],max:71,acc:12.2,ag:1.1,pw:1,g:1,br:14.2,m:.32,st:1,lat:20.6,rr:3.35,tg:.32,eb:[2.4,.09],ca:.75,ch:.41,tq:11.4,fb:12.6,ent:.46,sl:.58,jk:.9,rc:1},
+  scooter:{n:'Scooter 125',wb:1.30,tr:.235,tw:.11,seat:.76,hb:[.44,1.02],max:31,acc:5.6,ag:1.02,pw:.66,g:1,br:11.6,m:.28,st:1,lat:15.6,rr:4.4,tg:.50,eb:[1.7,.06],ca:.585,ch:.38,tq:6.4,fb:11.4,ent:.62,sl:.5,jk:.85},
+  trail:{n:'Trail 450',wb:1.47,tr:.34,tw:.11,seat:.92,hb:[.38,1.18],max:43,acc:9.2,ag:1.12,pw:.9,g:1,br:12.6,m:.30,st:1,lat:17.6,rr:3.9,tg:.43,eb:[3.5,.12],dirt:1,ca:.70,ch:.50,tq:9.5,fb:11.2,ent:.58,sl:.66,jk:1.05}};
 for(const k in MOTO_DEF)MODELS[k]={n:MOTO_DEF[k].n};
 const MOTOG={},motoS=new THREE.SphereGeometry(1,12,8),motoC=new THREE.CylinderGeometry(1,1,1,10),motoT={};
 const mSph=(L,x,y,z,a,b,c,hex,rz)=>L.push([motoS,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),rz||0),new THREE.Vector3(a,b,c)),hex]);
@@ -3945,7 +3945,7 @@ function motoMesh(c){if(!MOTO_DEF[c.car]){const r=Math.random();c.car=r<.32?'nak
   const add=(g,m,p)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;(p||t).add(o);return o};hi.push(add(motoBody(c.car,c.col),DET));
   const F=new THREE.Group();F.position.set(h,D.tr,0);t.add(F);const fk=add(motoFork(c.car,c.col),DET,F);hi.push(fk);const wf=add(motoWheel(D),WHL,F),wr=add(motoWheel(D),WHL);wr.position.set(-h,D.tr,0);
   const hl=D.rc?part(t,.03,.035,.12,hlMat,.775,D.seat-.03,0):part(F,.05,.12,.13,hlMat,D.hb[0]-h+(c.car==='scooter'?.15:.19),D.hb[1]-D.tr-(c.car==='scooter'?.02:.10),0),tl=part(t,.04,.06,.14,tlMat,c.car==='scooter'?-.83:-h-.10,c.car==='scooter'?.66:D.seat+(D.dirt?.05:-.02),0);
-  const mk=me=>{const q=me?[c.car,'#d9d5c9','#e9e7e0','#2b3a55']:[c.car,MR_J[Math.random()*6|0],MR_H[Math.random()*5|0],MR_P[Math.random()*4|0]],r=add(motoRider(...q,!me),DET);r.userData.q=q;r.userData.lo=!me;r.visible=false;return r};
+  const mk=me=>{const q=me?[c.car,'#8e3527','#e9e7e0','#202a3b']:[c.car,MR_J[Math.random()*6|0],MR_H[Math.random()*5|0],MR_P[Math.random()*4|0]],r=add(motoRider(...q,!me),DET);r.userData.q=q;r.userData.lo=!me;r.visible=false;return r};
   hi.push(wf,wr);root.userData.moto={bl,F,wf,wr,fk,fl:null,sp:false,r:mk(false),me:mk(true),D,hi,lo:null,lk:0,far:false,col:c.col};root.userData.t=t;scene.add(root);return root}
 // inclinación, dirección, giro de ruedas, caballito y piloto visible
 const MT0={f:0,w:0,s:0};
@@ -4622,7 +4622,7 @@ const RICO=1,puede=n=>RICO||S.money>=n,paga=n=>{if(!RICO)S.money-=n},eurS=()=>RI
 let wanted=0,calm=0,bust=0,crimeCd=0,mission=null,msgs=[],inStart=null,time=0,shake=0,camMode=0,hour=11;
 // todos los coches (y las motos y los aparcados) nacen con los mismos campos y en el mismo orden, y lo mismo las personas: con formas distintas el motor de JavaScript reserva memoria cada vez que lee un número.
 // Un campo numérico nuevo se añade aquí con NaN (se comporta como si no existiera en ||0, > y <); si el código lo compara con undefined, con undefined
-function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.type='free';this.stuck=this.rev=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.esq=this.cbT=this.abT=this.abF=this.tS=this.mn=this.dl=this.dA=this.b=this.vh=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.mnE=this.dD=this.dT=this.dmS=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.kb=this.eg=this.an=this.gl=this.slP=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
+function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.esq=this.cbT=this.abT=this.abF=this.tS=this.mn=this.dl=this.dA=this.b=this.vh=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.mnE=this.dD=this.dT=this.dmS=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.kb=this.eg=this.an=this.gl=this.slP=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
  this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=this.stuck=this.rev=this.spin=this.air=this.vy=this.sus=this.sv=this.ng=0}
 // el motor da por fijo todo campo que nunca ha cambiado y tira la función ya compilada la primera vez que uno cambia: se tocan todos una vez al cargar
 function domar(o){for(const k in o){const v=o[k];if(typeof v==='number'){o[k]=.5;o[k]=1.5}else if(v===undefined){o[k]=1;o[k]=null}else{o[k]={};o[k]=null}}}
@@ -5160,7 +5160,7 @@ function carWall(c){let hit=0;const ca=Math.cos(c.a),sa=Math.sin(c.a);for(const 
 // caída de la moto: el piloto sale despedido, rueda y se levanta
 // k: 1 resbalón de lado · 2 latigazo (sale despedido hacia arriba) · 3 por encima del manillar · 4 de espaldas desde el caballito
 function motoThrow(c,o,why,k){if(P.car!==c)return;k=k||(Math.abs(c.ln||0)>.5&&!o?1:3);const vx=c.vx,vz=c.vz,sp=Math.hypot(vx,vz);c.mesh.remove(headSpot,headTgt);P.car=null;P.mesh.visible=true;P.x=c.x;P.z=c.z;P.a=sp>1?Math.atan2(vz,vx):c.a;const s=Math.min(1,9/Math.max(sp,.1));
-  const lsd=(c.ln||0)<0?-1:1,sd=k===4?0:k===1?-.7*lsd:1.8*lsd,fq=k===4?.45:k===1?.95:.75;P.fvx=(o?o.vx*.4:0)+vx*s*fq-Math.sin(c.a)*sd;P.fvz=(o?o.vz*.4:0)+vz*s*fq+Math.cos(c.a)*sd;P.fall=[0,1.65,1.95,1.9,1.55][k];P.tmb=0;P.tk=k;P.rm=c;P.rmT=7;P.sp=0;c.thr=0;c.rs=c.rsv=c.fs=c.ft=c.bq=0;c.ap=0;c.pr=0;c.pA=0;{const q=(o?s*.62:Math.min(.85,12/Math.max(sp,.1)))*(k===4?.8:1);c.vx*=q;c.vz*=q}c.drift=0;c.wh=0;c.wly=false;c.nse=0;c.rh=rampH(c.x,c.z);c.tk=null;c.steer=0;motoLay(c,lsd,k);if(why)c.dmg=Math.min(95,c.dmg+3);if(!(c.lo>.5))sparks(c.x,c.z,8,vx,vz);shake=Math.max(shake,k===1?.35:.6);noiseHit(.35,500,.3);say(why||'¡Te has caído de la moto!',2)}
+  const lsd=(c.ln||0)<0?-1:1,sd=k===4?0:k===1?-.7*lsd:1.8*lsd,fq=k===4?.45:k===1?.95:.75;P.fvx=(o?o.vx*.4:0)+vx*s*fq-Math.sin(c.a)*sd;P.fvz=(o?o.vz*.4:0)+vz*s*fq+Math.cos(c.a)*sd;P.fall=[0,1.65,1.95,1.9,1.55][k];P.tmb=0;P.tk=k;P.rm=c;P.rmT=7;P.rmF=0;P.sp=0;c.thr=0;c.rs=c.rsv=c.fs=c.ft=c.bq=0;c.ap=0;c.pr=0;c.pA=0;{const q=(o?s*.62:Math.min(.85,12/Math.max(sp,.1)))*(k===4?.8:1);c.vx*=q;c.vz*=q}c.drift=0;c.wh=0;c.wly=false;c.nse=0;c.rh=rampH(c.x,c.z);c.tk=null;c.steer=0;motoLay(c,lsd,k);if(why)c.dmg=Math.min(95,c.dmg+3);if(!(c.lo>.5))sparks(c.x,c.z,8,vx,vz);shake=Math.max(shake,k===1?.35:.6);noiseHit(.35,500,.3);say(why||'¡Te has caído de la moto!',2)}
 function motoFall(c,o,rel){const e=c.e,v=Math.max(3,rel);c.type='free';c.vx=o.vx*.6;c.vz=o.vz*.6;motoLay(c,1);const p=spawnPed(e,c.dir>0?c.s:e.len-c.s);p.x=c.x;p.z=c.z;p.down=4;p.kvx=o.vx*.5;p.kvz=o.vz*.5;if(o===P.car){crimeCd=0;crime(1,'Has tirado a un motorista')}}
 // conducción asistida: sin tocar el volante, el coche se alinea solo con la calle
 function roadAim(c){const l=rgrid.get(cellKey(Math.floor(c.x/CS),Math.floor(c.z/CS)));if(!l)return 0;let b=null,bd=1e9;for(const s of l){if(!s[6])continue;const d=segD2(c.x,c.z,s);if(d<bd){bd=d;b=s}}if(!b||bd>(b[4]/2+1)**2)return 0;
@@ -5232,7 +5232,7 @@ function pkHit(c,o,dt){if(o.air>1.1||!satCars(o,c,dt))return 0;if(o===P.car)nPeg
 let pkN=0;function pkTick(dt){const ref=P.car||P;pkN=(pkN+1)%30;for(const c of parked){const d=(c.x-ref.x)**2+(c.z-ref.z)**2;if(d>120*120){if(c.h2!==undefined&&d>200*200&&(c.h0-ref.x)**2+(c.h1-ref.z)**2>200*200){c.x=c.h0;c.z=c.h1;c.a=c.h2;c.h0=c.h2=undefined;c.vx=c.vz=c.kw=0;golpeFix(c);pkPose(c)}continue}
     if(c.vx===undefined){c.vx=c.vz=c.kw=0}if(c.h2===undefined){c.h0=c.x;c.h1=c.z;c.h2=c.a}
     for(let i=0;i<cars.length;i++){const o=cars[i],dx=o.x-c.x,dz=o.z-c.z;if(dx*dx+dz*dz>30||o.type==='npc'&&!(o.kT>0)&&!c.mv||Math.abs(o.vx)+Math.abs(o.vz)<.05&&!c.mv)continue;const rel=pkHit(c,o,dt);
-      if(rel>4&&o===P.car){sparks(CT.x,CT.z,rel);if(rel>5.5){shake=Math.min(1,rel/13);o.dmg=Math.min(100,o.dmg+rel*.65);noiseHit(clamp(rel/18,.15,.6),900);if(o.moto){if(rel>9.5)motoThrow(o,c);else motoHit(o,rel)}}}}
+      if(rel>4&&o===P.car){sparks(CT.x,CT.z,rel);if(rel>5.5){shake=Math.min(1,rel/13);o.dmg=Math.min(100,o.dmg+rel*.65);noiseHit(clamp(rel/18,.15,.6),900);if(o.moto){if(rel>11)motoThrow(o,c);else motoHit(o,rel)}}}}
     if(!c.mv)continue;for(const o of parked)if(o!==c&&(o.x-c.x)**2+(o.z-c.z)**2<30)pkHit(o,c,dt);
     const x=c.x,z=c.z;skidStep(c,dt,1.1);if(Math.abs(c.vx)+Math.abs(c.vz)<.02&&!c.kw){c.vx=c.vz=0;c.mv=0}pkPose(c)}}
 function pkPose(c){const m=c.mesh;m.position.set(c.x,nearRoad(c.x,c.z,.1)?.085:.055,c.z);m.rotation.y=-c.a;m.updateMatrix();m.matrixWorldNeedsUpdate=true}
@@ -5305,27 +5305,27 @@ function motoRide(c,inp,dt,S,push,gr,max,br,gas,air,broken,fwd){const D=MOTO_DEF
    if(c.fs>.35&&c.fsR)q*=1+.5*c.fs;
    const kk=q?pv?20:30:44,k2=2*Math.sqrt(kk)*(q?.80:.72),r0=c.rsv||0,h=Math.min(dt,.033);c.rsv=pv?r0+((Math.abs(c.pvY)<2.9?S*5:0)-r0)*Math.min(1,h*9):clamp(r0+((q-b)*kk-r0*k2)*h,-6.5,6.5);b+=c.rsv*h;c.pvY=pv?(c.pvY||0)+(c.rsv+c.yr)*h:rear?c.pvY||0:0;
    // latigazo: soltar de golpe con la moto muy cruzada
-   if(!lk&&c.lkP&&Math.abs(b)>.42&&v>10&&lo<.5){c.tw=Math.max(c.tw||0,.9);c.lnv=(c.lnv||0)-Math.sign(b)*3.2;c.sv=(c.sv||0)+.8;shake=Math.max(shake,.2);if(Math.abs(b)>.86&&v>17){motoThrow(c,null,'¡Latigazo! Te ha escupido',2);return}}c.lkP=lk;
+   if(!lk&&c.lkP&&Math.abs(b)>.42&&v>10&&lo<.5){c.tw=Math.max(c.tw||0,.7);c.lnv=(c.lnv||0)-Math.sign(b)*1.7;c.sv=(c.sv||0)+.8;shake=Math.max(shake,.2);if(Math.abs(b)>1.02&&v>21){motoThrow(c,null,'¡Latigazo! Te ha escupido',2);return}}c.lkP=lk;
    if(pv&&Math.abs(b)>.5||av<.8&&lk){c.ftS=Math.sign(S)||c.ftS||-1;c.pvT=.35}
    if(Math.abs(b)>.10)v-=v*Math.min(.9,Math.abs(Math.sin(b)))*(lo>.5?.22:.38)*dt;
    if(rear&&v<1){b=0;c.rsv=0;if(aS>.8&&c.pvY&&Math.abs(c.pvY)<2.95){const w=S*4.2*dt;c.a+=w;c.pvY+=w;const ca=Math.cos(c.a),sa=Math.sin(c.a);c.vx=ca*v;c.vz=sa*v;c.pvT=.35}}}
   c.pvT=(c.pvT||0)-dt;
   // ---- trazada: lo que pide el joystick, con el límite de agarre
-  const tch=c.cT>0&&(gas||inp.down)&&av<5,asi=!S&&!inp.hb&&av>5?clamp(roadAim(c)*2.6,-.42,.42):0,lim=mu*.94*motoAg(c)*(ba>3?1-.24*Math.min(1,ba/12):1)*(1-.30*Math.min(1,c.fs||0));
-  const wT=asi+S*(tch?gas?1:-1:v<0?-1:1)*Math.min((tch?5:av)*D.tg,2.6,lim/Math.max(av,1));
+  const tch=c.cT>0&&(gas||inp.down)&&av<5,cg=c.cg=(c.cg||0)+((gas?-.05:inp.down?.03:.10)-(c.cg||0))*(1-Math.exp(-dt*7)),asi=!S&&!inp.hb&&av>5?clamp(roadAim(c)*2.6,-.42,.42):0,lim=mu*.94*motoAg(c)*(ba>3?1-.24*Math.min(1,ba/12):1)*(1-.30*Math.min(1,c.fs||0));
+  const wT=asi+S*(tch?gas?1:-1:v<0?-1:1)*Math.min((tch?5:av)*D.tg,2.6,lim/Math.max(av,1))*(av>4?1+cg:1);
   // tumbarse lleva su tiempo: rápido con la scooter, con más peso cuanto más corres (las ruedas girando se resisten). Levantarla dando gas cuesta menos
-  const vf=Math.min(1,av/30),up=Math.abs(ln0)>.12&&S*Math.sign(ln0)<aS*.99+.01&&aS<.5?gas?1.22:1.08:1,rm=D.rr*(1.02-.52*vf)*(c.wly?.6:1)*up,bal=av>.5&&av<3.2&&aS<.6?.030*Math.sin(time*3.1)*Math.sin(Math.PI*(av-.5)/2.7):0,lt=clamp(Math.atan(av*wT/G)+bal+(av<1&&!gas?(c.ftS||-1)*(D.dirt?.12:.09)*(c.ft||0):0),-.92,.92);
-  {const tg=clamp((lt-ln0)*(12.5-4.5*vf),-rm,rm);c.lnv=(c.lnv||0)+(tg-(c.lnv||0))*Math.min(1,dt*(25-8.5*vf));c.ln=ln0+c.lnv*dt;
+  const vf=Math.min(1,av/30),up=Math.abs(ln0)>.12&&S*Math.sign(ln0)<aS*.99+.01&&aS<.5?gas?1.3:1.18:1,rm=D.rr*(1.24-D.sl*vf)*(c.wly?.6:1)*up,bal=av>.5&&av<3.2&&aS<.6?.030*Math.sin(time*3.1)*Math.sin(Math.PI*(av-.5)/2.7):0,lt=clamp(Math.atan(av*wT/G)+bal+(av<1&&!gas?(c.ftS||-1)*(D.dirt?.12:.09)*(c.ft||0):0),-.92,.92);
+  {const tg=clamp((lt-ln0)*(14.5-5*vf),-rm,rm);c.lnv=(c.lnv||0)+(tg-(c.lnv||0))*(1-Math.exp(-dt*(36-11*vf)));c.ln=ln0+c.lnv*dt;
    // contramanillar: para caer a un lado las ruedas salen un palmo hacia el otro; la moto gira sobre su peso y no sobre la goma
    const q=(c.ln-ln0)*.24*clamp((av-3)/5,0,1);c.x+=Math.sin(c.a)*q;c.z-=Math.cos(c.a)*q;
    // bordillo: primero una rueda y luego la otra; tumbada, además, menea el manillar
-   if(c.kb!==c.kbM){if(c.kbM!==undefined&&av>1.5){const f=Math.min(1,av/11);c.cfv=(c.cfv||0)+(c.kb?.35:.95)*f;c.kbT=D.wb/av;c.kbF=(c.kb?.3:.8)*f;if(Math.abs(ln0)>.38&&av>6)c.tw=Math.max(c.tw||0,.45)}c.kbM=c.kb}
+   if(c.kb!==c.kbM){if(c.kbM!==undefined&&av>1.5){const f=Math.min(1,av/11);c.cfv=(c.cfv||0)+(c.kb?.35:.95)*f;c.kbT=D.wb/av;c.kbF=(c.kb?.3:.8)*f;if(Math.abs(ln0)>.38&&av>6)c.tw=Math.max(c.tw||0,D.dirt?.1:.28)}c.kbM=c.kb}
    if(c.kbT>0&&(c.kbT-=dt)<=0)c.crv=(c.crv||0)+c.kbF;if(cob&&av>3)c.sv=(c.sv||0)+Math.sin(time*(20+av*2))*.022*Math.min(1,av/12)}
-  const k=clamp((av-2.2)/3.5,0,1);c.yk=(c.yk||0)+(wT-(c.yk||0))*Math.min(1,dt*8);let y=c.yk*(1-k)+(v<0?-1:1)*G*Math.tan(c.ln)/Math.max(av,2.2)*k;
+  const k=clamp((av-2.2)/3.5,0,1);c.yk=(c.yk||0)+(wT-(c.yk||0))*(1-Math.exp(-dt*(av<2.2?11:24)));let y=(v<0?-1:1)*G*Math.tan(c.ln)/Math.max(av,2.2);y+=(c.yk-y)*(1-k*(1-D.ent*(1-.45*vf)));
   // la goma empuja cruzada: con gas la derrapada cierra la curva, con la rueda bloqueada la abre; y delante, si se pasa, la moto se va recta
   y*=1-(c.fsR?0:.30*(c.fs||0));if(gas&&v>3)y+=push*Math.sin(b)*.45/v;else if(rear)y*=.85;
   // ---- límite: avisa (chirrido, manillar flojo, mensaje) y solo cae si se insiste
-  {const f=inp.down&&!gas&&aS>.86&&v>9&&use>.6&&!c.nse?.62+.5*wet+.35*lo*(D.dirt?.3:1):0,r=rear&&aS>.86&&v>13&&lo<.5?.8+.4*wet:gas&&aS>.9&&wet>.4&&lo<.5&&v>9?.38:0,q=Math.max(f,r);if(q>0&&!(c.fs>.05))c.fsR=r>f;
+  {const f=inp.down&&!gas&&aS>.86&&v>9&&use>.6&&!c.nse?(v>17?.34:.2)+.3*wet+.2*lo*(D.dirt?.3:1):0,r=rear&&aS>.86&&v>13&&lo<.5?.42+.3*wet:gas&&aS>.9&&wet>.4&&lo<.5&&v>9?.2:0,q=Math.max(f,r);if(q>0&&!(c.fs>.05))c.fsR=r>f;
    c.fs=clamp((c.fs||0)+(q?q:-2.4)*dt,0,1.01);if(c.fs>.38){motoWarn(c,dt,c.fsR?'¡Se te va de atrás! Suelta un poco':'¡Se te va de delante! Endereza o suelta el freno');c.tw=Math.max(c.tw||0,c.fsR?.12:.3*c.fs)}
    if(c.fs>=1){c.fs=0;motoThrow(c,null,c.fsR?'Te has ido al suelo de atrás':'Te has ido al suelo de delante',1);return}}
   // ---- pies: abajo al parar, dentro de la curva en el giro de 180
@@ -5346,7 +5346,8 @@ function motoPit(c,inp,dt,gas){const D=MOTO_DEF[c.car],h=D.wb/2,ca=Math.cos(c.a)
         else if(vi>3.6&&Math.abs(e)<.16&&c.pAt>.5)styAdd('ATERRIZAJE LIMPIO',6)}}
     const p0=c.ap===undefined?gp:c.ap;c.ap=p0+(gp-p0)*Math.min(1,dt*20);c.apv=(c.ap-p0)/Math.max(dt,1e-3);c.pr=c.ap}}
 // golpe contra un muro o un coche: de refilón la moto se menea y sigue; de frente y fuerte, al suelo
-function motoHit(c,hit){if(hit>13){motoThrow(c,null,null,3);return}if(hit>2){c.tw=Math.max(c.tw||0,Math.min(1,hit*.1));c.lnv=(c.lnv||0)*.3;c.rsv=0;c.cfv=(c.cfv||0)+Math.min(.8,hit*.08)}}
+// golpe: solo tira si es de frente y fuerte; de refilón menea el manillar y sigue
+function motoHit(c,hit){if(hit>(hit<.72*Math.abs(c.pf||0)?21:16)){motoThrow(c,null,null,3);return}if(hit>2){c.tw=Math.max(c.tw||0,Math.min(.8,hit*.06));c.lnv=(c.lnv||0)*.6;c.rsv=0;c.cfv=(c.cfv||0)+Math.min(.8,hit*.08)}}
 // humo, tierra y marcas de goma: salen de la rueda de atrás (o de las dos frenando fuerte)
 const MFX={w:null,t:0};
 function motoFx(c,dt){const sp=Math.hypot(c.vx,c.vz),b=Math.abs(c.rs||0),fx=Math.cos(c.a),fz=Math.sin(c.a),h=MOTO_DEF[c.car].wb/2,lo=c.lo||0,air=(c.air||0)>.05,lk=K.hb&&!K.up&&!c.wly&&!c.nse&&sp>1.5,gs=K.up&&!(c.wh>.05)&&(c.lnT||0)<.5&&c.pf>.3&&c.pf<8&&c.car!=='scooter',pw=K.up&&b>.10&&sp>2;
@@ -5376,42 +5377,44 @@ function motoWh(c,inp,dt,gas,air,fwd,sl){const D=MOTO_DEF[c.car],vF=Math.max(0,f
   // ---- una rueda: la de atrás
   const st=inp.down&&!c.wly&&(inp.hb||c.bd<-.8&&sy<-.8)&&fwd>(c.nse?1.2:6.5)&&Math.abs(c.steer||0)<.6;
   if(!c.nse&&!st){
-    const ca=D.ca-.13*c.bd,ch=D.ch+.015*c.bd,I=ca*ca+ch*ch+.28,B=c.wB=Math.atan2(ca,ch)-sg,X=c.wX=B+.27,brk=inp.down||inp.hb&&!gas;
+    const ca=D.ca-.13*c.bd,ch=D.ch+.015*c.bd,I=ca*ca+ch*ch+.28,B=c.wB=Math.atan2(ca,ch)-sg,X=c.wX=B+.38,brk=inp.down||inp.hb&&!gas;
     a=Math.max(0,a);if(a<=0){if(!pull)c.wly=false;c.wT=0;c.wD=0;c.wr=0;c.wM=0;c.wi=0}
     // tirón: primero hunde la horquilla y un instante después suelta embrague y brazos a la vez
     if(pull&&!c.wPu){c.wPu=1;if(a<.12){c.wPl=.13;c.pT=0}else{w+=.32*Math.max(0,1-a/B);c.pT=.3}}else if(!pull)c.wPu=0;
-    if(c.wPl>0){c.wPl-=dt;if(c.wPl<=0){if(pull){w+=D.jk;flr=Math.max(flr,.32);c.cfv=(c.cfv||0)-.5}c.wPl=0}}c.pT=pull?(c.pT||0)+dt:9;
+    // sin botón: echarse atrás de golpe con gas también da el tirón
+    if(gas&&!pull&&sy>.7&&c.bd>.6&&a<.05&&!c.wBk&&vF>1.2){c.wBk=1;w+=D.jk*1.05;c.pT=0;c.cfv=(c.cfv||0)-.4}else if(sy<.3)c.wBk=0;
+    if(c.wPl>0){c.wPl-=dt;if(c.wPl<=0){if(pull){w+=D.jk;flr=Math.max(flr,.32);c.cfv=(c.cfv||0)-.5}c.wPl=0}}c.pT=pull||c.wBk?(c.pT||0)+dt:9;
     let av=gas?motoTq(c,D,vF):vF>1?-1:0;if(gas&&c.pT<.6)av*=c.wPl>0?.8:1.36;c.rb=brk?Math.min(1,(c.rb||0)+dt*5):0;
-    const bl=Math.max(0,c.bd),ins=pull||bl>.93;c.wi=ins&&a>B*.62?(c.wi||0)+dt:Math.max(0,(c.wi||0)-dt*2);let T=av;
+    const bl=Math.max(0,c.bd),ins=pull&&bl>.93;c.wi=ins&&a>B*.62?(c.wi||0)+dt:Math.max(0,(c.wi||0)-dt*2);let T=av;
     // cuanto más dura, más se mueve: a los pocos segundos ya no vale con dejar el joystick quieto
     const wa=Math.min(.21,c.wT*.026)*Math.sin(c.wT*1.15+.6);
     for(let i=0;i<n;i++){const s=Math.sin(a+sg),k=Math.cos(a+sg),x=ca*k-ch*s,H=D.tr+ca*Math.sin(a)+ch*Math.cos(a),hold=g*x/H;let dm=.45;
       // muñeca del piloto: dosifica el gas que hay para seguir el ángulo pedido (c.wr). Cerca del equilibrio ayuda con el freno trasero, salvo que se insista
       if(brk){T=a>.02?clamp(hold+(-(.55+1.5*Math.min(1,a))-w)*3.4,-5.5*c.rb,1.05*Math.max(0,hold)):-3;dm=1.6}
-      else if(!gas)T=av;
+      else if(!gas){T=av;dm=1}
       else if(a<.025&&c.wPl<=0&&w<=.05){T=av;c.wr=a}
-      else{const q=pull?B*.78:bl>.12?B*(.40+.44*bl+wa):.065;let r=c.wr||0;
-        if(pull)r+=(r<q?2.1:.05+.075*c.wi+.02*Math.sin(time*2.9))*h;else if(bl>.12)r+=bl>.93&&r>q-.04?(.045+.028*c.wi)*h:clamp(q-r,-.55*h,(bl>.3?1.1:.5)*h);else r=Math.max(q,r-(.27+.9*Math.max(0,-c.bd))*h);
-        r=clamp(r,a-.4,a+.35);if(!pull&&bl<=.93)r=Math.min(r,B*(bl<.5?.88:.94));c.wr=r;T=clamp(hold+15*(r-a)-6.2*w,pull?0:bl>.93?-.6:-3,av)}
+      else{const q=pull?B*(.86+.10*bl+.45*wa):bl>.12?B*(.42+.46*bl+.6*wa):.065;let r=c.wr||0;
+        if(pull&&(r<q||ins))r+=(r<q?2.1:.03+.05*c.wi)*h;else if(pull||bl>.12)r+=clamp(q-r,-.55*h,(bl>.3?1.1:.5)*h);else r=Math.max(q,r-(.27+.9*Math.max(0,-c.bd))*h);
+        r=clamp(r,a-.4,a+.35);if(!ins)r=Math.min(r,B*(bl<.5&&!pull?.88:.97));c.wr=r;T=clamp(hold+15*(r-a)-6.2*w,pull?0:bl>.93?-.6:-3,av)}
       w+=((T*H-g*x)/I-dm*w+(a>.1?.42*Math.sin(time*2.3+a*3)+.25*Math.sin(time*5.7):0)+(bv>0?D.jk*.85*bv:.25*bv))*h;a+=w*h;
       if(a<=0){if(w<-.35&&c.wM>.05)motoLand(c,-w*D.wb);a=0;w=w<-1.7&&c.wM>.2?-w*.13:0;if(w)c.wM=.01}}
     if(a>c.wM)c.wM=a;
     if(a>X||a>1.42){c.wh=.9;c.wly=false;c.wv=0;motoThrow(c,null,'¡Te has pasado de caballito!',4);return}
     if(a>.1){c.wT+=dt;c.wD+=vF*dt}
-    if(a>B*.98&&!brk)motoWarn(c,dt,'¡Se va para atrás! Toca el freno');else if(a<B*.9&&!(c.fs>.3))c.wnT=0;
+    if(a>B*1.04&&!brk)motoWarn(c,dt,'¡Se va para atrás! Toca el freno');else if(a<B*.9&&!(c.fs>.3))c.wnT=0;
     // con la rueda arriba solo empuja el gas que da la muñeca; el que sobra no acelera
     const u=a>.1?clamp(T/Math.max(.5,av),0,1):1;c.wu=(c.wu===undefined?1:c.wu)+(u-(c.wu===undefined?1:c.wu))*Math.min(1,dt*10);c.wF=a>.02?Math.min(0,brk?Math.min(T,-3.5*c.rb):gas?T:0):brk&&inp.down?-9:0;
     c.wh=a;c.wv=w;c.wly=pull||a>.03;return}
   // ---- una rueda: la de delante. Mismo par, ahora con la frenada contra el peso sobre el eje delantero
   if(!c.nse){c.nse=1;c.nT=0;a=0;w=0;c.wr=0;c.wM=0;c.wi=0;c.nb=0}c.wly=false;c.wu=1;c.wF=0;
-  {const cb=D.wb-D.ca+.13*c.bd,ch=D.ch+.02*c.bd,I=cb*cb+ch*ch+.28,B=c.wB=Math.atan2(cb,ch),X=c.wX=B+.12;let s=Math.max(0,-a),v=-w,T=0;const hb=inp.hb,av=st?D.fb*(.55+.45*Math.min(1,c.sf===undefined?1:c.sf))*(1-.35*WX.wet)*Math.min(1,.25+fwd/5):0;c.wi=st&&hb&&s>B*.5?c.wi+dt:0;
+  {const cb=D.wb-D.ca+.13*c.bd,ch=D.ch+.02*c.bd,I=cb*cb+ch*ch+.28,B=c.wB=Math.atan2(cb,ch),X=c.wX=B+.24;let s=Math.max(0,-a),v=-w,T=0;const hb=inp.hb,av=st?D.fb*(.55+.45*Math.min(1,c.sf===undefined?1:c.sf))*(1-.35*WX.wet)*Math.min(1,.25+fwd/5):0;c.wi=st&&hb&&sy<-.9&&s>B*.5?c.wi+dt:0;
     for(let i=0;i<n;i++){const x=cb*Math.cos(s)-ch*Math.sin(s),H=D.tr+cb*Math.sin(s)+ch*Math.cos(s),hold=g*x/H;
-      if(st){const q=B*(hb?.52:.28);c.wr=clamp(c.wr<q?c.wr+1.5*h:hb?c.wr+(.04+.07*c.wi)*h:c.wr,s-.3,s+.3);T=s<.02?av:clamp(hold+15*(c.wr-s)-6.2*v,0,av)}
+      if(st){const q=B*(hb?.62:.32);c.wr=clamp(c.wr<q?c.wr+1.5*h:c.wi?c.wr+(.04+.07*c.wi)*h:q,s-.3,s+.3);T=s<.02?av:clamp(hold+15*(c.wr-s)-6.2*v,0,av)}
       T=c.nb+(T-c.nb)*Math.min(1,h*(st?16:14));c.nb=T;v+=((T*H-g*x)/I-(st?.5:1.1)*v+(bv<0?-D.jk*.5*bv:0))*h;s+=v*h;
       if(s<=0){if(v<-.4&&c.wM>.06)motoLand(c,-v*D.wb,1);s=0;v=0}}
     if(s>c.wM)c.wM=s;if(s>.08)c.nT+=dt;
     if(s>X){c.wh=-.7;c.nse=0;c.wv=0;motoThrow(c,null,'¡Por encima del manillar!',3);return}
-    if(s<=0&&!st){if(c.nT>.9)styAdd('INVERTIDO '+c.nT.toFixed(1)+' s',Math.min(30,c.nT*7));c.nse=0;c.nb=0}c.wh=s?-s:0;c.wv=-v;if(c.nse)c.nb=Math.max(c.nb,st?3.5:0)}}
+    if(s<=0&&!st){if(c.nT>.9)styAdd('INVERTIDO '+c.nT.toFixed(1)+' s',Math.min(30,c.nT*7));c.nse=0;c.nb=0}c.wh=s?-s:0;c.wv=-v;if(c.nse)c.nb=Math.max(c.nb,st&&s<.1?3.5:0)}}
 // empuje propio: naked con patada a medio gas, scooter sin marchas, deportiva que tira arriba y trail con fuerza abajo y en tierra. Con el freno trasero solo, la rueda de atrás derrapa
 function motoK(c,inp,dt,fwd,gas,air){if(air)return fwd;const k=c.car,off=1-(c.sf===undefined?1:c.sf);
   if(c.nse)return fwd;const wu=c.wu===undefined?1:c.wu;if(c.wly&&c.wF<0)fwd=Math.max(0,fwd+c.wF*dt);
@@ -5436,7 +5439,8 @@ function motoAir(c,dt){const k=c.tk||(c.tk={f:0,fv:0,fd:0,n:0,nb:0,w:0,wM:0,s:0,
 // moto en el suelo: resbala de lado soltando chispas. El motorista da una voltereta, queda un momento tumbado y se levanta
 const MFL=[];function motoLay(c,sd,k){c.lay=1;c.lyS=sd||1;c.lyK=k||0;c.lyP=0;c.lyW=(Math.random()-.5)*(k===1?3:5);c.wly=false;c.nse=0;c.drift=0;if(!MFL.includes(c))MFL.push(c)}
 function motoFalls(dt){for(let i=MFL.length-1;i>=0;i--){const c=MFL[i],v=Math.hypot(c.vx,c.vz);if(c===P.car||c.type!=='free'||(c.x-P.x)**2+(c.z-P.z)**2>90*90||!cars.includes(c)){c.lay=0;MFL.splice(i,1);continue}
-    c.air=0;c.lyP=(c.lyP||0)+dt;if(v>.6){c.a+=c.lyW*Math.min(1,v/6)*dt;c.vx*=1+1.1*dt;c.vz*=1+1.1*dt;c.lyT=(c.lyT||0)-dt;if(v>2.5&&c.lyT<=0){c.lyT=.07;if((c.sf===undefined?1:c.sf)>.97)sparks(c.x,c.z,2+v*.35,c.vx,c.vz);else emit(SMK,c.x,.2,c.z,c.vx*.4,.9,c.vz*.4,.9,.5,2.6,.6,.5,.37,.32,.2,1.2)}}}
+    c.air=0;c.lyP=(c.lyP||0)+dt;if(v>.05){const k=c.ok,a=Math.cos(c.a)*.75,b=Math.sin(c.a)*.75;if(!insideB(c.x,c.z)&&!insideB(c.x+a,c.z+b)&&!insideB(c.x-a,c.z-b)){if(k){k[0]=c.x;k[1]=c.z;k[2]=c.a}else c.ok=[c.x,c.z,c.a]}else if(k&&(k[0]-c.x)**2+(k[1]-c.z)**2<9){c.x=k[0];c.z=k[1];c.a=k[2];c.vx*=-.2;c.vz*=-.2}}
+    if(v>.6){c.a+=c.lyW*Math.min(1,v/6)*dt;c.vx*=1+1.1*dt;c.vz*=1+1.1*dt;c.lyT=(c.lyT||0)-dt;if(v>2.5&&c.lyT<=0){c.lyT=.07;if((c.sf===undefined?1:c.sf)>.97)sparks(c.x,c.z,2+v*.35,c.vx,c.vz);else emit(SMK,c.x,.2,c.z,c.vx*.4,.9,c.vz*.4,.9,.5,2.6,.6,.5,.37,.32,.2,1.2)}}}
   if(P.tmb===undefined)return;const A=P.mesh.A;if(P.car||!(P.fall>0)){P.tmb=undefined;if(A){A.fk=undefined;A.kn=0;A.y=0;A.fs=0}return}
   P.tmb+=dt;if(!A)return;const k=P.tk||3,U=k===1?.24:k===4?.38:.62,u=clamp(P.tmb/U,0,1),g=clamp((P.fall-.46)/.5,0,1);
   // 1 y 4: cae de espaldas y resbala; 2 y 3: voltereta en el aire (con el latigazo, más alta)
@@ -5444,8 +5448,10 @@ function motoFalls(dt){for(let i=MFL.length-1;i>=0;i--){const c=MFL[i],v=Math.hy
   else{A.fs=k===1||k===4?1:-1;A.y=0;A.fk=g*g*(3-2*g);A.kn=Math.sin(Math.PI*g)*.85;if(P.fall<=.46){A.fk=undefined;A.kn=0;P.fall=.001}}}
 // tras la caída el piloto corre solo a por la moto y se sube; si mueves el joystick o pulsas algo, mandas tú
 function motoRemount(dt){const c=P.rm;if(!c||P.fall>0)return;P.rmT-=dt;const dx=c.x-P.x,dz=c.z-P.z,d=Math.hypot(dx,dz);
-  if(P.car||P.rmT<0||d>16||c.type!=='free'||c.dmg>=100||!cars.includes(c)||Math.abs(K.sx)+Math.abs(K.sy)>.35||K.left||K.right||K.down||K.act||GP.open){P.rm=null;return}
-  if(d<2.1){P.rm=null;c.vx=c.vz=0;c.lay=0;c.wh=c.wv=0;c.ln=(c.lyS||1)*.3;c.lnv=0;c.ftS=c.lyS||-1;c.ft=1;P.car=c;P.mesh.visible=false;c.mesh.add(headSpot,headTgt);tone(220,.06,'sine',.04);return}
+  if(P.car||P.rmT<0||d>30||c.type!=='free'||c.dmg>=100||!cars.includes(c)||GP.open){P.rm=null;return}
+  // lo que ya llevabas pulsado al caer no cuenta: solo mandas tú si lo sueltas y vuelves a tocar
+  {const j=Math.abs(K.sx)+Math.abs(K.sy)>.35||K.left||K.right||K.down||K.act;if(!j)P.rmF=1;else if(P.rmF){P.rm=null;return}}
+  if(d<2.1||P.rmT<3.6){P.rm=null;cam.ox+=P.x-c.x;cam.oz+=P.z-c.z;c.vx=c.vz=0;c.lay=0;c.wh=c.wv=0;c.ln=(c.lyS||1)*.3;c.lnv=0;c.ftS=c.lyS||-1;c.ft=1;P.car=c;P.mesh.visible=false;c.mesh.add(headSpot,headTgt);tone(220,.06,'sine',.04);return}
   P.a+=angDiff(P.a,Math.atan2(dz,dx))*Math.min(1,dt*12);P.x+=Math.cos(P.a)*5.6*dt;P.z+=Math.sin(P.a)*5.6*dt;P.sp=0;P.rmR=1;collide(P,.35)}
 function unstick(c){let b=null,bd=1e9;const pu=c.usP,near=pu&&(c.usA||0)<14&&(c.x-pu[0])**2+(c.z-pu[1])**2<400,far=near?Math.min(pu[3]+9,40):0;for(const e of edges)for(let i=0;i+3<e.pts.length;i+=2){const q=[e.pts[i],e.pts[i+1],e.pts[i+2],e.pts[i+3]],d=segD2(c.x,c.z,q);if(d<bd){const ex=q[2]-q[0],ez=q[3]-q[1],t=clamp(((c.x-q[0])*ex+(c.z-q[1])*ez)/(ex*ex+ez*ez||1),0,1),x=q[0]+ex*t,z=q[1]+ez*t;if(near&&(x-pu[0])**2+(z-pu[1])**2<far*far||insideB(x,z)||wallNear(x,z,1.7)||cars.some(o=>o!==c&&(o.x-x)**2+(o.z-z)**2<16))continue;bd=d;b=[x,z,Math.atan2(ez,ex),e.ow]}}
   if(!b){c.usP=null;return}c.usP=near?[pu[0],pu[1],0,far]:[b[0],b[1],0,0];c.usA=0;c.x=b[0];c.z=b[1];c.a=(b[3]?b[3]<0:Math.abs(angDiff(c.a,b[2]))>1.5708)?b[2]+Math.PI:b[2];c.vx=c.vz=0;c.yr=0;c.steer=0;c.drift=0;c.ok=null;c.gl=undefined;say('De vuelta a la calzada',1.6)}
@@ -5605,10 +5611,10 @@ function driveP(c,inp,dt){
   c.lt=(c.lt||0)+(clamp((c.acc||0)/(mo?20:14.5),-1,.7)-(c.lt||0))*Math.min(1,dt*7);const lo=ph.lo===undefined?.5:ph.lo;
   c.bk=inp.down&&fwd>0?Math.min(1.07*(inp.fv||1),Math.max(.6,c.bk||0)+dt*4):0;
   // bordillo: al subirlo o bajarlo pierde algo de velocidad y sacude la suspensión
-  {const kb=nearRoad(c.x,c.z,.15);if(c.kb!==undefined&&kb!==c.kb&&sp>5&&!air){const k=Math.min(1,sp/24)*(mo?.6:1);c.sv=(c.sv||0)+(kb?-.35:.5)*k;if(!c.drift){fwd-=fwd*.025*k;c.vx*=1-.025*k;c.vz*=1-.025*k;c.rec=Math.max(c.rec||0,.22*k)}}c.kb=kb}
+  {const kb=nearRoad(c.x,c.z,.15);if(c.kb!==undefined&&kb!==c.kb&&sp>5&&!air){const k=Math.min(1,sp/24)*(mo?mo.dirt?.25:.45:1);c.sv=(c.sv||0)+(kb?-.35:.5)*k;if(!c.drift){fwd-=fwd*.025*k;c.vx*=1-.025*k;c.vz*=1-.025*k;c.rec=Math.max(c.rec||0,.22*k)}}c.kb=kb}
   // direccion: analogica con joystick, progresiva con teclado
   if(!cam.rv||mo)c.rvS=0;else if(Math.abs(K.sx||0)<.15)c.rvS=1;const an=c.rvS&&K.tq?-K.sx:K.sx||0,st=an?mo?an:Math.sign(an)*Math.pow(Math.abs(an),stX(c)):(inp.right?1:0)-(inp.left?1:0);// en coche el centro del mando se afina con la velocidad; el tope no cambia
-  c.steer=(c.steer||0)+(st-(c.steer||0))*Math.min(1,dt*(mo?an?15:8.5-3.5*sF:Math.abs(st)<Math.abs(c.steer||0)||st*c.steer<0?20*ph.st:(an?14:8.5-3.5*sF)*ph.st));const S=clamp(c.steer+(!mo&&c.dmg>55&&sp>5?(c.dmg-55)/45*.07*(c.dmS||(c.dmS=Math.random()<.5?-1:1)):0),-1,1),aS=Math.abs(S);
+  c.steer=(c.steer||0)+(st-(c.steer||0))*Math.min(1,dt*(mo?an?28:10-3*sF:Math.abs(st)<Math.abs(c.steer||0)||st*c.steer<0?20*ph.st:(an?14:8.5-3.5*sF)*ph.st));const S=clamp(c.steer+(!mo&&c.dmg>55&&sp>5?(c.dmg-55)/45*.07*(c.dmS||(c.dmS=Math.random()<.5?-1:1)):0),-1,1),aS=Math.abs(S);
   // marchas: pequeno corte de empuje al cambiar
   let mM=1;
   {const sl=c.drift?.1+.3*Math.max(0,c.b||0):gas&&fwd<7&&acc>(mo?9:8)&&(c.lnT||0)>0&&(c.lnT||0)<.6?.25:0,q=mtr(c,gas,inp.down?1:0,fwd<0?fwd:Math.max(fwd,c.drift?sp:0),sl,air||c.bo>0?1:0,dt);mM=inp.nitro?.5+.5*q:q;c.gear=c.eg.g;c.shift=Math.max(0,c.eg.sh)}// coches y motos, el mismo cambio que se oye
@@ -5643,7 +5649,10 @@ function driveP(c,inp,dt){
     const vx0=fx*fwd-fz*lat,vz0=fz*fwd+fx*lat;c.a+=c.yr*dt;fx=Math.cos(c.a);fz=Math.sin(c.a);fwd=vx0*fx+vz0*fz;lat=-vx0*fz+vz0*fx;
     if(!air){const l0=lat;lat*=Math.exp(-(inp.down?9:10*ph.g)*(1-.68*Math.max(c.rec,mo?0:rl))*(c.kS>0?.4:1)*(.35+.65*sf)*dt);fwd+=(fwd<0?-1:1)*.85*(l0*l0-lat*lat)/(2*Math.max(Math.abs(fwd),3))}
     c.vx=fx*fwd-fz*lat;c.vz=fz*fwd+fx*lat}
-  c.usA=(c.usA||0)+dt;{const try_=(gas||inp.down&&!broken)&&Math.hypot(c.vx,c.vz)<.7;c.skT=try_?(c.skT||0)+dt:Math.max(0,(c.skT||0)-dt*2);if(c.skT>(mo?2.4:1.8)){c.skT=0;unstick(c);return 0}}
+  c.usA=(c.usA||0)+dt;{const try_=(gas||inp.down&&!broken)&&Math.hypot(c.vx,c.vz)<.7;c.skT=try_?(c.skT||0)+dt:Math.max(0,(c.skT||0)-dt*2);if(c.skT>(mo?7:1.8)){c.skT=0;unstick(c);return 0}
+    // moto atascada: el piloto la empuja con los pies y le gira el morro hacia el hueco, sin saltos de sitio
+    if(mo){if(try_&&c.skT>.4&&c.cT>0&&!(c.emp>0)){const l=Math.cos(c.a)*c.wnz-Math.sin(c.a)*c.wnx;c.emp=1.1;if(time-c.emt<4&&Math.hypot(c.x-c.emx,c.z-c.emz)<5)c.emn++;else{c.emn=1;c.emx=c.x;c.emz=c.z}c.emt=time;if(c.emn>5){c.emn=0;c.skT=0;unstick(c);return 0}c.emg=Math.abs(inp.steer)>.3?Math.sign(inp.steer):l<0?-1:1}
+      if(c.emp>0){c.emp-=dt;const nx=c.wnx,nz=c.wnz;if(Math.cos(c.a)*nx+Math.sin(c.a)*nz>.3||!(gas||inp.down))c.emp=0;else{c.a+=c.emg*2.4*dt;c.vx=nx*1.2;c.vz=nz*1.2}}}}
   c.dg=(c.dg||0)+((c.drift?1:0)-(c.dg||0))*Math.min(1,dt*8);
   c.acc=(fwd-c.pf)/Math.max(dt,1e-3);c.pf=fwd;c.lat=lat;
   // altura: en los cambios de rasante el coche se despega, cae y la suspension encaja el golpe
@@ -5658,7 +5667,7 @@ function driveP(c,inp,dt){
     for(const o of vC(c)){const ca=Math.cos(c.a),sa=Math.sin(c.a),x0=c.x+ca*o,z0=c.z+sa*o,q={x:x0,z:z0,vx:c.vx,vz:c.vz};hit=Math.max(hit,collide(q,vR(c)));const dx=q.x-x0,dz=q.z-z0;c.x+=dx;c.z+=dz;qx+=dx;qz+=dz;c.vx=q.vx;c.vz=q.vz;tq+=o*(ca*dz-sa*dx)}
     if(tq&&(mo||!(c.skT>.4)))c.a+=clamp(tq*.5,-.06,.06)}// encajado: manda el volante y son las paredes las que apartan el coche
    if(qx||qz){const q=Math.hypot(qx,qz);c.wnx=qx/q;c.wnz=qz/q}c.cT=qx||qz?.35:Math.max(0,(c.cT||0)-dt);
-   const ca=Math.cos(c.a)*1.1,sa=Math.sin(c.a)*1.1,ins=(x,z)=>insideB(x,z)||insideB(x+ca,z+sa)||insideB(x-ca,z-sa);
+   const ca=Math.cos(c.a)*(mo?.75:1.1),sa=Math.sin(c.a)*(mo?.75:1.1),ins=(x,z)=>insideB(x,z)||insideB(x+ca,z+sa)||insideB(x-ca,z-sa);
    if(!ins(c.x,c.z)){c.inT=0;c.ok=[c.x,c.z,c.a]}
    else{const k=c.ok;c.inT=(c.inT||0)+dt;if(k&&Math.hypot(k[0]-c.x,k[1]-c.z)<4&&c.inT<.5){c.x=k[0];c.z=k[1];c.a=k[2];c.vx*=-.25;c.vz*=-.25;c.drift=0}
     else if(time-(c.ejT||-9)<4){c.ejT=-9;unstick(c)}// segunda vez seguida en el mismo rincón: a la calzada
@@ -6872,7 +6881,7 @@ function update(dt){
     if(rel>0){if(rel>4)sparks(CT.x,CT.z,rel,(a.vx+b.vx)/2,(a.vz+b.vz)/2);
       if(rel>5)for(const [m,o] of [[a,b],[b,a]])if(m.moto&&m.type==='npc')motoFall(m,o,rel);
       if(rel>6&&(P.car===a||P.car===b)){const pc=P.car,o=pc===a?b:a;shake=Math.min(1,rel/12);pc.dmg=Math.min(100,pc.dmg+rel*.7);noiseHit(clamp(rel/18,.15,.6),900);
-        if(!mine);else if(o.type==='police')crime(1,'Embestida a la policía');else if(rel>11&&!/^racer/.test(o.type))crime(1,'Choque temerario');if(pc.moto){if(rel>9.5)motoThrow(pc,o);else motoHit(pc,rel)}}}}
+        if(!mine);else if(o.type==='police')crime(1,'Embestida a la policía');else if(rel>11&&!/^racer/.test(o.type))crime(1,'Choque temerario');if(pc.moto){if(rel>11)motoThrow(pc,o);else motoHit(pc,rel)}}}}
   lifeTick(dt);shopTick(dt);
   for(const p of peds){if(p.hid)continue;
     if(p.down>0){pedDown(p,dt);continue}
@@ -7487,7 +7496,7 @@ const CQ={x:0,z:0};function camFree(x,z,ox,oz){const L=Math.hypot(ox,oz)||1,q=CQ
   if(!bl&&!insideB(q.x,q.z)){collide(q,.5);if(!insideB(q.x,q.z))return q}
   let px=x,pz=z;q.x=x;q.z=z;const n=Math.ceil(L/.45);for(let i=0;i<n;i++){px=q.x;pz=q.z;q.x+=ox/n;q.z+=oz/n;collide(q,.5);if(insideB(q.x,q.z)){q.x=px;q.z=pz;break}}return q}
 // cámara en moto: mira hacia dentro de la curva, sigue la marcha (no el morro) al derrapar, se retrasa al acelerar y se acerca al frenar
-function camMoto(c,dt){const sp=Math.hypot(c.vx,c.vz),bq=c.bq>0,y=c.yr||0,tg=c.a-clamp(c.rs||0,-1.2,1.2)*.6+(sp>2&&!bq?clamp(y*.15,-.27,.27):0),w=bq?3:5.8,n=Math.ceil(dt/.017)||1,h=dt/n;
+function camMoto(c,dt){const sp=Math.hypot(c.vx,c.vz),bq=c.bq>0,y=c.yr||0,tg=c.a-clamp(c.rs||0,-1.2,1.2)*.6+(sp>2&&!bq?clamp(y*.13,-.24,.24)+(c.steer||0)*.07*Math.min(1,sp/9):0),w=bq?3:6.4,n=Math.ceil(dt/.017)||1,h=dt/n;
   for(let i=0;i<n;i++){cam.bv=(cam.bv||0)+(angDiff(cam.b,tg)*w*w-((cam.bv||0)-(bq?0:y*.45))*2*w)*h;cam.b+=cam.bv*h}
   cam.ds=(cam.ds||0)+(clamp((c.acc||0)*.032,-.5,.38)-(cam.ds||0))*Math.min(1,dt*3)}
 // x y z de una lista fija en números seguidos, para recorrerla entera cada fotograma sin reservar memoria
@@ -7505,12 +7514,12 @@ function render(dt){
   if(camMode===1){dist=P.car?15:9;hgt=P.car?7:5}else if(camMode===2){dist=4;hgt=55}else{const wq=cam.wq=(cam.wq||0)+((P.car&&P.car.moto?P.car.wh||0:0)-(cam.wq||0))*Math.min(1,dt*4);dist=P.car?(P.car.moto?4.5+.55*Math.abs(wq)+(cam.ds||0):6.3)+Math.min(.9,sp*.022):4.4;hgt=P.car?(P.car.moto?2.2-.3*wq:2.45)+sp*.008:2.3}
   if(ORB.op&&camMode!==2){hgt=Math.max(.45,hgt+dist*Math.sin(ORB.op));dist*=Math.cos(ORB.op)}
   let tx=ref.x-Math.cos(cam.h)*dist,tz=ref.z-Math.sin(cam.h)*dist;
-  if(cc&&camMode!==2){dist+=cam.ds;hgt+=cam.hr;tx=ref.x-Math.cos(cam.h)*dist;tz=ref.z-Math.sin(cam.h)*dist}else if(camMode!==2&&P.car){const t=camBlocked(ref.x,ref.z,tx,tz);if(t<1){tx=ref.x+(tx-ref.x)*t*.85;tz=ref.z+(tz-ref.z)*t*.85;hgt+=4*(1-t)}}
+  if(cc&&camMode!==2){dist+=cam.ds;hgt+=cam.hr;tx=ref.x-Math.cos(cam.h)*dist;tz=ref.z-Math.sin(cam.h)*dist}
   const camK=ORB.id!==null?26:8;// suaviza la posición relativa al coche: no se aleja con la velocidad
-  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;if((cc||!P.car)&&camMode!==2){const q=camFree(ref.x,ref.z,cam.ox,cam.oz),ex=q.x-cam.x,ez=q.z-cam.z,k=Math.min(1,dt*(ex*ex+ez*ez>(cam.ex||0)**2+(cam.ez||0)**2?16:4));cam.ex=(cam.ex||0)+(ex-(cam.ex||0))*k;cam.ez=(cam.ez||0)+(ez-(cam.ez||0))*k;if(insideB(cam.x+cam.ex,cam.z+cam.ez)){cam.ex=ex;cam.ez=ez}cam.x+=cam.ex;cam.z+=cam.ez;hgt+=1.6*clamp(1-Math.hypot(cam.x-ref.x,cam.z-ref.z)/dist,0,1)}else cam.ex=cam.ez=0;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*(ORB.id!==null?22:6));
-  const sh=shake*.3,rg=cc?(cam.rg||0):0,qx=sh*(Math.sin(time*71)+Math.sin(time*97+1))*.3,qy=sh*(Math.sin(time*83+2)+Math.sin(time*59))*.35+rg*Math.sin(time*67),qz=sh*(Math.sin(time*89+4)+Math.sin(time*63+3))*.3;cam.gh=cam.gh===undefined||P.car&&!cc||Math.abs(hAt(cam.x,cam.z)-cam.gh)>4?hAt(cam.x,cam.z):cam.gh+(hAt(cam.x,cam.z)-cam.gh)*Math.min(1,dt*9);
+  if(cam.ox===undefined){cam.ox=tx-ref.x;cam.oz=tz-ref.z}cam.ox+=(tx-ref.x-cam.ox)*Math.min(1,dt*camK);cam.oz+=(tz-ref.z-cam.oz)*Math.min(1,dt*camK);cam.x=ref.x+cam.ox;cam.z=ref.z+cam.oz;if(camMode!==2){const q=camFree(ref.x,ref.z,cam.ox,cam.oz),ex=q.x-cam.x,ez=q.z-cam.z,k=Math.min(1,dt*(ex*ex+ez*ez>(cam.ex||0)**2+(cam.ez||0)**2?16:4));cam.ex=(cam.ex||0)+(ex-(cam.ex||0))*k;cam.ez=(cam.ez||0)+(ez-(cam.ez||0))*k;if(insideB(cam.x+cam.ex,cam.z+cam.ez)){cam.ex=ex;cam.ez=ez}cam.x+=cam.ex;cam.z+=cam.ez;hgt+=1.6*clamp(1-Math.hypot(cam.x-ref.x,cam.z-ref.z)/dist,0,1)}else cam.ex=cam.ez=0;hbUI();cam.y+=(hgt-cam.y)*Math.min(1,dt*(ORB.id!==null?22:6));
+  const sh=shake*.3,rg=cc?(cam.rg||0):0,qx=sh*(Math.sin(time*71)+Math.sin(time*97+1))*.3,qy=sh*(Math.sin(time*83+2)+Math.sin(time*59))*.35+rg*Math.sin(time*67),qz=sh*(Math.sin(time*89+4)+Math.sin(time*63+3))*.3;cam.gh=cam.gh===undefined||Math.abs(hAt(cam.x,cam.z)-cam.gh)>4?hAt(cam.x,cam.z):cam.gh+(hAt(cam.x,cam.z)-cam.gh)*Math.min(1,dt*9);
   cam.up=(cam.up||0)+((P.car?(P.car.air||0)+(P.car.rh||0):0)-(cam.up||0))*Math.min(1,dt*7);camera.position.set(cam.x+qx,cam.y+cam.up*.75+cam.gh+qy,cam.z+qz);
-  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+Math.max(0,-ORB.op)*6+cam.up*.85+(P.car?lerp(hAt(ref.x,ref.z),hAt(lx,lz),.35):hAt(lx,lz)),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.105-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}else if(cc&&camMode<2){cam.rl=(cam.rl||0)+(clamp((cc.ay||0)*.0011,-.028,.028)-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
+  {const lx=ref.x+Math.cos(cam.h)*(P.car?5:2),lz=ref.z+Math.sin(cam.h)*(P.car?5:2);camera.lookAt(lx,(P.car?1.1+(camMode?0:.55*(cam.wq||0)):1.4)+Math.max(0,-ORB.op)*6+cam.up*.85+(P.car?lerp(hAt(ref.x,ref.z),hAt(lx,lz),.35):hAt(lx,lz)),lz);if(P.car&&P.car.moto&&camMode<2){cam.rl=(cam.rl||0)+((P.car.ln||0)*.13-(cam.rl||0))*Math.min(1,dt*5);camera.rotateZ(-cam.rl)}else if(cc&&camMode<2){cam.rl=(cam.rl||0)+(clamp((cc.ay||0)*.0011,-.028,.028)-(cam.rl||0))*Math.min(1,dt*4);camera.rotateZ(-cam.rl)}}if(window.__camLock){const L=window.__camLock;camera.position.set(L[0],L[1]+hAt(L[0],L[2]),L[2]);camera.lookAt(L[3],.7+hAt(L[3],L[4]),L[4])}
   vegU.vgTg.value.set(ref.x,hAt(ref.x,ref.z)+(P.car?.8+(P.car.air||0):1.1),ref.z,P.car?2.3:1.1);
   camera.fov+=((62+Math.min(11,sp*.26)+(cc&&ACT.on?4:0))-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();
   sun.target.position.set(ref.x,0,ref.z);
