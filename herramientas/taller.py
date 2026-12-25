@@ -5,7 +5,7 @@
   taller.py junta CARPETA…     suma cada copia al repo; si hay choques no escribe esa copia y los enseña
   taller.py mapa [CARPETA]     regenera data.json (-r: y el relieve; necesita la malla del IGN en $MALLA)
   taller.py apk N SALIDA       compila (SDK, CLAVE y PASE en el entorno) y la prueba como en el móvil
-  taller.py entrega [N SALIDA] todo de una vez (8 min, en segundo plano): pruebas, misiones, fotos día y noche y APK con su firma. T=carpeta de trabajo"""
+  taller.py entrega [N SALIDA] todo de una vez (5 min, en segundo plano): pruebas, misiones, fotos día y noche y APK con su firma. T=carpeta de trabajo"""
 import sys,os,re,shutil,subprocess as sp,json,difflib,tempfile
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);W=os.environ.get('ESQ_W','/tmp/esq');PR=H+'/pruebas'
 FS={'index.html':'','data.json':'','mapa_real.json':'herramientas/'}
@@ -68,7 +68,8 @@ def junta(ds):
         print(os.path.basename(d),'junto',('· mapa: '+','.join(ks)+' (si cambian casas o calles: taller.py mapa -r)') if ks else '')
     return mal
 def apk(n,o):
-    o=os.path.abspath(o);sp.run([R+'/android/compilar.sh',o,n],check=True,stdout=sp.DEVNULL)
+    o=os.path.abspath(o);q=sp.run([R+'/android/compilar.sh',o,n],capture_output=True,text=True)
+    if q.returncode:sys.exit('no compila: '+'\n'.join(l for l in q.stderr.split('\n') if 'Picked up' not in l)[-1500:])
     d=tempfile.mkdtemp(prefix='apk_');sp.run([sys.executable,'-I','-m','zipfile','-e',o,d],check=True)
     ps=[sp.Popen(['node',f'{PR}/{k}',d+'/assets/juego/'],stdout=sp.PIPE,stderr=sp.STDOUT,text=True,cwd=d) for k in('apk_carga.js','apk_negro.js')]
     for p in ps:print(p.communicate()[0][-900:])
