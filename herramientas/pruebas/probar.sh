@@ -9,9 +9,9 @@ open(sys.argv[2],'w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',op
 P
 python3 "$H/instrumenta.py" "$D" "$W/i" || exit 1; cd "$W"; export H W N
 [ -f "$H/three.min.js" ] || (cd "$H" && npm pack three@0.128.0 --silent >/dev/null && tar xzf three-0.128.0.tgz package/build/three.min.js && mv package/build/three.min.js .)
-L=(); for a in "$@"; do case $a in
- @coche) L+=(coche);; @moto) L+=(moto caballito);; @calles) L+=(trafico sentidos);; @gente) L+=(gente_fuera entrar_salir);; @misiones) L+=(puntos_mision piloto);;
- @fluidez) L+=(triangulos tiempos basura);; @sonido) L+=(audio);; @mapa) L+=(sentidos gente_fuera puntos_mision fotos);; @tactil) L+=(camara_dedo);;
- @todo) L+=(nan coche moto caballito trafico sentidos gente_fuera entrar_salir puntos_mision camara_dedo audio triangulos tiempos basura);; *) L+=("$a");; esac; done; set -- "${L[@]}"
+Z=(); for a in "$@"; do case $a in
+ @coche) Z+=(coche);; @moto) Z+=(moto caballito);; @calles) Z+=(trafico sentidos);; @gente) Z+=(gente_fuera entrar_salir);; @misiones) Z+=(puntos_mision piloto);;
+ @fluidez) Z+=(triangulos tiempos basura);; @sonido) Z+=(audio);; @mapa) Z+=(sentidos gente_fuera puntos_mision fotos);; @tactil) Z+=(camara_dedo);;
+ @todo) Z+=(nan coche moto caballito trafico sentidos gente_fuera entrar_salir puntos_mision camara_dedo audio triangulos tiempos basura);; *) Z+=("$a");; esac; done; set -- "${Z[@]}"
 [ $# -gt 0 ] && printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'timeout 110 node "$H/nav.js" "$W/i" "$H/{}.js" > "$W/{}.log" 2>&1; r=$?; echo "== {} $r"; tail -${N:-8} "$W/{}.log" | cut -c1-500'
 exit 0

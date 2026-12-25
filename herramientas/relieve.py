@@ -2,13 +2,13 @@
 DATOS es la carpeta que deja relieve_datos.py (MDT05 y MDT25 del IGN). Sustituye en index.html las constantes TERR_F y TERR_C.
 Necesita numpy, scipy y shapely. Hay que repetirlo si cambian las calles o las casas de data.json.
 
-Cómo funciona (todo en metros de juego; las alturas son las reales y las distancias el 75 %, así que las cuestas salen x1,33):
+Cómo funciona (todo en metros de juego; alturas y distancias van las dos al 75 %, EV=.75, así que cada cuesta y cada perfil contra el cielo tienen el ángulo real):
  1. MDT05 alisado (sigma 8 m reales) = terreno objetivo.
  2. Perfil de cada calle: mínimos cuadrados sobre la red (parecerse al terreno, sin quiebros, pendiente máxima PMAX y misma altura donde dos calles se tocan).
  3. Malla de 6 m: calzada y aceras toman la altura de su eje (llanas a lo ancho), casas y recintos rígidos casi planos, y el resto sigue el terreno con suavidad.
  4. Fuera del pueblo la calzada va ALZ m por encima del campo y el borde del mapa se une con la malla lejana.
  5. Se guarda en centímetros (paso Q) con predictor y código de Rice adaptativo en base64 (lo lee terrDec en index.html)."""
-import sys,json,base64,re,math,numpy as np,scipy.sparse as sp
+import os,sys,json,base64,re,math,numpy as np,scipy.sparse as sp
 from scipy.sparse.linalg import splu
 from scipy.ndimage import gaussian_filter,map_coordinates
 from scipy.spatial import cKDTree
@@ -16,13 +16,15 @@ from shapely.geometry import Polygon,Point,LineString
 from shapely.ops import polygonize,unary_union
 from shapely.prepared import prep
 DAT,MAP,IDX=sys.argv[1:4]
-OX,OY=434585.6,4439582.5;PASO=6.;M=409;R=PASO*(M-1)/2;MC=129;RC=4500.;Q=2.5;QC=10;PMAX=.135;ALZ=.45
+OX,OY=434585.6,4439582.5;PASO=6.;M=409;R=PASO*(M-1)/2;MC=129;RC=4500.;Q=2.5;QC=10;PMAX=.135;ALZ=.45;EV=float(os.environ.get('EV',.75));SC=float(os.environ.get('SC',9));AJ=float(os.environ.get('AJ',.3));CV=float(os.environ.get('CV',.2));PV=float(os.environ.get("PV",9));AU=float(os.environ.get('AU',.3));CU_=float(os.environ.get('CR',14))
 WID={'secondary':11.5,'tertiary':10,'residential':8.2,'unclassified':7.6,'unknown':7.4,'service':5.4,'pedestrian':6.5,'living_street':7.2,'track':3.6}
 D=json.load(open(MAP));K=D['k']
 def capa(f,s):
     d=np.load(DAT+'/'+f+'.npz');c=float(d['c']);g=gaussian_filter(d['a'],s/c);x0,y1=float(d['x0']),float(d['y1'])
-    return lambda x,z:map_coordinates(g,[(y1-(OY-np.asarray(z)/K))/c-.5,(np.asarray(x)/K+OX-x0)/c-.5],order=1,mode='nearest')
-f5,f5s,f25=capa('mdt05',8),capa('mdt05',22),capa('mdt25',45)
+    def q(x,z):# el mapa sale de latitud y longitud: en la cuadrícula del IGN va girado 0,5 grados (sin esto el relieve queda corrido hasta 14 m en los bordes)
+        x,z=np.asarray(x)/K,np.asarray(z)/K;return EV*map_coordinates(g,[(y1-OY+.00862479*x+1.00384197*z)/c-.5,(1.00101419*x-.00867488*z+OX-x0)/c-.5],order=1,mode='nearest')
+    return q
+f5,f5s,f25=capa('mdt05',8),capa('mdt05',SC),capa('mdt25',45)
 pm=next(p for p in D['pois'] if p[0]=='Plaza Mayor');H0=float(f5([pm[1]],[pm[2]])[0]);print('cota de la Plaza Mayor',round(H0,1))
 # ---------- malla lejana ----------
 q=np.linspace(-RC,RC,MC);Xc,Zc=np.meshgrid(q,q);C=np.round((f25(Xc,Zc)-H0)*100/QC)
@@ -72,13 +74,13 @@ def curva(a,b,c,w):
     l1,l2=L(a,b),L(b,c);fila([a,b,c],[1/l1,-1/l1-1/l2,1/l2],0,w)
 veci={}
 for ids,w,c,_ in ARC:
-    for a,b,d in zip(ids,ids[1:],ids[2:]):curva(a,b,d,36)
+    for a,b,d in zip(ids,ids[1:],ids[2:]):curva(a,b,d,CU_*(.6 if c=='track' else 1))
     for e,f in((ids[0],ids[1]),(ids[-1],ids[-2])):veci.setdefault(e,[]).append(f)
 for e,v in veci.items():# las calles que siguen una a otra comparten rasante
     for i in range(len(v)):
         for j in range(i):
             a,b=PX[v[i]]-PX[e],PX[v[j]]-PX[e];co=a@b/(np.hypot(*a)*np.hypot(*b)+1e-9)
-            if co<-.7:curva(v[i],e,v[j],36)
+            if co<-.7:curva(v[i],e,v[j],CU_)
 # donde una calle pisa a otra (cruces, paralelas), misma altura que el eje de la otra
 SA=np.array([[*PX[i],*PX[j]] for i,j,_,_ in SEG]);SW=np.array([s[2] for s in SEG]);mid=(SA[:,:2]+SA[:,2:])/2;st=cKDTree(mid);nv={}
 for i,j,_,_ in SEG:nv.setdefault(i,set()).add(j);nv.setdefault(j,set()).add(i)
@@ -133,9 +135,9 @@ g1=np.arange(M)*PASO-R;X,Z=np.meshgrid(g1,g1);tt=T(X,Z);NM=M*M;I=[];J=[];V=[];RH
 def filas(cs,vs,b,w):# cs, vs: (k,m)
     global nr
     k,m=cs.shape;I.append(np.repeat(np.arange(k)+nr,m));J.append(cs.ravel());V.append((vs*np.reshape(w,(-1,1))).ravel());RH.append(b*np.ravel(w)*np.ones(k));nr+=k
-idx=np.arange(NM).reshape(M,M);un=lambda a:a.ravel()
-filas(un(idx)[:,None],np.ones((NM,1)),un(tt),np.full(NM,.12))
-for a,b,c in((idx[:,:-2],idx[:,1:-1],idx[:,2:]),(idx[:-2],idx[1:-1],idx[2:])):filas(np.c_[un(a),un(b),un(c)],np.tile([1.,-2,1],(a.size,1)),0,np.full(a.size,.34))
+idx=np.arange(NM).reshape(M,M);un=lambda a:a.ravel();rur_=map_coordinates(_u,[(Z+R)/PASO,(X+R)/PASO],order=1,mode='nearest')<.05
+filas(un(idx)[:,None],np.ones((NM,1)),un(tt),np.where(un(rur_),AJ,AU))
+for a,b,c in((idx[:,:-2],idx[:,1:-1],idx[:,2:]),(idx[:-2],idx[1:-1],idx[2:])):filas(np.c_[un(a),un(b),un(c)],np.tile([1.,-2,1],(a.size,1)),0,np.where(un(rur_).reshape(M,M).ravel()[un(b)],CV,.34))
 a=[un(idx[:-1,:-1]),un(idx[:-1,1:]),un(idx[1:,:-1]),un(idx[1:,1:])];filas(np.c_[a[0],a[1],a[2],a[3]],np.tile([1.,-1,-1,1],(len(a[0]),1)),0,np.full(len(a[0]),.3))
 def bil(x,z):
     u=np.clip((x+R)/PASO,0,M-1.001);v=np.clip((z+R)/PASO,0,M-1.001);i=u.astype(int);j=v.astype(int);a,b=u-i,v-j;o=j*M+i
@@ -148,7 +150,7 @@ for i,j,w,c in SEG:
         t=(k+.5)/m;h=p[i]+(p[j]-p[i])*t
         for y in lat:
             for s in((1,-1) if y else (1,)):
-                xs.append(PX[i][0]+d[0]*l*t-d[1]*y*s);zs.append(PX[i][1]+d[1]*l*t+d[0]*y*s);hs.append(h);ws.append((4.5 if y<=w/2 else 1.8)*(.5 if c=='track' else 1)*(1.25 if w>9 else 1))
+                xs.append(PX[i][0]+d[0]*l*t-d[1]*y*s);zs.append(PX[i][1]+d[1]*l*t+d[0]*y*s);hs.append(h);ws.append((PV if y<=w/2 else 1.8)*(.5 if c=='track' else 1)*(1.25 if w>9 else 1))
 xs,zs,hs,ws=map(np.array,(xs,zs,hs,ws));ok=np.maximum(np.abs(xs),np.abs(zs))<R-7;xs,zs,hs,ws=xs[ok],zs[ok],hs[ok],ws[ok]
 c4,v4=bil(xs,zs);filas(c4,v4,hs,ws)
 # suelos casi planos: dentro de una casa o recinto, la malla casi no cambia de altura
@@ -173,7 +175,7 @@ for x,z,r,dx,dz in D['z']:plano(Point(x+dx,z+dz).buffer(r+3),3.5)
 for nm,r,w in(('Plaza Mayor',30,1.6),('Plaza de Toros',34,3),('Piscina municipal',40,1.5),('Ayuntamiento',16,1.5),('Iglesia de Nuestra Señora de la Asunción',26,2)):
     q=next(p for p in D['pois'] if p[0]==nm);plano(Point(q[1],q[2]).buffer(r),w)
 A=sp.csr_matrix((np.concatenate(V),(np.concatenate(I),np.concatenate(J))),(nr,NM));b=np.concatenate(RH)
-print('sistema',A.shape);H=splu((A.T@A).tocsc(),permc_spec='MMD_AT_PLUS_A').solve(A.T@b).reshape(M,M)
+print('sistema',A.shape);H=splu((A.T@A).tocsc(),permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0,options=dict(SymmetricMode=True)).solve(A.T@b).reshape(M,M)
 m=np.maximum(np.abs(X),np.abs(Z));w=np.clip((m-1105)/(R-1105-6),0,1);w=w*w*(3-2*w);H=H+(lej(X,Z)-H)*w
 # el asfalto no puede doblarse de golpe, pero limar toda la calle mete el talud del vecino en la calzada y la deja ladeada:
 # se alisan solo los nudos junto a un quiebro medido a lo largo del eje
