@@ -89,6 +89,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 |---|---|---|---|
 | Coches | `---------- car models`, `CB` (medidas), `CBART` (dibujo), `cbGeo`, `cbFar`, `CLOD` (salto de detalle), `cpaint`, `function mkCar` | Modelos y creación | `mat` |
 | Coches: detalle | `cbLejos` (malla única de lejos y aparcados en fila), `cbHueco`/`cbPuerta`/`cbAbre`/`entPuerta` (puerta; `CB.px` solo existe tras `cbHueco`), `cbIn` (interior) | Uniformes `cSt` volante, `cMu` barro, `cDr` puerta, `cW2` agua. `rst.y` -20 = pieza suelta, -40 = cabina | Coches |
+| Coches: lejos, luces y último usado | `cbLejos(id,f)` (f=1 mínima, aparcados a >56 m; `PKS.im` primera mitad normal, segunda mínima sin sombra), `cbFar` (media distancia), `motoLuz` (freno e intermitentes de moto), `polParte`/`polAbre` (rótulo de la puerta de patrulla), `miCoche`/`ultC` (preferir el último vehículo) | | Coches |
 | Vegetación y sombras baratas | `GRASS.tick` (matas por cámara, en `frame()`), `vgLeaves`/`vgCanopy` (copa antes que hojas), `OCC.fil`/`OCC.hid` (orden de cerca a lejos), `m.sP` en `shSplit` (figura de sombra de la gente), `cubeT` | El reflejo espera a las sombras | Fluidez |
 | Física | `const PHY`, `PHM`, `function crashCars`, `function satCars`, `function skidStep`, `function pkTick`, `function prpTick` | Carácter de cada vehículo, choques y objetos sueltos | Colisiones |
 | Motor | `const MTR`, `mCar`, `mStep` | Rpm, marcha, turbo y retención en `c.eg`; lo usan la física y el sonido (en motos, solo el sonido) | `PHY` |
