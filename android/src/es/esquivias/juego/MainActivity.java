@@ -105,8 +105,16 @@ public class MainActivity extends Activity {
     web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
     web.setWebViewClient(new Cliente(this));
     setContentView(web);
+    if (Build.VERSION.SDK_INT >= 29) bordes();
     inmersivo();
     web.loadUrl(INICIO);
+  }
+
+  // la palanca y el gas llegan al borde: en los dos tercios de abajo el gesto de «atrás» de Android no les quita el dedo; arriba sigue funcionando
+  @android.annotation.TargetApi(29)
+  private void bordes() {
+    web.addOnLayoutChangeListener((v, l, u, r, d, a, b, c, e) -> v.setSystemGestureExclusionRects(
+        java.util.Collections.singletonList(new android.graphics.Rect(0, (d - u) / 3, r - l, d - u))));
   }
 
   private void inmersivo() {
