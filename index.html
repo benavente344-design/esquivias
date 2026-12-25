@@ -617,7 +617,7 @@ const CAMP=(()=>{const q=D.campos;if(!q)return null;const A={},T='ABCDEFGHIJKLMN
  const rd=s=>{let i=0;const f=()=>{let v=0,m=1,c;do{c=A[s.charCodeAt(i++)];v+=(c&31)*m;m*=32}while(c>31);return v};f.fin=()=>i>=s.length;return f},N=q.n,cl=new Uint8Array(N*N),nc=q.pal.length;
  {const f=rd(q.s);let k=0;while(!f.fin()){const v=f(),c=v%nc,n=Math.floor(v/nc)+1;cl.fill(c,k,k+n);k+=n}}
  // la foto sale lavada por la calima: se le devuelve contraste y color de tierra
- const pal=q.pal.map(h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),m=[172,167,153],l=c[0]*.3+c[1]*.59+c[2]*.11,g=c[1]>c[0]?1.5:1.75;return c.map((v,i)=>{const k=l+(v-l)*g,L=(l-165)*1.5+158;return clamp(L+(k-l)+[9,0,-14][i],0,255)})});
+ const pal=q.pal.map(h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),m=[172,167,153],l=c[0]*.3+c[1]*.59+c[2]*.11,g=c[1]>c[0]?1.5:1.75;return c.map((v,i)=>{const k=l+(v-l)*g,L=(l-165)*1.15+139;return clamp(L+(k-l)+[14,0,-22][i],0,255)})});
  const tr={},W=q.lm*4;for(const k in q.a){const f=rd(q.a[k]),o=tr[k]=[];let p=0;while(!f.fin()){p+=f();o.push([(p%W/2-q.lm)*MK,(Math.floor(p/W)/2-q.lm)*MK])}}
  const V=[],f=rd(q.v),z=()=>{const v=f();return v&1?-(v+1)/2:v/2};while(!f.fin()){const ty=f(),an=f()/64*Math.PI,n=f(),r=[];let x=0,y=0,a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<n;i++){x+=z();y+=z();const X=x*MK,Z=y*MK;r.push(X,Z);a=Math.min(a,X);b=Math.max(b,X);c=Math.min(c,Z);d=Math.max(d,Z)}V.push({ty,an,r,x:(a+b)/2,z:(c+d)/2,w:b-a,h:d-c})}
  return{N,c:q.c*MK,cl,pal,nc,tr,V,at:(x,z)=>{const i=Math.floor(x/(q.c*MK)+N/2),j=Math.floor(z/(q.c*MK)+N/2);return i<0||j<0||i>=N||j>=N?0:cl[j*N+i]}}})();
@@ -644,7 +644,7 @@ if(CAMP){// el borde entre dos suelos se deshace con ruido, no en escalera
   g.beginPath();for(let i=0;i<v.r.length;i+=2)g[i?'lineTo':'moveTo'](gx(v.r[i]),gx(v.r[i+1]));g.closePath();g.strokeStyle=`rgba(112,96,62,${.16+h*.2})`;g.lineWidth=(.8+h*1.1)*gk;g.stroke()}
  // al pie de cada árbol, sombra y tierra oscura: de lejos la hilera se sigue viendo aunque el árbol ya no se dibuje
  for(const [k,c2,w] of [['o','rgba(74,78,48,.62)',1.5],['a','rgba(84,82,52,.5)',1.3],['p','rgba(58,64,38,.55)',2.3],['l','rgba(64,66,42,.4)',1.9],['r','rgba(70,76,44,.6)',3.2]]){g.fillStyle=c2;g.beginPath();for(const [X,Z] of CAMP.tr[k]||[]){const a=gx(X),b=gx(Z),q=w*gk;g.moveTo(a+q,b);g.arc(a,b,q,0,6.3)}g.fill()}g.restore();
- CAMX(v=>{const e=v.ty===1?4:v.ty===2?1:v.ty===3?2:CAMP.pal[CAMP.at(v.x,v.z)][2]>118?3:0;NFLD.f.push([v.x,v.z,v.w,v.h,0,true,e])})}
+ CAMX(v=>{const e=v.ty===1?4:v.ty===2?1:v.ty===3?2:CAMP.pal[CAMP.at(v.x,v.z)][2]>96?3:0;NFLD.f.push([v.x,v.z,v.w,v.h,0,true,e])})}
 const ringPath=(ctx,r,f)=>{ctx.moveTo(f(r[0]),f(r[1]));for(let i=2;i<r.length;i+=2)ctx.lineTo(f(r[i]),f(r[i+1]));ctx.closePath()};
 g.globalAlpha=CAMP?.34:1;g.fillStyle=g.strokeStyle=CAMP?'#a8a194':'#a39476';g.lineJoin='round';g.lineCap='round';g.lineWidth=16*gk;
 if(CAMP){g.beginPath();for(const b of D.b)ringPath(g,b[2][0],gx);g.stroke()}else for(const b of D.b){g.beginPath();ringPath(g,b[2][0],gx);g.fill();g.stroke()}
