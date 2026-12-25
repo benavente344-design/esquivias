@@ -70,6 +70,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
 | Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
 | Alturas y fachadas | En `bldg`: `nP`, `FRT` (frente de casa retirada), `PRT` (segundo frente); `wdS.cam` en `winDo`; pendiente en `hipRoof`; `boxT` de 5 cm o menos dibuja solo la cara | Si cambian contornos o tejados, repetir auditoría y `aleros.py` | `bldg` |
+| Puertas y cota de fachada | En `bldg`: `C` (vano a vano), `CP` (portales de la casa), `hs`; color con `colP(kk)`, `kk=zk+16*HK` | Si cambias `colP`, `MADERA` o `COCHE`, cambia la misma cuenta en `aoPatch` (`dP`, `vDO`, `vGA`) | `bldg`, `winDo` |
 | Rejas, medianeras y tapias | `fM` (rejas en el shader, 'forja'), `medS`, `KIND.cerca`, `CER`; `campos.a.j` en `mapa_real.json` | Rejas a medida, medianeras sin ventanas, tapias que cierran huecos y árboles de patio | Casas |
 | Piel de cada casa | `HK`/`pielDe` (zócalo*4+edad, viaja en la v de la textura y la lee `aoPatch`), `estilo`, `SD` en `winDo` | Zócalo, suciedad, cercos, persianas y cornisas distintos por casa; coches del desguace en `chat` | `bldg`, `wallQ`, `gabW` |
 | Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
