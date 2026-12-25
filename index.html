@@ -2320,7 +2320,7 @@ const zcNear=(x,z,r)=>hiZ(x,z,1)||(window.__isf||[]).some(P=>pip(x,z,P))||(windo
 const lampMat=new THREE.MeshLambertMaterial({color:'#fff2c0',emissive:'#ffd98a',emissiveIntensity:0});
 const poolMat=new THREE.MeshBasicMaterial({map:glowTex,color:'#ffc870',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
 const haloTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);for(let i=0;i<=10;i++){const u=i/10,k=Math.pow(1-u,3.2);g.addColorStop(u,`rgba(${255*k|0},${255*k|0},${255*k|0},1)`)}x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-const haloMat=new THREE.SpriteMaterial({map:haloTex,color:'#ffd58a',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const haloMat=new THREE.MeshBasicMaterial({map:haloTex,color:'#ffd58a',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
 {const lamps=[];
  for(const e of edges){if(e.len<12||e._u===false)continue;for(let s=6;s<e.len;s+=26){const side=lamps.length%2?1:-1;let p=pointOn(e,s,1,side*(e.w/2+1.1));for(const d of [3,-3,5])if(zcNear(p.x,p.z,e.w/2+2.2))p=pointOn(e,clamp(s+d,0,e.len),1,side*(e.w/2+1.1));if(zcNear(p.x,p.z,e.w/2+2.2))continue;
    if(gateAt(p.x,p.z,.3))for(const d of [2,-2,3.5,-3.5,5,-5]){const q=pointOn(e,clamp(s+d,0,e.len),1,side*(e.w/2+1.1));if(!gateAt(q.x,q.z,.3)&&!zcNear(q.x,q.z,e.w/2+2.2)&&!insideB(q.x,q.z)&&!nearRoad(q.x,q.z,.2)){p=q;break}}
@@ -2336,7 +2336,10 @@ const haloMat=new THREE.SpriteMaterial({map:haloTex,color:'#ffd58a',transparent:
    o.rotation.set(0,0,0);o.position.set(hx,.12,hz);o.scale.setScalar(B?1.3:1);o.updateMatrix();pool.setMatrixAt(i,o.matrix)});
  pole.castShadow=pol2.castShadow=true;pol2.userData.cull=pole.userData.cull=420;scene.add(pole,pol2,head,pool);
  // halos only near player (pool of sprites reused)
- var HALOS=[];for(let i=0;i<60;i++){const s=new THREE.Sprite(haloMat);s.scale.set(3.2,3.2,1);s.visible=false;scene.add(s);HALOS.push(s)}
+ var HALOS=(()=>{const N=60,g=new THREE.BufferGeometry(),P=new Float32Array(N*12),uv=[],ix=[];for(let i=0;i<N;i++){uv.push(0,0,1,0,1,1,0,1);const k=i*4;ix.push(k,k+1,k+2,k,k+2,k+3)}// todos los halos en un solo dibujo: antes, uno por farola
+  g.setAttribute('position',new THREE.BufferAttribute(P,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);const m=new THREE.Mesh(g,haloMat);m.frustumCulled=false;m.visible=false;m.layers.set(1);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),260);scene.add(m);
+  // k-ésimo halo en (x,y,z), respecto a la malla y de cara a la cámara (matriz E)
+  return{m,N,P,put(k,x,y,z,E){const o=k*12,r=1.6,a=E[0]*r,b=E[1]*r,c=E[2]*r,d=E[4]*r,e=E[5]*r,f=E[6]*r;P[o]=x-a-d;P[o+1]=y-b-e;P[o+2]=z-c-f;P[o+3]=x+a-d;P[o+4]=y+b-e;P[o+5]=z+c-f;P[o+6]=x+a+d;P[o+7]=y+b+e;P[o+8]=z+c+f;P[o+9]=x-a+d;P[o+10]=y-b+e;P[o+11]=z-c+f}}})();
  var LAMPS=lamps;
 }
 
@@ -3323,7 +3326,7 @@ const barTopG=new THREE.CylinderGeometry(.34,.34,.04,14),barPoleG=new THREE.Cyli
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g}),barrilM=[mat('#735238'),mat('#61432c'),mat('#4a4c50')],barTopM=mat('#c9cdd0'),chM=[mat('#b0332b'),mat('#3c6e5a'),mat('#d9d3c4')],parM=[mat('#c23b2e'),mat('#e9dcc0'),mat('#2f6d8c')];
 // una pieza solo se coloca si no pisa la calzada, ni un edificio, ni la puerta de otro
 window.__bars=[];
-BARS.forEach((b,bi)=>{if(/Club/.test(b.s.name))return;const s=b.s,lx=-s.nz,lz=s.nx,ry=Math.atan2(s.nx,s.nz),at=(a,l)=>[s.x+s.nx*a+lx*l,s.z+s.nz*a+lz*l],bs=__shp.SHB.find(q=>q.s===s)||{w:4.4,sd:1},hw=bs.w/2,ok=(a,l,m)=>{const q=at(a,l);return!insideB(q[0],q[1])&&!calz(q[0],q[1],m)&&!(Math.abs(l)>hw-.2&&DOORS.some(d=>(d[0]-q[0])**2+(d[1]-q[1])**2<1.7&&Math.abs((d[0]-s.x)*lx+(d[1]-s.z)*lz)>hw-.3))&&!__shp.SHB.some(o=>o!==bs&&(o.s.x-q[0])**2+(o.s.z-q[1])**2<(o.w/2+.35)**2)};
+BARS.forEach((b,bi)=>{if(/Club/.test(b.s.name))return;const s=b.s,lx=-s.nz,lz=s.nx,ry=Math.atan2(s.nx,s.nz),at=(a,l)=>[s.x+s.nx*a+lx*l,s.z+s.nz*a+lz*l],bs=__shp.SHB.find(q=>q.s===s)||{w:4.4,sd:1},hw=bs.w/2,ok=(a,l,m)=>{const q=at(a,l);return!insideB(q[0],q[1])&&!calz(q[0],q[1],m)&&!LAMPS.some(p=>(p[0]-q[0])**2+(p[1]-q[1])**2<.8)&&!(Math.abs(l)>hw-.2&&DOORS.some(d=>(d[0]-q[0])**2+(d[1]-q[1])**2<1.7&&Math.abs((d[0]-s.x)*lx+(d[1]-s.z)*lz)>hw-.3))&&!__shp.SHB.some(o=>o!==bs&&(o.s.x-q[0])**2+(o.s.z-q[1])**2<(o.w/2+.35)**2)};
   const add=(g,m,a,l,y,rx,rz)=>{const q=at(a,l),o=new THREE.Mesh(g,m);o.position.set(q[0],y,q[1]);o.rotation.set(rx||0,ry,rz||0);o.castShadow=true;scene.add(o)};
   let n=0;const col=chM[bi%3];
   // mesa con dos sillas en línea con la fachada; en plazas y aceras anchas, más separada y con sombrilla
@@ -4728,7 +4731,7 @@ const RICO=1,puede=n=>RICO||S.money>=n,paga=n=>{if(!RICO)S.money-=n},eurS=()=>RI
 let wanted=0,calm=0,bust=0,crimeCd=0,mission=null,msgs=[],inStart=null,time=0,shake=0,camMode=0,hour=11;
 // todos los coches (y las motos y los aparcados) nacen con los mismos campos y en el mismo orden, y lo mismo las personas: con formas distintas el motor de JavaScript reserva memoria cada vez que lee un número.
 // Un campo numérico nuevo se añade aquí con NaN (se comporta como si no existiera en ||0, > y <); si el código lo compara con undefined, con undefined
-function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.esq=this.cbT=this.abT=this.abF=this.tS=this.mn=this.dl=this.dA=this.b=this.vh=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.mnE=this.dD=this.dT=this.dmS=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.kb=this.eg=this.an=this.gl=this.slP=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
+function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.pas=null;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.esq=this.cbT=this.abT=this.abF=this.tS=this.mn=this.dl=this.dA=this.b=this.vh=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.mnE=this.dD=this.dT=this.dmS=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.kb=this.eg=this.an=this.gl=this.slP=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
  this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=this.stuck=this.rev=this.spin=this.air=this.vy=this.sus=this.sv=this.ng=0}
 // el motor da por fijo todo campo que nunca ha cambiado y tira la función ya compilada la primera vez que uno cambia: se tocan todos una vez al cargar
 function domar(o){for(const k in o){const v=o[k];if(typeof v==='number'){o[k]=.5;o[k]=1.5}else if(v===undefined){o[k]=1;o[k]=null}else{o[k]={};o[k]=null}}}
@@ -4800,7 +4803,7 @@ function reset(){
   seed=99;
   for(let i=0;i<34;i++)spawnNPC(i%5===2);
   lifeSpawn();
-  for(let i=0;i<26;i++){const e=pick(longEdges),s=4+rnd()*(e.len-8),p=pointOn(e,s,1,e.w/2-.9);if(!insideB(p.x,p.z))mkCar({x:p.x,z:p.z,a:Math.atan2(p.tz,p.tx),moto:i%5===1,car:i===11?'sport':undefined})}
+  for(let i=0;i<26;i++){const e=pick(longEdges),h=e.len/2,s=clamp(4+rnd()*(e.len-8),Math.min(14,h),Math.max(e.len-15,h)),p=pointOn(e,s,1,e.w/2-.9);/* lejos de los cruces: pegado a uno no se le podía rodear y se formaba un atasco para siempre */if(!insideB(p.x,p.z))mkCar({x:p.x,z:p.z,a:Math.atan2(p.tz,p.tx),moto:i%5===1,car:i===11?'sport':undefined})}
   const pm=POI['Plaza Mayor'];const n=nodes[nearestNode(pm.x,pm.z)];
   const ad=n.adj.slice().sort((a,b)=>b.e.len-a.e.len)[0];
   const sd=Math.min(16,ad.e.len*.6),p=pointOn(ad.e,sd,ad.dir,ad.e.w/2-1.1),a=Math.atan2(p.tz,p.tx);
@@ -5316,7 +5319,7 @@ function crashCars(a,b){const nx=CT.nx,nz=CT.nz,ma=phy(a).m,mb=phy(b).m,Ia=ma*kI
   for(const [c,s,m,I,rx,rz] of [[a,-1,ma,Ia,ax,az],[b,1,mb,Ib,bx,bz]]){const w=s*(rx*jz-rz*jx)/I,fx=Math.cos(c.a),fz=Math.sin(c.a);
     golpe(c,rx*fx+rz*fz,rz*fx-rx*fz,rel);
     if(c===P.car){c.vx+=s*jx/m;c.vz+=s*jz/m;if(!c.moto){if(c.drift){if(rel>4.5){c.drift=0;c.rec=1}else c.fixB=1}if(rel>2)c.jt=null;if(rel>1.5){c.yr=clamp((c.yr||0)+w*.72,-2.6,2.6);c.rec=Math.max(c.rec||0,Math.min(1,rel*.14));c.kS=Math.max(c.kS||0,Math.min(.5,rel*.05))}}}
-    else if(c.type==='npc'&&!(c.kT>0)&&rel<1.8)c.hitT=Math.max(c.hitT||0,1.2);
+    else if(c.type==='npc'&&!(c.kT>0)&&rel<1.8){if(rel>.9||(c===a?b:a).type!=='free')c.hitT=Math.max(c.hitT||0,1.2)}/* rozar a un aparcado no lo clava */
     else if(!(c.kT>0)&&(rel<.4||rel<3&&/^(police|racer)/.test(c.type))){c.vx+=s*jx/m;c.vz+=s*jz/m}
     else knock(c,s*jx/m,s*jz/m,c.type==='police'?w*1.6:w,rel)}
   return rel}
@@ -5326,7 +5329,7 @@ function knock(c,dx,dz,w,rel){if(rel<2.5)c.sm=.2;// empujón despacio: cede sin 
 function skidStep(c,dt,mu){const ca=Math.cos(c.a),sa=Math.sin(c.a),w=c.kw||0;let f=c.vx*ca+c.vz*sa,l=c.vz*ca-c.vx*sa;const v=Math.hypot(f,l),g=mu*(1-.35*WX.wet)*(c.sm>0?.28:1)*dt;c.sm=(c.sm||0)-dt;
   if(v>.01){const k=Math.min(1,(4.2+6.5*Math.abs(l)/v)*g/v);f-=f*k;l-=l*Math.min(1,k*1.25)}
   c.a+=w*dt;c.kw=Math.abs(w)<.03&&v<.3?0:w*Math.exp(-1.1*dt)-Math.sign(w)*Math.min(Math.abs(w),2.1*g);
-  c.vx=ca*f-sa*l;c.vz=sa*f+ca*l;c.x+=c.vx*dt;c.z+=c.vz*dt;const h=carWall(c);if(h>1.5){c.kw*=-.35;if(h>5)golpe(c,f<0?-2:2,l*.3,h)}
+  c.vx=ca*f-sa*l;c.vz=sa*f+ca*l;const x0=c.x,z0=c.z;c.x+=c.vx*dt;c.z+=c.vz*dt;const h=carWall(c);if(insideB(c.x,c.z)&&!insideB(x0,z0)){c.x=x0;c.z=z0;c.vx=c.vz=f=l=0}if(h>1.5){c.kw*=-.35;if(h>5)golpe(c,f<0?-2:2,l*.3,h)}
   c.pf=f;c.lat=l;if(Math.abs(l)>2.2&&!c.moto)tyreMarks(c,Math.abs(l));else c.wl=null;return v}
 function npcKnock(c,dt){c.kT-=dt;const ox=c.x,oz=c.z;const v=skidStep(c,dt,1.15);c.kx=c.vx;c.kz=c.vz;if(c.kT<=0&&v>2.5)c.kT=.05;
   if(c.type==='npc'){const p=pointOn(c.e,c.s,c.dir,0);c.s=clamp(c.s+(c.x-ox)*p.tx+(c.z-oz)*p.tz,.1,c.e.len-.1);c.v=0;c.brk=true;c.lat*=.4;if(c.kT<=0)c.kB=2.6}
@@ -5876,7 +5879,10 @@ function npcStep(c,dt){
       if(f<=.5||f-4.4>=g)continue;
       const lt=Math.abs(dz*ca-dx*sa-c.ng),opp=Math.cos(o.a-c.a)<-.55;// el que viene de frente por su carril no frena a nadie
       if(o.type==='npc'&&opp&&(o.e===c.e&&o.dir!==c.dir||lt>.7))continue;
-      if(lt<(o===P.car?1.7:1.35)){g=f-4.4-(st0?3.2:0);vl=Math.max(0,o.vx*ca+o.vz*sa);byP=o===P.car}}
+      if(lt<(o===P.car?1.7:1.35)){
+        // dos coches que se cierran el paso (o que se quedaron uno encima de otro) se esperaban para siempre: pasa el más antiguo y el otro aguarda
+        if(o.type==='npc'&&f<7.5){const d2=dx*dx+dz*dz;if(o===c.pas){if(d2<50)continue;c.pas=null}else if(c.block>1.5&&o.pas!==c){const oa=Math.cos(o.a),ob=Math.sin(o.a),mu=-(dx*oa+dz*ob)>.5&&Math.abs(dz*oa-dx*ob)<2;if(mu&&c.id<o.id||d2<12&&c.block>4){c.pas=o;continue}}}
+        g=f-4.4-(st0?3.2:0);vl=Math.max(0,o.vx*ca+o.vz*sa);byP=o===P.car}}
     if(ovO){ngW=ovW;v0=Math.min(v0,c.ng-ovW>.45?2.4:5)}else c.ov=null;
     // peatones: si cruzan, frena; si estan quietos o andan por el borde, los rodea abriendose un poco
     for(let pi=0;pi<peds.length;pi++){if(pi<PSN&&(PSX[pi]-cx0)*(PSX[pi]-cx0)+(PSZ[pi]-cz0)*(PSZ[pi]-cz0)>380)continue;const p=peds[pi];if(p.down>0||p.hid)continue;const dx=p.x-c.x,dz=p.z-c.z,f=dx*ca+dz*sa;if(f<=0||f>=16||f-3>=g)continue;const l=dz*ca-dx*sa;const fl=p.flee>0,cross=!p.idle&&!fl&&Math.abs(Math.cos(p.a-c.a))<.55;if(Math.abs(l-c.ng)>=(cross&&Math.sin(p.a-c.a)*l<0&&(c.zb||f>c.v*c.v*.12+1)?c.zb?3.8:2.6:1.5))continue;
@@ -6989,7 +6995,8 @@ function update(dt,dw=dt){
     if((!am||!bm)&&(a===P.car||b===P.car)){const n=am?b:a,pc=P.car;if(n.softT>time)continue;if(Math.hypot(pc.vx,pc.vz)<3){n.jam=(time-(n.jamT||0)>1?0:n.jam||0)+dt;n.jamT=time;if(n.jam>1.2){n.softT=time+3;n.ghost=3;n.hitT=0;n.jam=0;continue}}}// atasco: el otro coche cede el paso
     if(a===P.car)nPeg(a,-1);else if(b===P.car)nPeg(b,1);
     const wm=am&&bm?phy(b).m/(phy(a).m+phy(b).m):am,wa=wm,wb=1-wm;
-    a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb;
+    const ax=a.x,az=a.z,bx=b.x,bz=b.z;a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb;
+    if(a.type==='free'&&a!==P.car&&insideB(a.x,a.z)){a.x=ax;a.z=az}if(b.type==='free'&&b!==P.car&&insideB(b.x,b.z)){b.x=bx;b.z=bz}// el empujón no mete en una casa al que está arrimado a la pared
     const s1=b===P.car?-1:1,pv=(P.car===a||P.car===b)?s1*(P.car.vx*nx+P.car.vz*nz):0,q0=P.car===a?b:a,mine=pv>3.5&&pv>-s1*(q0.vx*nx+q0.vz*nz)*1.1;
     const rel=crashCars(a,b);
     if(rel>0){if(rel>4)sparks(CT.x,CT.z,rel,(a.vx+b.vx)/2,(a.vz+b.vz)/2);
@@ -7497,7 +7504,7 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy-.5)*2.;float 
    if(dDn<=0&&drsS>dFl()+.001)dTry(Math.max(dFl(),dRnd(drsS-.1)),-1);else if(dSu<=0&&drsS<1)dTry(Math.min(1,dRnd(drsS+.1)),1)}
   else if((dOk+=el)>=dWait&&(drsS<1||ECON>0)){dOk=0;dUp=0;if(drsS<1){setS(Math.min(1,dRnd(drsS+.1)));dSave();dCool=.4}else ECON--}}
  window.__drs={tick:drs,get s(){return[+drsS.toFixed(2),ECON,Math.round(dF),dVer]}};
- const f=new THREE.Vector3();let shA=false,shT=0;
+ const f=new THREE.Vector3(),qf=new Float32Array(1),qi=new Int32Array(qf.buffer),qz=v=>{qf[0]=v;qi[0]=(qi[0]+0x4000)&~0x7fff;return qf[0]},qz3=c=>{c.r=qz(c.r);c.g=qz(c.g);c.b=qz(c.b)};let shA=false,shT=0;
  function drsReset(){drsS=1;try{localStorage.removeItem('esqnit')}catch(_){}ECON=0;SHARP=.6;dPr=null;dAcc=dN=dOk=dG=dDn=0;dCool=2;dWait=4;dBk=30;dSu=8;dF=60;dVer=''}
  function frame(ref){
   if(!navigator.webdriver)drs(performance.now());
@@ -7519,8 +7526,10 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy-.5)*2.;float 
    if(farT<=0||cx!==farX||cz!==farZ||farD.dot(dV)<.9995){farT=(GFX==='alto'?20:60)*(1+ECON);farX=cx;farZ=cz;farD.copy(dV);fit(far,R1,2048,cx,cz,D1);far.shadow.needsUpdate=true}}
   // la luz del cielo llega algo ladeada (desde donde da el sol en las fachadas de enfrente): a la sombra, cada cara de una casa queda distinta
   hemi.position.set(-dV.x*.42,1,-dV.z*.42);hemi.groundColor.multiplyScalar(.84);
+  // luces y niebla con 8 bits de precisión: cambian una pizca en cada imagen al pasar la hora y había que mandarlas a los 40-50 programas cada vez
+  qz3(sun.color);qz3(hemi.color);qz3(hemi.groundColor);qz3(scene.fog.color);sun.intensity=qz(sun.intensity);hemi.intensity=qz(hemi.intensity);scene.fog.near=qz(scene.fog.near);scene.fog.far=qz(scene.fog.far);
   // tono de la sombra: azulada con sol, neutra con nubes y de noche
-  {const S=U.lmSh.value,c=sun.color,l=sun.intensity*(c.r+c.g+c.b)/3,k=clamp(l/.45,0,1),rg=SC.on?RS:R0;S[0]=lerp(1,.86,k);S[1]=lerp(1,.90,k);S[2]=lerp(1,.97,k);S[3]=1/Math.max(.02,l*3*.3);S[4]=5/(rg*3.2+120);S[5]=lerp(1,.8,k);S[6]=lerp(1,.5,k)}
+  {const S=U.lmSh.value,c=sun.color,l=sun.intensity*(c.r+c.g+c.b)/3,k=clamp(l/.45,0,1),rg=SC.on?RS:R0;S[0]=lerp(1,.86,k);S[1]=lerp(1,.90,k);S[2]=lerp(1,.97,k);S[3]=1/Math.max(.02,l*3*.3);S[4]=5/(rg*3.2+120);S[5]=lerp(1,.8,k);S[6]=lerp(1,.5,k);for(let i=0;i<7;i++)S[i]=qz(S[i])}
   // --- per-pixel point lights: nearest lamps/shop windows ahead of the camera
   const on=NF>.02;U.lmK.value[0]=on?1:0;
   if(on){camera.getWorldDirection(f);const px=camera.position.x+f.x*14,pz=camera.position.z+f.z*14;near.length=nI=0;
@@ -7645,8 +7654,8 @@ function render(dt){
   sun.target.position.set(ref.x,0,ref.z);
   dayNight(ref);LX.frame(ref);
   // lamp halos near camera
-  if(NF>.02){let k=0;const cx=camera.position.x,cz=camera.position.z,F=plano(LAMPS,0,1),R=LITE?13e3:25600;for(let i=0;i<LAMPS.length;i++){if(k>=HALOS.length)break;const dx=F[i*2]-cx,dz=F[i*2+1]-cz;if(dx*dx+dz*dz<R){const l=LAMPS[i],s=HALOS[k++];s.visible=true;s.position.set(l[0]+Math.sin(l[2])*l[3]*(l[4]||.6),l[4]?7.85:5.45,l[1]-Math.cos(l[2])*l[3]*(l[4]||.6))}}for(;k<HALOS.length;k++)HALOS[k].visible=false}
-  else for(const s of HALOS)s.visible=false;
+  if(NF>.02){let k=0;camera.updateMatrixWorld();const hE=camera.matrixWorld.elements,cx=camera.position.x,cz=camera.position.z,F=plano(LAMPS,0,1),R=LITE?13e3:25600;for(let i=0;i<LAMPS.length;i++){if(k>=HALOS.N)break;const dx=F[i*2]-cx,dz=F[i*2+1]-cz;if(dx*dx+dz*dz<R){const l=LAMPS[i],x=l[0]+Math.sin(l[2])*l[3]*(l[4]||.6),z=l[1]-Math.cos(l[2])*l[3]*(l[4]||.6);HALOS.put(k++,x-ref.x,l[4]?7.85:5.45,z-ref.z,hE)}}const m=HALOS.m;m.visible=k>0;if(k){m.position.set(ref.x,0,ref.z);m.geometry.setDrawRange(0,k*6);const A=m.geometry.attributes.position;A.updateRange.count=k*12;A.needsUpdate=true}}
+  else HALOS.m.visible=false;
   const pulse=1+.08*Math.sin(time*4);
   const hudGo=(hudA+=dt)>=(ECON<2?.03:.06);if(hudGo){hudA=0;gpMarks(pulse)}
   const gt=gpTgt();if(gt){const p=gt,ch=GP.ch;goalBeam.visible=!(ch&&ch.q.k==='crono');goalBeam.position.set(p.x,20,p.z);goalBeam.scale.set(pulse,1,pulse);
@@ -8056,7 +8065,9 @@ OCC.build(HTOP);{const t0=performance.now(),mk=k=>st['t_'+k]=performance.now()-t
 await paso(97);
 // orden de dibujo: primero lo que tapa (muros, coches, objetos), luego el firme de arriba abajo y al final el terreno, que es el sombreador más caro y casi todo queda debajo. La imagen es la misma y se pintan un tercio menos de píxeles
 {const W=new Set(wallMats),DR=q=>{const o=q.object,m=q.material,r=q.renderOrder;if(o._dr===undefined||o._dm!==m){o._dm=m;o._dr=r!==0||m.depthWrite===false||m.depthTest===false?(m.depthWrite===false||r>=8?9000+r*10|0:5000-r*10|0):m===ground.material?6000:m===far0.material?6001:W.has(m)?1:m.alphaTest>0?4:m.vertexColors&&!m.map?3:2}return o._dr};
- ren.setOpaqueSort((a,b)=>{let u=a.groupOrder,v=b.groupOrder;if(u!==v)return u<v?-1:1;u=DR(a);v=DR(b);if(u===v){u=a.program.id;v=b.program.id;if(u===v){u=a.material.id;v=b.material.id;if(u===v){if(a.z!==b.z)return a.z<b.z?-1:1;u=a.id;v=b.id}}}return u<v?-1:u>v?1:0})}
+ // three r128 deja a.program sin rellenar (siempre -1): se pregunta por el programa de verdad, una vez cada 16 imágenes. A igual programa, juntos los que comparten textura
+ let pv=0;const pp=ren.properties,pi=q=>{const m=q.material;if(m._pf!==pv){m._pf=pv;const p=pp.get(m).currentProgram;m._pt=m.map?m.map.id:0;m._pi=p?p.id:-1}return m._pi};
+ ren.setOpaqueSort((a,b)=>{let u=a.groupOrder,v=b.groupOrder;if(u!==v)return u<v?-1:1;pv=OCC.n>>4;u=DR(a);v=DR(b);if(u===v){u=pi(a);v=pi(b);if(u===v&&a.material!==b.material){u=a.material._pt;v=b.material._pt}if(u===v){u=a.material.id;v=b.material.id;if(u===v){if(a.z!==b.z)return a.z<b.z?-1:1;u=a.id;v=b.id}}}return u<v?-1:u>v?1:0})}
 // subida anticipada: la primera vez que se ve algo, su textura viaja a la gráfica en ese fotograma y se nota un tirón. Aquí van de una en una, antes de que entre en cámara. En el menú, mientras nadie conduce, van de cuatro en cuatro y también la geometría de alrededor
 const PRE=(()=>{const LT=[],LG=[],Q=[],tS=new Set(),cS=new Set(),pm=new THREE.MeshBasicMaterial(),vc=new THREE.Vector3(),none=new THREE.BufferGeometry();pm.visible=false;const PR=[0,1,2,3].map(()=>{const m=new THREE.Mesh(none,pm);m.frustumCulled=false;m.layers.set(1);scene.add(m);return m});let n=0,w=0;
  const big=g=>{const p=g&&g.attributes.position;if(!p)return 0;return(p.isInterleavedBufferAttribute?p.data:p).array.length>300},tx=[];
@@ -8080,7 +8091,11 @@ for(let q;q=wNear(150);){const g=winTile(q);while(!g.next().done);await paso()}
 {const U=new Set(),I=[];scene.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;if(o.isInstancedMesh)I.push(o);else U.add(o.material)});for(const o of I){const m=o.material;if(U.has(m)&&m!==poolMat&&!m.isShaderMaterial)o.material=GEM(m)}window.__gem=GEMS.size}
 const warm=()=>{const M=[],S=new Set();scene.traverse(o=>{const d=o.customDepthMaterial,k=d&&d.uuid+!!o.isInstancedMesh;if(!d||!o.isMesh||Array.isArray(o.material)||S.has(k))return;S.add(k);d.side=o.material.shadowSide!=null?o.material.shadowSide:[1,0,2][o.material.side];M.push(Object.create(o,{material:{value:d}}))});M.push(new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({side:THREE.DoubleSide})));
  const fk=fg=>({isScene:true,fog:fg,environment:null,overrideMaterial:null,traverseVisible:f=>scene.traverseVisible(o=>{if(o.isLight)f(o)}),traverse:f=>M.forEach(f)}),b=M.pop(),A=M.splice(0);M.push(b);ren.compile(fk(scene.fog),camera);M.length=0;M.push(...A);ren.compile(fk(null),camera);{const g=new THREE.BufferGeometry(),v=[vegIn,vegOut].map(m=>{const q=new THREE.InstancedMesh(g,m,1);q.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(3),3);q.receiveShadow=true;return q});M.length=0;M.push(...v);ren.compile(fk(scene.fog),camera)}ren.compile({isScene:true,fog:null,environment:null,overrideMaterial:null,traverseVisible(){},traverse:f=>WRM.forEach(m=>f(new THREE.Mesh(new THREE.BufferGeometry(),m)))},camera)};
-if(!window.__noR){await paso(97);initAudio();await paso(98);statusEl.textContent='Preparando los gráficos… ya casi está';await new Promise(r=>setTimeout(r,60));render(.016);await paso();try{ren.compile(scene,camera);warm()}catch(_){}await paso()}
+// estreno: un triángulo sin área con cada programa durante la carga. Compilar no basta, el controlador acaba el trabajo en el primer dibujo y eso era un parón al aparecer algo nuevo
+const estreno=()=>{const g=new THREE.BufferGeometry(),S=new Set(),L=[],pr=ren.properties;for(const [k,n] of [['position',3],['normal',3],['color',3],['uv',2]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(n*3),n));
+  scene.traverse(o=>{if(!o.isMesh||o.isSprite)return;for(const m of [].concat(o.material)){const q=m&&pr.get(m).currentProgram;if(!q||S.has(q))continue;S.add(q);L.push([o,m])}});
+  const f=scene.onAfterRender;scene.onAfterRender=(r,s,c)=>{f(r,s,c);if(c!==camera)return;scene.onAfterRender=f;for(const [o,m] of L)ren.renderBufferDirect(c,scene,g,m,o,null)};render(.016);scene.onAfterRender=f;g.dispose();return S.size};
+if(!window.__noR){await paso(97);initAudio();await paso(98);statusEl.textContent='Preparando los gráficos… ya casi está';await new Promise(r=>setTimeout(r,60));render(.016);await paso();try{ren.compile(scene,camera);warm();estreno()}catch(_){}await paso()}
 HZ.on=false;
 {const s=ren.shadowMap,f=s.render;s.render=(a,b,c)=>{OCC.on=false;OCC.sh=!__sc4.on;f.call(s,a,b,c);OCC.sh=false;OCC.pd=null}}
 requestAnimationFrame(loop);barra(100);setTimeout(()=>$('bar').style.display='none',800);

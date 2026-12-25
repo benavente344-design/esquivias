@@ -166,6 +166,7 @@ Todos se procesan en `index.html`.
 - **Estado global:** `P` (jugador), `cars`, `peds`, `S` (partida), `mission`, `wanted`, `hour` y `WX`.
 - **Guardado:** `function save` escribe `S` en `esq3d` de `localStorage`; los gráficos usan `esqgfx`, `esqmed`, `esqultra`, `esqres`, `esqnit` y `esqpost`.
 - **Fluidez:** `drs()` decide la nitidez por ensayos (`__drs.s` escala; `LX.fij(s)` la fija; guardado `esqnit`); `update(dt,dw)`: `dt` solo jugador, `dw` resto del pueblo una vez por imagen (0 = no toca); `TRON` cuenta causas de tirón; `PRUE.dos/lim` dicen si manda procesador o gráfica; en `OCC`, `atan2` da un orden de -2 a 2, no radianes.
+- **Dibujo:** `HALOS.put` = halos de farola en un dibujo; `qz` en `LX.frame` = luces a 8 bits; `estreno()` = primer dibujo de cada programa en la carga; r128 no rellena `a.program`: usar `ren.properties.get(m).currentProgram`. **Tráfico:** `c.pas` = desempate de npc (en el molde `Coche`); rozar a un 'free' con rel<0,9 no pone `hitT`.
 - **API, base de datos e inicio de sesión:** no hay.
 
 ## 5. Convenciones: dónde poner cosas nuevas
