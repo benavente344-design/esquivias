@@ -76,7 +76,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Gasolineras y supermercados | `---------- gasolineras y supermercados` | Ballenoil, Repsol, Ahorramas, Dia | `POI`, `SHOPS` |
 | Dónde hay peatones | `function edgeHu`, `function pedReloc`, `NW=isMobile` | Gente solo con viviendas cerca; cantidad total | `D.b`, `edges` |
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
-| Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz` | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
+| Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz`, `placeBar` (clientes; prueba `gente_bar`) | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
 | Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
 | Solares | `---------- solares del pueblo`, `function hoja` (hojas y cañizo en piezas de color liso) | Huertos, obras y aparcamientos | Rejilla de calles |
 | Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
