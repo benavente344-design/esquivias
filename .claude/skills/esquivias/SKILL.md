@@ -22,4 +22,4 @@ description: Trabajar en el juego Esquivias gastando poco - localizar código, c
    - Máximo 3-4 a la vez: nueve agotaron el límite de uso. Solo uno cambia el mapa. Si se corta, retomar el mismo agente: su `PROGRESO.md` dice por dónde iba.
    - Si el tipo no está disponible en la sesión, usar un agente general y mandarle leer `.claude/agents/esquivias-constructor.md`.
    - `$H/taller.py junta CARPETA…` suma las copias, comprueba y enseña los choques resumidos.
-6. **Entregar.** Varios cambios en una APK: `taller.py apk N salida.apk` compila y prueba. Actualizar `MAP.md`, git, artefacto, y decir qué no se ha podido comprobar (fluidez en el móvil, cómo suena).
+6. **Entregar solo la APK** (la versión de navegador ya no se actualiza). Varios cambios en una APK: `taller.py apk N salida.apk` compila y prueba. Actualizar `MAP.md`, git, y decir qué no se ha podido comprobar (fluidez en el móvil, cómo suena).

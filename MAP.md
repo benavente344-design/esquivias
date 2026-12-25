@@ -2,7 +2,7 @@
 
 ## 1. Stack y comandos
 
-Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo archivo, con three.js r128 desde CDN. Sin framework, sin gestor de paquetes y sin servidor propio.
+Juego 3D del pueblo de Esquivias. Se entrega solo como APK de Android; el navegador se usa únicamente para las pruebas. HTML, CSS y JavaScript en un solo archivo, con three.js r128 desde CDN. Sin framework, sin gestor de paquetes y sin servidor propio.
 
 | Tarea | Comando |
 |---|---|
