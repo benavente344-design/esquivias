@@ -160,6 +160,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Cámara en coche | `camCar`, `camFree` | Anticipa la curva y no entra en casas | `render` |
 | Fluidez: ocultación | `OCC` (no dibuja lo tapado; `OCC.clu` celdas, `OCC.lot` copias, `OCC.off=true` para comparar), `GEM(material)`, `WRM` (se preparan en la carga) | Si se abren o quitan los muros de una casa: `HTOP.delete(anillo)`, o seguirá tapando | `D.b` |
 | Fluidez: orden y precarga | `setOpaqueSort`/`DR` (orden de dibujo: terreno al final), `PRE` (sube texturas y mallas antes de verlas), `warm` (compila en la carga), «menos llamadas a la gráfica» tras crear `ren` | Usar siempre `ren.getContext()`, no el prototipo de WebGL | `lateLod` |
+| Fluidez: lista corta | `VC`, `s.tag`, `asphJ6`, `cobI6` | Durante el dibujo `scene.children` es una lista corta de visibles: no leerla ni cambiarla en `onBeforeRender`/`onAfterRender` de mallas. `s.tag` = distancia máxima de un rótulo. Asfalto y adoquín: ramas firme o acera. Las sombras no se redibujan en todas las imágenes: contar llamadas con media de 24 | `frame`, `asM` |
 | Girar la cámara | `const ORB`, `function orbTick` | Arrastrar por la pantalla; vuelve sola al conducir | `cam.b`, `cam.h` |
 | Controles | `---------- input`, `const KM`, `function action` | Teclado y táctil | `K` |
 | Marcador y pantalla completa | `function drawHUD`, `function goFull`, `function exitFull` | HUD, minimapa y pantalla completa | `<div id="frame">` |
