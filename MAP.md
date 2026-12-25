@@ -13,6 +13,8 @@ Juego 3D del pueblo de Esquivias. Se entrega solo como APK de Android; el navega
 | Leer código | `python3 herramientas/ver.py NOMBRE` · `-u` usos · `-s` secciones · `-l A B` líneas |
 | Probar | `herramientas/pruebas/probar.sh [carpeta] @zona` |
 | Agentes: copia, comprobar, juntar, APK | `python3 herramientas/taller.py` |
+| Entregar (pruebas, misiones, fotos y APK) | `python3 herramientas/taller.py entrega N salida.apk` |
+| Compilar en un contenedor nuevo | `source android/preparar.sh CARPETA ZIP_DE_LA_CLAVE` |
 | Cuánto gastan la sesión y los agentes | `python3 herramientas/gasto.py [N]` |
 | Regenerar el mapa | `python3 herramientas/escalar_mapa.py herramientas/mapa_real.json data.json .75` |
 | Oír el juego sin altavoz | En la carpeta de `instrumenta.py`: `OUT=x.raw node …/pruebas/nav.js i …/pruebas/grabar.js`, luego `chasquidos.py x.raw` |

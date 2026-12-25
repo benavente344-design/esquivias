@@ -4,7 +4,8 @@
   taller.py comprueba [CARPETA] sintaxis, nombres sin definir, marcas de fusión y tamaño
   taller.py junta CARPETA…     suma cada copia al repo; si hay choques no escribe esa copia y los enseña
   taller.py mapa [CARPETA]     regenera data.json (-r: y el relieve; necesita la malla del IGN en $MALLA)
-  taller.py apk N SALIDA       compila (SDK, CLAVE y PASE en el entorno) y la prueba como en el móvil"""
+  taller.py apk N SALIDA       compila (SDK, CLAVE y PASE en el entorno) y la prueba como en el móvil
+  taller.py entrega [N SALIDA] todo de una vez (8 min, en segundo plano): pruebas, misiones, fotos día y noche y APK con su firma. T=carpeta de trabajo"""
 import sys,os,re,shutil,subprocess as sp,json,difflib,tempfile
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(H);W=os.environ.get('ESQ_W','/tmp/esq');PR=H+'/pruebas'
 FS={'index.html':'','data.json':'','mapa_real.json':'herramientas/'}
@@ -72,6 +73,28 @@ def apk(n,o):
     ps=[sp.Popen(['node',f'{PR}/{k}',d+'/assets/juego/'],stdout=sp.PIPE,stderr=sp.STDOUT,text=True,cwd=d) for k in('apk_carga.js','apk_negro.js')]
     for p in ps:print(p.communicate()[0][-900:])
     print(o,os.path.getsize(o)//1024,'KB')
+def entrega(n=None,o=None):
+    from concurrent.futures import ThreadPoolExecutor as X
+    T=os.path.abspath(os.environ.get('T') or W+'/entrega');e=comprueba(R+'/index.html')
+    if e:print(*e);return 1
+    def pr(k,*z,**v):
+        q=sp.run([PR+'/probar.sh',R,*z],capture_output=True,text=True,env={**os.environ,'W':f'{T}/{k}',**v});return q.stdout.strip() or q.stderr[-400:]
+    def par(*f):
+        with X(len(f)) as x:return [r.result() for r in [x.submit(g) for g in f]]
+    S=par(*(lambda k=k,z=z:pr(k,*z) for k,z in(('a',('nan','coche','moto','caballito')),('b',('trafico','sentidos','gente_fuera','gente_bar')))))
+    S+=par(lambda:pr('a','entrar_salir','puntos_mision'),lambda:pr('b','audio','triangulos'))+[pr('a','camara_dedo'),pr('a','tiempos','basura',N='6')]
+    b=' '.join(l[:-5] for s in S for l in s.split('\n') if l.endswith(' bien'));print('bien:',b);print('\n'.join(l for s in S for l in s.split('\n') if not l.endswith(' bien')),flush=True)
+    M='cerv,ayto,race,toros,quij,paella,alcalde,cura,insti,pizza,farma,tarta,copas,emoc,guion,apunta,freno,queso,sigue,fuga,oliva,uva,traca,moto3,cortejo,pisa,galgo,carreton,quini,pan,grua,ambu'.split(',')
+    def pil(k,ms):
+        q=sp.run(['timeout','560','node',PR+'/nav.js','i',PR+'/piloto.js'],cwd=f'{T}/{k}',capture_output=True,text=True,env={**os.environ,'SOLO':','.join(ms)});open(f'{T}/{k}/pl.log','a').write(q.stdout+q.stderr)
+        return {l.split(' ')[0] for l in q.stdout.split('\n') if 'SUPERADA' in l}
+    def tanda(ms):return set().union(*par(lambda:pil('a',ms[::2]),lambda:pil('b',ms[1::2]))) if len(ms)>1 else pil('a',ms)
+    ok=tanda(M);f=[m for m in M if m not in ok];v=[m for m in f if m in tanda(f)] if f else []
+    print(f'misiones {len(ok)}/32'+(f'; a la segunda: {v}; siguen mal: {[m for m in f if m not in v]}' if f else ''),flush=True)
+    L=os.environ.get('L') or '[[0,0,0.5],[149,30,-1.5],[600,300,2],[-300,-60,1]]';par(lambda:pr('a','fotos',L=L,PRE='dia',HORA='12'),lambda:pr('b','fotos',L=L,PRE='noche',HORA='23'));print('fotos:',T+'/a/dia.jpg',T+'/b/noche.jpg',flush=True)
+    if n:
+        apk(n,o);q=[os.path.join(d,x) for d,_,fs in os.walk(os.environ['SDK']) for x in fs if x=='apksigner.jar']
+        c=sp.run(['java','-jar',q[0],'verify','--print-certs',o],capture_output=True,text=True).stdout if q else '';print('firma','bien' if 'b71058891deceebddbe046860169f4cb' in c else 'MAL: no es la de siempre, no se instalaría encima')
 a=sys.argv[1:]
 if not a:sys.exit(__doc__)
 c,a=a[0],a[1:]
@@ -81,4 +104,5 @@ elif c=='comprueba':
 elif c=='junta':sys.exit(junta(a))
 elif c=='mapa':mapa(os.path.abspath(([x for x in a if x!='-r']+[R])[0]),'-r' in a)
 elif c=='apk':apk(*a)
+elif c=='entrega':sys.exit(entrega(*a))
 else:sys.exit(__doc__)
