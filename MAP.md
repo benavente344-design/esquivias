@@ -160,7 +160,8 @@ Todos se procesan en `index.html`.
 - **Conducir:** `K` (entrada) → `update` → física con `PHY`/`PHM` → `collide` y `crashCars`.
 - **Misión:** `misStart` → `missionTick` → recompensa → `save`.
 - **Estado global:** `P` (jugador), `cars`, `peds`, `S` (partida), `mission`, `wanted`, `hour` y `WX`.
-- **Guardado:** `function save` escribe `S` en `esq3d` de `localStorage`; los gráficos usan `esqgfx`, `esqmed`, `esqultra`, `esqres`, `esqdrs` y `esqpost`.
+- **Guardado:** `function save` escribe `S` en `esq3d` de `localStorage`; los gráficos usan `esqgfx`, `esqmed`, `esqultra`, `esqres`, `esqnit` y `esqpost`.
+- **Fluidez:** `drs()` decide la nitidez por ensayos (`__drs.s` escala; `LX.fij(s)` la fija; guardado `esqnit`); `update(dt,dw)`: `dt` solo jugador, `dw` resto del pueblo una vez por imagen (0 = no toca); `TRON` cuenta causas de tirón; `PRUE.dos/lim` dicen si manda procesador o gráfica; en `OCC`, `atan2` da un orden de -2 a 2, no radianes.
 - **API, base de datos e inicio de sesión:** no hay.
 
 ## 5. Convenciones: dónde poner cosas nuevas
