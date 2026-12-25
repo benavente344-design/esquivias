@@ -689,12 +689,19 @@ function gndGeo(){if(!TG.on)return new THREE.PlaneGeometry(2*LIM,2*LIM).rotateX(
   pqN=(()=>{for(const q of PQ.BB)for(let b=Math.max(0,Math.floor((q[2]+LIM)/6));b<=Math.min(n,Math.ceil((q[3]+LIM)/6));b++)for(let a=Math.max(0,Math.floor((q[0]+LIM)/6));a<=Math.min(n,Math.ceil((q[1]+LIM)/6));a++)NR[b*V+a]|=2})(),
   cel=(i,j,s)=>{const k=j*V+i,A=H[k],B=H[k+s],C=H[k+s*V],E=H[k+s*V+s];if(s>1){let e=Math.abs(A+E-B-C)/4,nr=0;for(let b=0;b<=s&&!nr;b++)for(let a=0;a<=s;a++)nr|=NR[k+b*V+a];const T=nr&2?.03:nr?GTOL:.3;for(let b=0;b<=s&&e<=T;b++)for(let a=0;a<=s;a++)e=Math.max(e,Math.abs(H[k+b*V+a]-(A*(s-a)*(s-b)+B*a*(s-b)+C*(s-a)*b+E*a*b)/(s*s)));if(e>T){const q=s>>1;cel(i,j,q);cel(i+q,j,q);cel(i,j+q,q);cel(i+q,j+q,q);return}}LF.push(k,s);v(k);v(k+s);v(k+s*V);v(k+s*V+s)};
  for(let j=0;j<n;j+=4)for(let i=0;i<n;i+=4)cel(i,j,4);
- for(let q=0,L=LF.length;q<L;q+=2){const k=LF[q],s=LF[q+1],r=[];for(let t=0;t<s;t++)if(!t||id[k+t*V]>=0)r.push(id[k+t*V]);for(let t=0;t<s;t++)if(!t||id[k+s*V+t]>=0)r.push(id[k+s*V+t]);for(let t=s;t>0;t--)if(t===s||id[k+t*V+s]>=0)r.push(id[k+t*V+s]);for(let t=s;t>0;t--)if(t===s||id[k+t]>=0)r.push(id[k+t]);
-  // celda alabeada junto a la calle: se parte (sus bordes son rectos, así que no abre rendijas) para que la tierra no asome sobre la acera
-  if(s===1&&(NR[k]||NR[k+1]||NR[k+V]||NR[k+V+1])){const Df=Math.abs(H[k]+H[k+V+1]-H[k+1]-H[k+V]),q=(NR[k]|NR[k+1]|NR[k+V]|NR[k+V+1])&2?Df>.5?4:Df>.05?2:1:Math.min(4,Math.ceil(Math.sqrt(Df/.28)));if(q>1){const G=[],i0=k%V,j0=Math.floor(k/V);for(let b=0;b<=q;b++)for(let a=0;a<=q;a++)if(a%q||b%q){G.push(P.length/2);P.push((i0+a/q)*6-LIM,(j0+b/q)*6-LIM)}else G.push(id[k+(b?V:0)+(a?1:0)]);
-   for(let b=0;b<q;b++)for(let a=0;a<q;a++){const o=b*(q+1)+a;I.push(G[o],G[o+q+1],G[o+q+2],G[o],G[o+q+2],G[o+1])}continue}}
-  if(r.length===4){if(Math.abs(H[k]-H[k+s*V+s])<Math.abs(H[k+s]-H[k+s*V]))I.push(r[0],r[1],r[2],r[0],r[2],r[3]);else I.push(r[0],r[1],r[3],r[3],r[1],r[2]);continue}
-  const c=v(k+(s>>1)*(V+1));for(let t=0;t<r.length;t++)I.push(c,r[t],r[(t+1)%r.length])}
+ // todo punto de un borde partido se comparte con el vecino (rejilla fina de 1,5 m): una junta con puntos de más en un solo lado deja agujeros de un píxel
+ const N4=4*n+1,FP=new Map(),gp=(a,b)=>{if(!(a&3)&&!(b&3))return v((b>>2)*V+(a>>2));const k=b*N4+a;let i=FP.get(k);if(i===undefined){FP.set(k,i=P.length/2);P.push(a*1.5-LIM,b*1.5-LIM)}return i},
+  hay=(a,b)=>!(a&3)&&!(b&3)?id[(b>>2)*V+(a>>2)]>=0:FP.has(b*N4+a),QC=new Uint8Array(LF.length/2),
+  pone=(a,b,s,eq)=>{const r=[],L=[0,0,0,0];let ld=0,m0=-1;const e=(x,y,o)=>{if(o)r.push(gp(x,y));else if(hay(x,y)){L[ld]++;r.push(gp(x,y))}};for(let t=0;t<s;t++)e(a,b+t,!t);ld=1;for(let t=0;t<s;t++)e(a+t,b+s,!t);ld=2;for(let t=s;t>0;t--)e(a+s,b+t,t===s);ld=3;for(let t=s;t>0;t--)e(a+t,b,t===s);
+   // celda pequeña con un solo punto de más en algún lado: abanico desde él, sin centro (menos triángulos)
+   if(s<5)for(let q=0,o=0;q<4;q++){if(L[q]===1){m0=o+1;break}o+=1+L[q]}
+   if(m0>0){const n=r.length;for(let t=1;t<n-1;t++)I.push(r[m0],r[(m0+t)%n],r[(m0+t+1)%n])}else if(r.length>4){const c=gp(a+(s>>1),b+(s>>1));for(let t=0;t<r.length;t++)I.push(c,r[t],r[(t+1)%r.length])}else if(eq)I.push(r[0],r[1],r[2],r[0],r[2],r[3]);else I.push(r[0],r[1],r[3],r[3],r[1],r[2])};
+ // celda alabeada junto a la calle: se parte para que la tierra no asome sobre la acera
+ for(let q=0;q<LF.length;q+=2){const k=LF[q];if(LF[q+1]!==1||!(NR[k]||NR[k+1]||NR[k+V]||NR[k+V+1]))continue;const Df=Math.abs(H[k]+H[k+V+1]-H[k+1]-H[k+V]),m=(NR[k]|NR[k+1]|NR[k+V]|NR[k+V+1])&2?Df>.5?4:Df>.05?2:1:Df>1.12?4:Df>.28?2:1;
+  if(m>1){QC[q/2]=m;const a=k%V*4,b=Math.floor(k/V)*4;for(let t=4/m;t<4;t+=4/m){gp(a+t,b);gp(a+t,b+4);gp(a,b+t);gp(a+4,b+t)}}}
+ for(let q=0;q<LF.length;q+=2){const k=LF[q],s=LF[q+1],a=k%V*4,b=Math.floor(k/V)*4,m=QC[q/2];
+  if(m){const u=4/m;for(let y=0;y<m;y++)for(let x=0;x<m;x++)pone(a+x*u,b+y*u,u,true)}
+  else pone(a,b,s*4,Math.abs(H[k]-H[k+s*V+s])<Math.abs(H[k+s]-H[k+s*V]))}
  const k=P.length/2,p=new Float32Array(k*3),nm=new Float32Array(k*3),uv=new Float32Array(k*2);for(let i=0;i<k;i++){p[i*3]=P[i*2];p[i*3+2]=P[i*2+1];nm[i*3+1]=1;uv[i*2]=(P[i*2]+LIM)/(2*LIM);uv[i*2+1]=1-(P[i*2+1]+LIM)/(2*LIM)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nm,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(I);return g}
 const GTOL=.1,ground=new THREE.Mesh(gndGeo(),new THREE.MeshLambertMaterial({map:gtex}));
@@ -1785,9 +1792,10 @@ const GRASS=(()=>{
   sh.vertexShader='uniform float vgT,gR;uniform vec3 gC;uniform vec4 gP;uniform vec2 gW;uniform sampler2D gMap;attribute vec4 vgI;attribute float gF;varying vec3 vGC;\n'+sh.vertexShader.replace('#include <begin_vertex>',`
    float gTy=floor(vgI.z/10.),gA=vgI.z-gTy*10.,gS=vgI.w,gFl=step(2.5,gTy),gDry=step(.5,gTy)*step(gTy,1.5)+step(2.5,gTy)*step(gTy,3.5);vec3 gPo=position*(gF>.5?gFl:1.);float gH=gPo.y,gc=cos(gA),gs=sin(gA);vec2 gRt=vgI.xy;
    vec3 transformed=vec3(gc*gPo.x-gs*gPo.z,gPo.y*gS,gs*gPo.x+gc*gPo.z);transformed.xz*=gTy>1.5&&gTy<2.5?.6:.85+gS*.5;
-   float gD=length(gRt-gC.xz);transformed.y*=1.-smoothstep(gR*.45,gR*.95,gD);
-   float gw=sin(vgT*1.9+gRt.x*.31+gRt.y*.23)*.45+sin(vgT*.63+gRt.x*.045-gRt.y*.06)*.8;transformed.xz+=gW*(gw*.5+.55)*.3*gH*gH*gS;
+   float gD=length(gRt-gC.xz),gV=1.-smoothstep(gR*.45,gR*.95,gD);transformed.y*=gV;
+   float gw=sin(vgT*1.9+gRt.x*.31+gRt.y*.23)*.45+sin(vgT*.63+gRt.x*.045-gRt.y*.06)*.8;transformed.xz+=gW*(gw*.5+.55)*.3*gH*gH*gS*gV;
    vec2 gq=gRt+transformed.xz-gP.xy;float gl=length(gq),gk=max(0.,1.-gl/gP.w);transformed.xz+=gq/max(gl,.01)*gk*gH*gS*1.2;transformed.y*=1.-gk*.55;
+   if(gV<.35&&gV*gS<.09)transformed=vec3(0.);// ya aplastada: fuera, o su filo pinta puntos negros
    transformed.xz+=gRt;
    vec3 gG=${vtf?`texture2D(gMap,vec2((gRt.x+${LIM}.)/${2*LIM}.,1.-(gRt.y+${LIM}.)/${2*LIM}.)).rgb`:'gDry>.5?vec3(.8,.7,.45):vec3(.56,.68,.35)'};
     {float gq2=smoothstep(-.03,.06,gG.g-gG.r),gl2=dot(gG,vec3(.3,.59,.11));gG=mix(mix(gG,vec3(gl2)*vec3(1.07,1.,.89),.4),vec3(gl2)*vec3(.97,1.02,.62),gq2*.6)*mix(.9,.96,gq2);}
@@ -4537,7 +4545,7 @@ function lifeSpawn(){
       const c={x:p.x,z:p.z,a:Math.atan2(p.tz,p.tx),col:pick(CARCOL),model:rnd()<.5?'hatch':rnd()<.8?'sedan':'van',type:'parked'};c.mesh=carMesh(c);c.mesh.position.set(c.x,nearRoad(c.x,c.z,.1)?.085:.055,c.z);c.mesh.rotation.y=-c.a;c.mesh.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false});parked.push(c)}}
   for(const [x,z,a,model] of window.__pk||[]){const c={x,z,a,col:CARCOL[hsh(x,z,420)*CARCOL.length|0],model,type:'parked'};c.mesh=carMesh(c);c.mesh.position.set(x,.085,z);c.mesh.rotation.y=-a;c.mesh.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false});parked.push(c)}
 }
-{const f=lifeSpawn;lifeSpawn=function(){f();for(const [x,z,a,col,model] of window.__park||[]){const c={x,z,a,col,model,type:'parked'};if(model==='pol'){c.model='sedan';c.type='police'}else if(model==='amb')c.model='van';c.mesh=carMesh(c);c.type='parked';if(model==='amb')ambul(c);c.mesh.position.set(x,.06,z);c.mesh.rotation.y=-a;c.mesh.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false});parked.push(c)}}}
+{const f=lifeSpawn;lifeSpawn=function(){f();for(const [x,z,a,col,model] of window.__park||[]){const cx=Math.cos(a),sx=Math.sin(a);if([[2.1,.85],[2.1,-.85],[-2.1,.85],[-2.1,-.85],[2.1,0],[-2.1,0]].some(([u,v])=>insideB(x+cx*u-sx*v,z+sx*u+cx*v)))continue;const c={x,z,a,col,model,type:'parked'};if(model==='pol'){c.model='sedan';c.type='police'}else if(model==='amb')c.model='van';c.mesh=carMesh(c);c.type='parked';if(model==='amb')ambul(c);c.mesh.position.set(x,.06,z);c.mesh.rotation.y=-a;c.mesh.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false});parked.push(c)}}}
 function scare(p,sx,sz,vx,vz){if(p.down>0||p.flee>0)return;p.flee=1.4+rnd()*1.2;if(p.A)p.A.fr=.75;p.idle=false;let dx=p.x-sx,dz=p.z-sz;const vl=Math.hypot(vx,vz);
   if(vl>.5){const ux=vx/vl,uz=vz/vl,f=dx*ux+dz*uz;dx-=ux*f*.8;dz-=uz*f*.8}const d=Math.hypot(dx,dz)||1;p.fx=dx/d;p.fz=dz/d;
   if(!p.bar){const t=pointOn(p.e,p.s,p.dir,0);if(t.tx*(p.x-sx)+t.tz*(p.z-sz)<0){p.dir=-p.dir;p.side=-p.side;p.s=p.e.len-p.s}p.cz=-1;p.xt=undefined}}
