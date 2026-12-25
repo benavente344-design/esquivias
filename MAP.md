@@ -26,6 +26,8 @@ index.html      el juego completo: <style>, interfaz y un único <script>
 data.json       mapa a escala de juego (75 %), GENERADO: no se edita a mano
 herramientas/   mapa_real.json: mapa a tamaño real, el que se edita (OpenStreetMap y comercios)
                 alturas.py: plantas y altura de cada casa medidas por el LiDAR del IGN (ya aplicado a mapa_real.json: b[3]=altura, b[4]=casa de la que se partió)
+                aleros.py, colineales.py: alero en m (b[3]) y plantas coherentes (b[0]) desde el LiDAR; quita puntos en mitad de muro recto (ya aplicados)
+                auditoria/: compara altura dibujada y LiDAR (aud.sh; rutas fijas a /tmp/esq/alturas, ajustarlas) y triángulos por material (atr.js)
                 escalar_mapa.py: lo reduce y crea data.json; las gasolineras y el hotel no encogen
                 sentidos.json: sentido real de cada calle y su fuente, el que se edita; sentidos_aplica.py MAPA --quita lo pasa al mapa; sentidos_red.py mira que nadie quede atrapado; sentidos_{ign,esri,flechas}.py y r10_geo.py sacan los datos
                 recortar_casas.py: quita de la calzada las casas (ya aplicado a mapa_real.json)
@@ -65,6 +67,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Casas | `---------- buildings`, `function bldg`, `function roofLife` | Muros y tejados | `D.b` |
 | Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
 | Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
+| Alturas y fachadas | En `bldg`: `nP`, `FRT` (frente de casa retirada), `PRT` (segundo frente); `wdS.cam` en `winDo`; pendiente en `hipRoof`; `boxT` de 5 cm o menos dibuja solo la cara | Si cambian contornos o tejados, repetir auditoría y `aleros.py` | `bldg` |
 | Rejas, medianeras y tapias | `fM` (rejas en el shader, 'forja'), `medS`, `KIND.cerca`, `CER`; `campos.a.j` en `mapa_real.json` | Rejas a medida, medianeras sin ventanas, tapias que cierran huecos y árboles de patio | Casas |
 | Piel de cada casa | `HK`/`pielDe` (zócalo*4+edad, viaja en la v de la textura y la lee `aoPatch`), `estilo`, `SD` en `winDo` | Zócalo, suciedad, cercos, persianas y cornisas distintos por casa; coches del desguace en `chat` | `bldg`, `wallQ`, `gabW` |
 | Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
