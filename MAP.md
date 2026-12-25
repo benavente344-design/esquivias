@@ -13,6 +13,7 @@ Juego 3D de navegador del pueblo de Esquivias. HTML, CSS y JavaScript en un solo
 | Leer código | `python3 herramientas/ver.py NOMBRE` · `-u` usos · `-s` secciones · `-l A B` líneas |
 | Probar | `herramientas/pruebas/probar.sh [carpeta] @zona` |
 | Agentes: copia, comprobar, juntar, APK | `python3 herramientas/taller.py` |
+| Cuánto gastan la sesión y los agentes | `python3 herramientas/gasto.py [N]` |
 | Regenerar el mapa | `python3 herramientas/escalar_mapa.py herramientas/mapa_real.json data.json .75` |
 | Oír el juego sin altavoz | En la carpeta de `instrumenta.py`: `OUT=x.raw node …/pruebas/nav.js i …/pruebas/grabar.js`, luego `chasquidos.py x.raw` |
 
