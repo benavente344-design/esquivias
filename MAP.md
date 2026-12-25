@@ -62,6 +62,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Suelo y campos | `---------- ground texture` | Pinta el suelo del mapa | `D.land` |
 | Calles | `---------- roads`, `---------- road graph` | Asfalto y grafo para el tráfico | `D.roads` |
 | Aceras y señales | `---------- calzada:` | Marcas viales (`enCalz` evita pintar en otra calzada), bordillos, señales y mobiliario | Grafo de calles |
+| Calzada ceñida a fachadas y firme | `pinCalc`, `PINF`, `pinH`, `pinAt`, `firme()`, `asM`/`cobM` (acera pintada donde `al>hw`), `detPatch` 'pint' | Ancho por metro, asfalto y pintura gastada | `grid`, `roadStrip` (`o.pf`) |
 | Aceras y soleras | claves `ac` (baldosa) y `ah` (hormigón) de `data.json`, `wkLate`, `limpia()` (quita bordillos de los cruces) | La acera llega hasta la fachada; las genera `escalar_mapa.py` | `D.b`, `D.roads` |
 | Rotondas y accesos | `GLO`, `ISF` (isletas), `e.rm` (ramal), `enE`/`CZ`/`STO` (cebras y stops reales), `STR` (árboles de calle), `__cab` (cables) | Marcas y mobiliario según la foto aérea | `edges` |
 | Sentido único de las calles | `pasa`, `nextE`, `dirOw`, `contra`; `herramientas/sentidos_osm.py` | Tráfico, señales 7/8 y flechas según OpenStreetMap (4º campo de `roads`). `e.uno` = una sola fila; se corrige en `sentidos.json`, nunca a mano | `edges[].ow` |
