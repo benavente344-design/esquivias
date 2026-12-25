@@ -3,8 +3,8 @@ const fs=require('fs'),t=fs.readFileSync(process.argv[2]||(process.argv[2]||__di
 const cut=(a,b)=>{const i=t.indexOf(a),j=t.indexOf(b,i);if(i<0||j<0)throw a;return t.slice(i,j)};
 const src=cut('// matriz base de la persona','// aspecto aleatorio')+cut('const _t=[0,0]','function hDog(');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,angDiff=(a,b)=>{let d=(b-a)%6.283185;if(d>Math.PI)d-=6.283185;if(d<-Math.PI)d+=6.283185;return d};
-const HM={sk:true,rows:9,rowN:0,bt:new Float32Array(9*256),lodB:30,lodC:8,maxC:9,lod2:1e4,B:{},G:new Proxy({},{get:()=>({n:0,max:0})})};for(const b of '012')for(const l of 'cnf')HM.B['b'+b+l]={n:0,max:9,ar:[]};
-const f=new Function('HM','clamp','angDiff','nearRoad','hAt','P','emit','SMK','hDog','RNW','THREE','hLook',src+';return hAnim')(HM,clamp,angDiff,()=>true,()=>0,{x:999,z:999},()=>{},0,()=>{},0,{},0);
+const HM={sk:true,rows:9,rowN:0,own:[],owi:[],owt:new Uint8Array(99),bt:new Float32Array(9*256),lodB:30,lodC:8,maxC:9,lod2:1e4,B:{},G:new Proxy({},{get:()=>({n:0,max:0})})};for(const b of '012')for(const l of 'cnf')HM.B['b'+b+l]={n:0,max:9,ar:[]};
+const f=new Function('HM','clamp','angDiff','nearRoad','hAt','P','emit','SMK','hDog','RNW','THREE','hLook','pedMesh','domar',src+';return hAnim')(HM,clamp,angDiff,()=>true,()=>0,{x:999,z:999},()=>{},0,()=>{},0,{},0,0,()=>{});
 const L0={h:1,wk:1,lean:0,hz:.088,sw:.2,seed:3.3,gA:0,tk:1,bd:1,bw:1,hs:1,arm:1,po:0,pw:0,sp:0,fall:1,skC:[0,0,0],tc:[0,0,0],hip:[0,0,0],sk:[0,0,0],ua:[0,0,0],fa:[0,0,0],th:[0,0,0],sh:[0,0,0],shoe:[0,0,0],hc:[0,0,0],fx:[0,0,0,0,0,0,0,0],hst:0,me:true};
 const pt=(ro,b,x,y)=>{const e=HM.bt,o=ro+b*12;return[e[o]*x+e[o+1]*y+e[o+3],e[o+4]*x+e[o+5]*y+e[o+7],e[o+8]*x+e[o+9]*y+e[o+11]]};
 function sim(name,vf,af,T,lk,dc){const L=Object.assign({},L0,lk||{}),A={lx:0,lz:0,spd:0,ph:0,t:0,dog:null,ff:0,go:0,la:undefined,yr:0,ac:0,py:.9,F:null,sl:0,wg:0,gk:0,gy:.085,pp:0,wv:0,ub:0,hr_:0,sy:0,hy:0,rn:0,tk:0};let x=0,z=0,a=0;const dt=1/(+process.env.FPS||60),C=[[0,0,0,0,0],[0,0,0,0,0]];let mx=0,sl=[],kn=[9,-9],pyv=[9,-9],pen=9,jump=0,lp=null;
