@@ -7,4 +7,7 @@ window.__ms={say,habla,hisPreg,MISSIONS,misStart,failMission,get m(){return miss
 """
 c="window.__zau={ENG,JOBS,audioTick,initAudio,SND,K,RADIO,EBUF,EWP,HB:typeof HB=='undefined'?0:HB,crashClank,noiseHit,footstep,horn,thunder,dog,plates,WX,hr:h=>{hour=h},set ac(v){AC=v},get AC(){return AC},run:v=>{running=v}};"
 t=t.replace(a,b+'requestAnimationFrame(loop);'+c+'barra(100)').replace('function failMission(why){',"function failMission(why){window.__why=why+' estrellas '+wanted;")
+# pista de pruebas: con window.__pista={sf,cob,col} el mundo es una explanada llana (prueba coche)
+for x,y in (('function hAt(x,z){','return 0'),('insideB=(x,z)=>{','return false'),('function collide(o,r){','return __pista.col?__pista.col(o,r):0'),('function nearRoad(x,z,extra){','return __pista.sf!==0'),('function roadAim(c){','return 0'),('__isCob=(x,z)=>{','return !!__pista.cob'),('function rampH(x,z){','return 0')):
+    assert t.count(x)==1,x;t=t.replace(x,x+'if(window.__pista)'+y+';')
 open(d+'/index.html','w').write(t)
