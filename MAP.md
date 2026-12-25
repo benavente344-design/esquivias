@@ -63,6 +63,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Casas | `---------- buildings`, `function bldg`, `function roofLife` | Muros y tejados | `D.b` |
 | Tejados y estilo de cada casa | `RFC` (1 letra por índice de `D.b`, de la foto aérea), `roofPoly`, `estilo`, `TEJ` | Teja, plana o nave según la realidad | Orden de `D.b` |
 | Piel de las casas | `gabW` (hastiales), `LISU` (zona lisa del muro), `bocaT` (bocas de teja), `pielM`, `HTOP`, `TAP` (muros ocultos) | Fachadas de cerca; en `cPos` el azul 0 está reservado a las bocas de teja | `bldg`, `aoPatch` |
+| Piel de cada casa | `HK`/`pielDe` (zócalo*4+edad, viaja en la v de la textura y la lee `aoPatch`), `estilo`, `SD` en `winDo` | Zócalo, suciedad, cercos, persianas y cornisas distintos por casa; coches del desguace en `chat` | `bldg`, `wallQ`, `gabW` |
 | Patios y piscinas | `POOL`, `PIS`, `KIND.patio`, `__fm` | Se ocultan de lejos | `solares` |
 | Ventanas y balcones | `function winDet`, `function winDo`, `function winTick` | Detalle de fachadas, construido al acercarse | Casas |
 | Polígonos | `---------- poligonos industriales` | Naves y parcelas | `D.b` |
