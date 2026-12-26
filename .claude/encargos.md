@@ -6,7 +6,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 ## APK 17: como es de verdad
 - [x] 1 locales · [x] 2 callejero · [x] 3 coches y motos · [x] 4 muñeco y vecinos · [x] 5 fichas de edificios
 - [x] 6 Callejero aplicado, con relieve nuevo.
-- [ ] 7 Edificios: aplicar las diferencias de `herramientas/edificios.json`. Anclas: `RFC`, `estilo`, `TEJ`.
+- [x] 7 Edificios: aplicar las diferencias de `herramientas/edificios.json`. Anclas: `RFC`, `estilo`, `TEJ`.
 - [ ] 8 Tráfico y policía: solapes en (-500,-52), persecución creíble. Anclas: `npcStep`, `npcPa`, `polParte`.
 
 ## APK 18: coche
