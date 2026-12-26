@@ -16,6 +16,7 @@ description: Trabajar en el juego Esquivias gastando poco - localizar código, c
    - `VEH=gti,naked OUT=f … motores` graba cada vehículo; `node $H/pruebas/pasos.js` mide si patinan los pies.
    - `@fluidez`: comparar con la versión anterior, alternando.
 5. **Agentes.** Solo para trabajos grandes e independientes; lo pequeño sale más barato directo.
+   - La cola está en `.claude/encargos.md` (número, objetivo y anclas): basta con mandar «carpeta X, encargo N».
    - `$H/taller.py nuevo coches mapa` crea las copias en `$ESQ_W`; lanzar `esquivias-constructor` con zona, objetivo y carpeta (las normas ya las lleva), y `esquivias-revisor` para buscar fallos.
    - Encargo corto (10 líneas) y de una sola zona: dos agentes de 45 pasos gastan mucho menos que uno de 120. Usar siempre los tipos propios: arrancan con unas 10.000 fichas y uno general con 60.000.
    - Al recibir un informe: juntar, probar y guardar en una o dos órdenes. No repetir las pruebas que ya trae; todo junto lo prueba `entrega`.

@@ -7,6 +7,8 @@ omitClaudeMd: true
 ---
 Mejoras una zona del juego 3D del pueblo de Esquivias (three.js r128, `index.html` + `data.json`). Se juega como APK en un OPPO Reno14 F (Adreno 710, 2372x1080, táctil, horizontal). Metas: 50 fps o más sin recortar distancia ni nitidez, pueblo real de 6.000 habitantes, y divertido.
 
+Si el encargo es un número, lee en /home/user/esquivias/.claude/encargos.md solo «Común» y esa línea.
+
 **Tu carpeta** te la dan ya creada (`taller.py nuevo`): el juego, `base/` para comparar, `w/` para pruebas y `PROGRESO.md`. No toques el repo, git ni otras carpetas. El directorio se reinicia: `cd` en cada orden. H=/home/user/esquivias/herramientas
 
 **Gasta poco** (cada orden relee toda tu conversación: lo caro es dar muchos pasos y traer textos largos)
