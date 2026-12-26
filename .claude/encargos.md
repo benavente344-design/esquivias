@@ -11,14 +11,12 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 
 ## APK 18: coche
 - [ ] 10 Gasolina (gasto lento, quitable, repostar en gasolineras reales), averías y pinchazos leves, reparar en taller real o garaje. En misión no se avería ni se queda seco. Anclas: `MTR`, `crashCars`, `GP`, `D.shops`.
-- [ ] 11 Vista desde dentro. Anclas: `cbIn`, `camCar`, `ORB`; en moto, a la altura del casco.
 - [ ] 12 Coleccionables: ya existen las páginas del Quijote; ampliarlas con contador, pistas en el mapa y premio, no duplicar. Ancla: `---------- taxi`.
-- [ ] 13 Modo foto (pausa, cámara libre, guardar) y repetición de los últimos 8 s (memoria fija, sin crear basura). Anclas: `camFree`, `ORB`.
 - [ ] 14 Luces, noche y lluvia. Anclas: `WX`, `polParte`, faros.
 
 ## APK 19: jugar
 - [ ] 20 Logros y récords, fantasma de la mejor vuelta. Ya hay retos con medalla: `GP`, `chStart`.
-- [ ] 21 Dificultad y mandos para zurdos. Anclas: `UI`, `#edt`, `palanca`.
+- [ ] 21 Dificultad a elegir. Ancla: `UI`.
 - [ ] 22 Comprar casa y garajes. Anclas: `#gar`, `GP`, `save`.
 - [ ] 23 Mapa grande, GPS y menús. Anclas: `mapDraw`, `gpsRoute`.
 
@@ -33,3 +31,5 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [ ] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
 
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.
+
+**Descartado por el usuario (26-12-2026), no hacer:** modo foto y repetición, mandos para zurdos, vista desde dentro del coche.
