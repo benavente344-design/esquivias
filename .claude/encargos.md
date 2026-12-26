@@ -17,7 +17,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 20 (entra en la 17) Logros y récords, fantasma de la mejor vuelta. Ya hay retos con medalla: `GP`, `chStart`.
 - [x] 21 (entra en la 17) Dificultad a elegir. Ancla: `UI`.
 - [x] 22 (entra en la 17) Comprar casa y garajes. Anclas: `#gar`, `GP`, `save`.
-- [ ] 23 Mapa grande, GPS y menús. Anclas: `mapDraw`, `gpsRoute`.
+- [x] 23 Mapa grande, GPS y menús. Anclas: `mapDraw`, `gpsRoute`.
 
 ## APK 20: vehículos (uno cada vez)
 - [ ] 30 furgoneta · [ ] 31 tractor · [ ] 32 quad · [ ] 33 bici · [ ] 34 autobús. Anclas: `CB`, `CBART`, `cbGeo`, `cbLejos`, `carDyn`; quad y bici, `MOTO_DEF`.
