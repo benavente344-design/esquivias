@@ -11,7 +11,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 
 ## APK 18: coche
 - [ ] 10 Gasolina (gasto lento, quitable, repostar en gasolineras reales), averías y pinchazos leves, reparar en taller real o garaje. En misión no se avería ni se queda seco. Anclas: `MTR`, `crashCars`, `GP`, `D.shops`.
-- [ ] 14 Luces, noche y lluvia. Anclas: `WX`, `polParte`, faros.
+- [x] 14 (entra en la 17; falta medir tiempos con la máquina libre) Luces, noche y lluvia. Anclas: `WX`, `polParte`, faros.
 
 ## APK 19: jugar
 - [ ] 20 Logros y récords, fantasma de la mejor vuelta. Ya hay retos con medalla: `GP`, `chStart`.
