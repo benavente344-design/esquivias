@@ -18,7 +18,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 21 (entra en la 17) Dificultad a elegir. Ancla: `UI`.
 - [x] 22 (entra en la 17) Comprar casa y garajes. Anclas: `#gar`, `GP`, `save`.
 - [x] 23 Mapa grande, GPS y menús. Anclas: `mapDraw`, `gpsRoute`.
-- [ ] 24 Avisos del centro de la pantalla que se pisan: consejo de policía, «Estilo +50 €», «SALTO…» y «Hacer misión» sobre el cartel del local. Una cola, un sitio cada uno.
+- [x] 24 Avisos del centro de la pantalla que se pisan: consejo de policía, «Estilo +50 €», «SALTO…» y «Hacer misión» sobre el cartel del local. Una cola, un sitio cada uno.
 
 ## APK 20: vehículos (uno cada vez)
 - [x] 30 furgoneta · [x] 31 tractor · [x] 32 quad · [x] 33 bici · [ ] 34 autobús. Anclas: `CB`, `CBART`, `cbGeo`, `cbLejos`, `carDyn`; quad y bici, `MOTO_DEF`.
