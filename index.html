@@ -2062,7 +2062,7 @@ function pointIn(q,e,s,dir,off){
 function eCurva(e){if(e.crvf===null){let m=0;const p=e.pts,A=[];for(let i=2;i<p.length;i+=2)A.push(Math.atan2(p[i+1]-p[i-1],p[i]-p[i-2]));for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)m=Math.max(m,Math.abs(angDiff(A[i],A[j])));e.crvf=m>.34}return e.crvf}
 // sentidos reales: e.ow 1/-1 = sentido único a favor/en contra del trazado, 0 = doble. _dx marca por dónde no se puede salir
 const pasa=(e,d)=>!(e.ow*d<0);
-{const out=(e,d)=>nodes[d>0?e.b:e.a].adj.some(k=>pasa(k.e,k.dir)&&(k.e!==e||!e.ow)&&!(k.dir>0?k.e._d1:k.e._d2));for(let ch=1,n=0;ch&&n<60;n++){ch=0;for(const e of edges)for(const d of [1,-1]){const k=d>0?'_d1':'_d2';if(!e[k]&&pasa(e,d)&&!out(e,d)){e[k]=1;ch=1}}}}
+{const out=(e,d)=>nodes[d>0?e.b:e.a].adj.some(k=>pasa(k.e,k.dir)&&(k.e!==e||!e.ow)&&!(k.dir>0?k.e._d1:k.e._d2));for(let ch=1,n=0;ch&&n<60;n++){ch=0;for(const e of edges)for(const d of [1,-1]){const k=d>0?'_d1':'_d2';if(!e[k]&&pasa(e,d)&&(!out(e,d)||e.len<30&&nodes[d>0?e.b:e.a].adj.length<2)){e[k]=1;ch=1}}}}
 const nextE=(nd,prev)=>{const A=nodes[nd].adj,ok=A.filter(a=>a.e!==prev&&pasa(a.e,a.dir)),o=ok.filter(a=>!(a.dir>0?a.e._d1:a.e._d2));if(o.length)return pick(o);const u=A.find(a=>a.e===prev&&pasa(a.e,a.dir));return u||(ok.length?pick(ok):A.find(a=>a.e!==prev)||A[0])};
 for(const e of edges)e.uno=!!e.ow&&(e.w<9||e.w<10.5&&e.ni>=0&&!/^(Carretera|Paseo)/.test(D.names[e.ni]||''));// una sola fila por el centro (Juan de Austria es ancha en el juego, pero de un carril)
 const dirOw=(e,d)=>e.ow||(e._d1?-1:e._d2?1:d);
@@ -5115,7 +5115,7 @@ function pedTouch(p,dt){const x0=p.x,z0=p.z;for(let ci=0;ci<cars.length;ci++){if
 // pueblo de 6.000 vecinos: poco tráfico dentro, algo más en las carreteras de fuera, casi nada de madrugada y, de vez en cuando, una fila corta detrás de alguien lento
 const TRQ={t:50+Math.random()*40,n:0};window.__trq=TRQ;TRQ.f=(...a)=>trafQueue(...a);TRQ.c=(...a)=>hCands(...a);TRQ.v=(...a)=>pedInView(...a);
 const eOut=e=>{if(e.out===undefined){const m=pointOn(e,e.len/2,1,0),pm=POI['Plaza Mayor'];e.out=e.w>=10&&Math.hypot(m.x-pm.x,m.z-pm.z)>560*MK}return e.out};
-function trafPut(c,e,dir,s,v){const off=npcLane(e),pk=(e.pk&&e.pk[dir]||[]).find(q=>s>q[0]-6&&s<q[1]+2),ng=pk?Math.min(0,pk[2]-off):0,q=pointOn(e,s,dir,off+ng);c.e=e;c.dir=dir;c.s=s;c.off=off;c.x=q.x;c.z=q.z;c.a=Math.atan2(q.tz,q.tx);c.v=v;c.nx=c.pe=null;c.ng=ng;c.ov=null;c.block=c.ghost=c.hitT=c.wt=c.go=c.kT=c.kB=c.slT=c.est=0;c.ind=c.indT=0;c.steer=0;c.wl=null;golpeFix(c)}
+function trafPut(c,e,dir,s,v){const off=npcLane(e),pk=(e.pk&&e.pk[dir]||[]).find(q=>s>q[0]-6&&s<q[1]+2),ng=pk?Math.min(0,pk[2]-off):0,q=pointOn(e,s,dir,off+ng);c.e=e;c.dir=dir;c.s=s;c.off=off;c.x=q.x;c.z=q.z;c.a=Math.atan2(q.tz,q.tx);c.v=v;c.nx=c.pe=null;c.ng=ng;c.ov=null;c.tk=-1;c.cr=0;c.block=c.ghost=c.hitT=c.wt=c.go=c.kT=c.kB=c.slT=c.est=0;c.ind=c.indT=0;c.steer=0;c.wl=null;golpeFix(c)}
 function trafQueue(far,L){const rf=P.car||P,vis=(x,z)=>(x-rf.x)**2+(z-rf.z)**2<140*140&&pedInView(x,z),O=L.filter(q=>q.e.w>=10&&q.e.len>42&&!vis(q.x,q.z));if(!O.length||far.length<3)return false;const sp=pick2(O),e=sp.e,dir=dirOw(e,Math.random()<.5?1:-1),m=Math.min(far.length,((e.len-12)/9)|0,3+(Math.random()*4|0)),s0=clamp(dir>0?sp.s:e.len-sp.s,m*9+4,e.len-6);
   if(s0-m*9<2)return false;const S=[];for(let i=0;i<m;i++){const q=pointOn(e,s0-i*9,dir,npcLane(e));if(vis(q.x,q.z)||insideB(q.x,q.z)||cars.some(o=>(o.x-q.x)**2+(o.z-q.z)**2<100))return false;S.push(s0-i*9)}
   S.forEach((s,i)=>{const c=far.pop();trafPut(c,e,dir,s,3.5);if(!i)c.slT=22+Math.random()*22});TRQ.n++;return true}
@@ -5151,7 +5151,7 @@ const calmT=()=>(5+wanted*2)*DF.cal,jb=n=>DF.din===1?n:Math.round(n*DF.din);
 let wanted=0,calm=0,bust=0,crimeCd=0,mission=null,msgs=[],inStart=null,time=0,shake=0,camMode=0,hour=11;
 // todos los coches (y las motos y los aparcados) nacen con los mismos campos y en el mismo orden, y lo mismo las personas: con formas distintas el motor de JavaScript reserva memoria cada vez que lee un número.
 // Un campo numérico nuevo se añade aquí con NaN (se comporta como si no existiera en ||0, > y <); si el código lo compara con undefined, con undefined
-function Coche(){this.bT=this.bus=this.bT=this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.pas=this.bq=null;this.bqT=this.lej=this.esq=this.esg=NaN;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.est=this.esS=this.esO=this.esT=this.esD=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.cbT=this.abT=this.abF=this.dl=this.dA=this.b=this.vh=this.tkG=this.avK=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.fS=this.fO=this.fT=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.dD=this.dT=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.rg=this.drA=this.kb=this.kr=this.eg=this.an=this.gl=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
+function Coche(){this.bT=this.bus=this.bT=this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.pas=this.bq=null;this.tk=-1;this.cr=0;this.bqT=this.lej=this.esq=this.esg=NaN;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.est=this.esS=this.esO=this.esT=this.esD=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.cbT=this.abT=this.abF=this.dl=this.dA=this.b=this.vh=this.tkG=this.avK=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.fS=this.fO=this.fT=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.dD=this.dT=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.rg=this.drA=this.kb=this.kr=this.eg=this.an=this.gl=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
  this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=this.stuck=this.rev=this.spin=this.air=this.vy=this.sus=this.sv=this.ng=0}
 // el motor da por fijo todo campo que nunca ha cambiado y tira la función ya compilada la primera vez que uno cambia: se tocan todos una vez al cargar
 function domar(o){for(const k in o){const v=o[k];if(typeof v==='number'){o[k]=.5;o[k]=1.5}else if(v===undefined){o[k]=1;o[k]=null}else{o[k]={};o[k]=null}}}
@@ -6351,7 +6351,7 @@ function npcBz(ei,di,oi,eo,dO,oo,hi,ho,u){
   R.x=v*v*P0.x+2*u*v*mx+u*u*P2.x;R.z=v*v*P0.z+2*u*v*mz+u*u*P2.z;R.tx=tx/l;R.tz=tz/l;return R}
 function npcPa(c,d){const e=c.e,s=c.s+d;return s>e.len&&c.nx?pointIn(PTQ[1],c.nx.e,s-e.len,c.nx.dir,npcLane(c.nx.e)):pointIn(PTQ[1],e,s,c.dir,c.off)}
 function npcPt(c){const e=c.e,rem=e.len-c.s;
-  const h5=c.bus?7:5;if(c.nx){const hi=Math.min(h5,e.len*.4),ho=Math.min(h5,c.nx.e.len*.4);if(rem<hi)return npcBz(e,c.dir,c.off,c.nx.e,c.nx.dir,npcLane(c.nx.e),hi,ho,(hi-rem)/(hi+ho))}
+  const h5=c.bus?5.5:5;if(c.nx){const hi=Math.min(h5,e.len*.4),ho=Math.min(h5,c.nx.e.len*.4);if(rem<hi)return npcBz(e,c.dir,c.off,c.nx.e,c.nx.dir,npcLane(c.nx.e),hi,ho,(hi-rem)/(hi+ho))}
   if(c.pe){const pe=c.pe,hi=Math.min(h5,pe.e.len*.4),ho=Math.min(h5,e.len*.4);if(c.s<ho)return npcBz(pe.e,pe.dir,pe.off,e,c.dir,c.off,hi,ho,(hi+c.s)/(hi+ho))}
   return pointIn(PTQ[4],e,c.s,c.dir,c.off)}
 // ¿viene alguien de frente en los próximos metros? Para adelantar a un coche parado
@@ -6363,6 +6363,24 @@ function estPide(c){for(const o of cars)if(o.est&&o!==c&&o.e===c.e)return;const 
 function estTick(c,dt,v0){const r=c.esS-c.s;if(c.est===1){if(c.v<.12&&r<1.4)c.est=2;return r>30?v0:r<.3?0:Math.min(v0,Math.sqrt(3.4*r)+.25)}
   if((c.esT-=dt)>0)return 0;const ca=Math.cos(c.a),sa=Math.sin(c.a);for(let i=0;i<cars.length;i++){const o=cars[i];if(o===c||!(Math.abs(o.vx)+Math.abs(o.vz)>1))continue;const dx=o.x-c.x,dz=o.z-c.z,f=dx*ca+dz*sa;if(f<5&&f>-24&&Math.abs(dz*ca-dx*sa)<4){c.esT=.6;return 0}}
   c.est=0;return v0}
+// ---------- turnos en los cruces: quien entra lleva el turno (c.tk) hasta salir; los cruces pegados (tramo de menos de 14 m) son uno solo y dentro nadie se para
+let CRJ=null;
+function crjInit(){CRJ=nodes.map((n,i)=>i);const J=i=>nodes[i].adj.length>2,L=edges.filter(e=>e.len<14&&e.a!==e.b&&J(e.a)&&J(e.b)).sort((a,b)=>a.len-b.len);for(const e of edges){e.ci=false;e.l1=e.l2=0}
+  for(const e of L){const a=CRJ[e.a],b=CRJ[e.b];if(a!==b){const G=nodes.filter((n,i)=>CRJ[i]===a||CRJ[i]===b);if(G.some(p=>G.some(q=>(p.x-q.x)**2+(p.z-q.z)**2>324)))continue;for(let i=0;i<CRJ.length;i++)if(CRJ[i]===b)CRJ[i]=a}e.ci=true}}
+// a cuántos metros del cruce se espera: donde el coche parado no pisa el carril de ninguna otra calle (en las horquillas, más atrás)
+function crjLinea(e,dir){const k=dir>0?'l1':'l2';if(e[k])return e[k];const A=nodes[dir>0?e.b:e.a].adj,o=npcLane(e),V=[];for(const a of A){if(a.e===e)continue;const w=npcLane(a.e);for(let s=2;s<Math.min(18,a.e.len);s++)for(const z of [w,-w]){const q=pointOn(a.e,s,a.dir,z);V.push(q.x,q.z)}}
+  let l=5.7;for(let d=5.7;d<Math.min(13,e.len-4);d+=.5){let ok=true;for(let u=-1.9;u<2&&ok;u+=.95){const q=pointOn(e,e.len-d+u,dir,o);for(let i=0;i<V.length;i+=2)if((V[i]-q.x)**2+(V[i+1]-q.z)**2<3.2){ok=false;break}}if(ok){l=d;break}}return e[k]=l}
+const crjDcha=(a,b)=>a.tn>.5&&a.tn<2.2&&a.nx.e!==b.nx.e&&a.e.w>=7&&a.nx.e.w>=7;
+// 0 libre, 1 ocupado, 2 ocupado por alguien parado
+function crjOcupa(c,id){const N=nodes[c.nd],ca=Math.cos(c.a),sa=Math.sin(c.a),X=c.nx;let m=0;
+  for(let i=0;i<cars.length;i++){if(carFar(i,N.x,N.z,1100))continue;const o=cars[i];if(o===c||o.ghost>0||o.est===2)continue;
+    if(o.type==='npc'){if(!o.nx||o.e===c.e&&o.dir===c.dir)continue;if(X&&o.e===X.e&&o.dir===X.dir&&o.s<6.5+eL(o)&&o.v<.6)return 2;
+      const en=o.tk===id;if(!en&&!(o.wt>c.wt+.5&&CRJ[o.nd]===id)||o.pe&&o.pe.e===c.e&&o.pe.dir===c.dir)continue;
+      if(o.nd===c.nd&&X&&(Math.abs(c.tn)<.5&&Math.abs(o.tn)<.5&&Math.cos(o.a-c.a)<-.7||crjDcha(c,o)||crjDcha(o,c)))continue;
+      if(o.v>.4||!en)return 1;m=2;continue}
+    const dx=o.x-N.x,dz=o.z-N.z,d2=dx*dx+dz*dz,v=Math.hypot(o.vx,o.vz),w=dx*o.vx+dz*o.vz;
+    if(d2<42?v>.5&&!(w>0&&d2>9)||o===P.car&&d2<16:o===P.car&&v>3&&w<0&&Math.sqrt(d2)/v<2.8)return 1}
+  return m}
 function npcStep(c,dt){
   if(!c.nx)npcNext(c);if(c.id===undefined){c.id=++npcId;c.hw=1+Math.random()*.7;c.am=1.4+Math.random()*.8;c.wt=0;c.go=0}
   if(c.kT>0){npcKnock(c,dt);return}c.kB=Math.max(0,(c.kB||0)-dt);
@@ -6375,14 +6393,14 @@ function npcStep(c,dt){
   let g=1e9,vl=0,byP=false,gJ=1e9,ngW=0,ovO=false,ovW=0;if(c.ng===undefined)c.ng=0;
   if(c.ghost>0)c.ghost-=dt;else{
     const cx0=c.x,cz0=c.z;for(let ci=0;ci<cars.length;ci++){if(ci<CSN&&(CSX[ci]-cx0)*(CSX[ci]-cx0)+(CSZ[ci]-cz0)*(CSZ[ci]-cz0)>1100)continue;const o=cars[ci];if(o===c)continue;const dx=o.x-c.x,dz=o.z-c.z;if(dx*dx+dz*dz>900)continue;const f=dx*ca+dz*sa,st0=(o.type!=='npc'||o.est===2)&&!(o.kT>0)&&Math.abs(o.vx)+Math.abs(o.vz)<.5;
-      const eO=eB+eL(o);if(st0&&f>-6-eO&&f<17+eO&&(o===c.ov||o.est===2||f>0&&(o===P.car?c.block>1.8:c.v<5.5))){const q=pointIn(PTQ[0],c.e,c.s+f,c.dir,c.off),L=(o.z-q.z)*q.tx-(o.x-q.x)*q.tz,w=L-hW(o)-hW(c)-.45;if(o.est===2&&L>1&&w>-.95){if(w<0)ngW=Math.min(ngW,w);continue}if(L>-1.2&&L<hW(o)+hW(c)+.45&&c.off+w>1.1-c.e.w/2&&(o===c.ov||rem>f+11&&!npcOnc(c,ca,sa,32))){c.ov=o;ovO=true;ovW=Math.min(ovW,w);continue}}
+      const eO=eB+eL(o);if(st0&&f>-6-eO&&f<17+eO&&(o===c.ov||o.est===2||f>0&&(o===P.car?c.block>1.8:c.v<5.5))){const q=pointIn(PTQ[0],c.e,c.s+f,c.dir,c.off),L=(o.z-q.z)*q.tx-(o.x-q.x)*q.tz,w=L-hW(o)-hW(c)-.45;if(o.est===2&&L>1&&w>-.95){if(w<0)ngW=Math.min(ngW,w);continue}if(L>-1.2&&L<hW(o)+hW(c)+.45&&c.off+w>1.1-c.e.w/2&&(o===c.ov||rem>f+(c.cr>0?3:11)&&!npcOnc(c,ca,sa,32))){c.ov=o;ovO=true;ovW=Math.min(ovW,w);continue}}
       if(f<=.5||f-4.4-eO>=g)continue;
-      const lt=Math.abs(dz*ca-dx*sa-c.ng),opp=Math.cos(o.a-c.a)<-.55;// el que viene de frente por su carril no frena a nadie
+      const lt=Math.abs(dz*ca-dx*sa-(o.type==='npc'&&o.e===c.e&&o.dir===c.dir?0:c.ng)),opp=Math.cos(o.a-c.a)<-.55;// el que viene de frente por su carril no frena a nadie
       if(o.type==='npc'&&opp&&(o.e===c.e&&o.dir!==c.dir||lt>.7))continue;
       if(lt<(o===P.car?1.7:1.35)+(eO?.35:0)){
         // dos coches que se cierran el paso (o que se quedaron uno encima de otro) se esperaban para siempre: pasa el más antiguo y el otro aguarda
         if(o.type==='npc'&&f<7.5+eO){const d2=dx*dx+dz*dz;if(o===c.pas){if(d2<50+15*eO)continue;c.pas=null}else if(c.block>1.5&&o.pas!==c){const oa=Math.cos(o.a),ob=Math.sin(o.a),mu=-(dx*oa+dz*ob)>.5&&Math.abs(dz*oa-dx*ob)<2;if(mu&&c.id<o.id||d2<12&&c.block>4){c.pas=o;continue}}}
-        g=f-4.4-eO-(st0?3.2:0);vl=Math.max(0,o.vx*ca+o.vz*sa);byP=o===P.car}}
+        if(st0&&c.block>1.5)c.cr=5;g=f-4.4-eO-(st0&&!(c.cr>0)?3.2:0);if(st0&&c.cr>0)v0=Math.min(v0,2);vl=Math.max(0,o.vx*ca+o.vz*sa);byP=o===P.car}}
     if(c.est){v0=estTick(c,dt,v0);if(c.est)ngW=c.esO}
     if(ovO){ngW=ovW;v0=Math.min(v0,c.ng-ovW>.45?2.4:5)}else c.ov=null;
     // peatones: si cruzan, frena; si estan quietos o andan por el borde, los rodea abriendose un poco
@@ -6395,14 +6413,10 @@ function npcStep(c,dt){
       else if((wanted>0||c.hrn>0)&&rem>14&&pc){const o=pc&&(c.hrn>0||Math.hypot(pc.vx,pc.vz)>9)?pc:null;if(o){const dx=o.x-c.x,dz=o.z-c.z,f=dx*ca+dz*sa;if(f<-4&&f>-34&&Math.abs(dz*ca-dx*sa)<5&&(c.hrn>0||o.vx*ca+o.vz*sa>v+3)){ngW=Math.min(1.1,R);v0=Math.min(v0,6)}}}}
     if(!P.car){const dx=P.x-c.x,dz=P.z-c.z,f=dx*ca+dz*sa;const l=dz*ca-dx*sa;if(f>0&&f<16+eB&&f-3-eB<g&&Math.abs(l)<((P.sp||0)>.3&&Math.sin(P.a-c.a)*l<0?c.zb?4.2:2.8:1.6)){g=f-3-eB;vl=0;byP=true}}
     // cruce: espera en la linea si alguien esta dentro, si otro llega antes o si viene el jugador lanzado
-    c.go=Math.max(0,c.go-dt);
-    if(c.jn&&rem<16&&rem>5&&c.go<=0){const N=nodes[c.nd];let must=false;
-      for(let ci=0;ci<cars.length;ci++){if(carFar(ci,N.x,N.z,520))continue;const o=cars[ci];if(o===c||o.ghost>0)continue;const dx=o.x-N.x,dz=o.z-N.z,d2=dx*dx+dz*dz;if(d2>400)continue;
-        if(d2<42+12*eL(o)){if(o.type==='npc'&&(o.e===c.e&&o.dir===c.dir||o.pe&&o.pe.e===c.e&&o.pe.dir===c.dir))continue;if(dx*o.vx+dz*o.vz>0&&d2>9)continue;must=true;break}
-        if(o.type==='npc'){if(o.nd===c.nd&&o.e!==c.e){const ro=o.e.len-o.s;if(ro<14&&(ro<rem-.3||Math.abs(ro-rem)<=.3&&o.id<c.id)){
-            const op=-(o.vx*ca+o.vz*sa)>.7*Math.max(.1,Math.hypot(o.vx,o.vz));if(op&&at<.5&&Math.abs(o.tn||0)<.5)continue;must=true;break}}}
-        else if(o===P.car){const ov=Math.hypot(o.vx,o.vz);if(ov>3&&-(dx*o.vx+dz*o.vz)>0&&Math.sqrt(d2)/ov<2.8){must=true;break}}}
-      if(must){gJ=rem-5.7;c.wt+=v<.5?dt:0;if(c.wt>6){c.go=2.5;c.wt=0}}else c.wt=0}}
+    c.go=Math.max(0,c.go-dt);if(c.cr>0)c.cr-=dt;
+    if(!CRJ)crjInit();const iC=c.jn?CRJ[c.nd]:-1;if(c.tk>=0&&c.tk!==iC&&!c.e.ci&&c.s>crjLinea(c.e,-c.dir)-1.5)c.tk=-1;
+    if(iC>=0&&c.tk!==iC){const l=crjLinea(c.e,c.dir);if(c.e.ci||rem<l-1.2){c.tk=iC;c.wt=0}
+      else if(rem<l+1+Math.max(6,v*v/5)){const q=crjOcupa(c,iC);if(q&&c.go<=0){gJ=rem-l;c.wt+=v<.5?dt:0;if(c.wt>(q>1?5:12)){c.go=2.5;c.wt=0}}else{c.tk=iC;c.wt=0}}else c.wt=0}}
   // aceleracion IDM
   const a=c.am,T=c.hw,s0=2.2,ib=2*Math.sqrt(a*2.6),r=Math.min(2,v/Math.max(v0,.1));
   let acc=Math.max(-3.4,a*(1-r*r*r*r));// levantar el pie no es clavar el freno
@@ -6423,7 +6437,7 @@ function npcStep(c,dt){
   {const L=c.e.pk&&c.e.pk[c.dir];if(L)for(let i=0;i<L.length;i++){const q=L[i];if(c.s>q[0]-11&&c.s<q[1]+3){ngW=Math.min(ngW,q[2]-c.off);break}}const l=!c.est&&c.e.pk&&c.e.pk[-c.dir];if(l&&!ovO)for(let i=0;i<l.length;i++){const q=l[i],s=c.e.len-c.s;if(s>q[0]-3&&s<q[1]+11){ngW=Math.max(ngW,-q[2]-c.off);break}}}
   // mira el bordillo 3,5 m por delante, un lado cada vez, y se abre medio metro si va a pisar una acera o si gira cerrado a la derecha
   if(!c.moto&&!ovO){const n=c.fS=((c.fS||0)+1)%6,z=n<3?1:-1;let l=0,q=n%3?null:npcPa(c,3.5);if(q&&(l=c.ng+z*1.15,pinAt(q.x-q.tz*l,q.z+q.tx*l,-.05))){c.fO=-z*.5;c.fT=1.1}else if(rem<6&&c.tn>1.1&&c.tn<2.4){c.fO=-.7;c.fT=1.4}if(c.fT>0&&(c.fT-=dt,c.fO>0||!npcOnc(c,ca,sa,24)))ngW=c.fO<0?Math.min(ngW,c.fO):Math.max(ngW,c.fO)}
-  if(eB&&c.bus&&!ovO&&!c.est&&!(c.dgT>0)){if(at>.45&&rem<15)ngW=c.tn>0?-1:0;else if(c.s<11&&c.bT)ngW=c.bT>0?-.9:-1}// se abre antes de girar
+  if(eB&&c.bus&&!ovO&&!c.est&&!(c.dgT>0)){if(at>.45&&rem<15)ngW=c.tn>0?-1.6:0;else if(c.s<11&&c.bT)ngW=c.bT>0?-.5:-.8}// se abre antes de girar
   if(c.bus)ngW=Math.min(ngW,c.e.w/2-1.4-c.off);
   const gm=(.12+(ovO?.62:.42)*c.v)*dt;c.ng+=c.dgT>0?(ngW-c.ng)*Math.min(1,dt*5):clamp((ngW-c.ng)*Math.min(1,dt*(ovO?7:ngW?2.6:1.4)),-gm,gm);if(ovO&&c.ng>ovW+.3&&!c.ind)c.ind=-1;
   // el morro sigue el carril y el eje trasero va detrás, como en un coche de verdad: ni gira sobre sí mismo ni da saltos de rumbo en las esquinas
@@ -6691,7 +6705,7 @@ function missionTick(dt){
   }
 }
 // el coche del jugador nunca se pierde: averiado o abandonado lejos, la grúa lo devuelve reparado
-function gtiHome(c,at){let b=null,bd=1e9;for(const e of longEdges){const m=pointOn(e,e.len/2,1,0),d0=Math.hypot(m.x-at.x,m.z-at.z);if(d0>bd+e.len)continue;for(let s=4;s<e.len-4;s+=4){const q=pointOn(e,s,1,e.w/2-1.1),d=(q.x-at.x)**2+(q.z-at.z)**2;if(d<16||Math.sqrt(d)>=bd||insideB(q.x,q.z)||wallNear(q.x,q.z,1.3)||pkNear(q.x,q.z,5.4)||eL(c)&&busMal(e,s)||cars.some(o=>o!==c&&(o.x-q.x)**2+(o.z-q.z)**2<30+15*eL(c)))continue;bd=Math.sqrt(d);b=q}}
+function gtiHome(c,at){let b=null,bd=1e9;for(const e of longEdges){const m=pointOn(e,e.len/2,1,0),d0=Math.hypot(m.x-at.x,m.z-at.z);if(d0>bd+e.len)continue;for(let h=e.len/2,s=Math.min(14,h),m=Math.max(e.len-14,h);s<=m;s+=4){/* lejos de los cruces, como al empezar */const q=pointOn(e,s,1,e.w/2-1.1),d=(q.x-at.x)**2+(q.z-at.z)**2;if(d<16||Math.sqrt(d)>=bd||insideB(q.x,q.z)||wallNear(q.x,q.z,1.3)||pkNear(q.x,q.z,5.4)||eL(c)&&busMal(e,s)||cars.some(o=>o!==c&&(o.x-q.x)**2+(o.z-q.z)**2<30+15*eL(c)))continue;bd=Math.sqrt(d);b=q}}
   if(b)Object.assign(c,{x:b.x,z:b.z,a:Math.atan2(b.tz,b.tx),vx:0,vz:0,dmg:0,drift:0,ok:null,gl:undefined})}
 // con el jugador delante no aparece ni desaparece de golpe: avisa, y si a los 12 s de llegar sigue mirando se funde a negro un momento
 let gtiT=0;function gtiTick(dt){const c=cars.find(c=>c.gti);if(!c||c===P.car||c.type!=='free'){gtiT=0;return}const d=Math.hypot(c.x-P.x,c.z-P.z),av=c.dmg>=100;if(!(av||d>450)){gtiT=0;return}
@@ -7802,6 +7816,8 @@ function update(dt,dw=dt){
     if((a.air||0)>1.1||(b.air||0)>1.1||!satCars(a,b,dt))continue;const nx=CT.nx,nz=CT.nz,ov=CT.ov;
     if((!am||!bm)&&(a===P.car||b===P.car)){const n=am?b:a,pc=P.car;if(n.softT>time)continue;if(Math.hypot(pc.vx,pc.vz)<3){n.jam=(time-(n.jamT||0)>1?0:n.jam||0)+dt;n.jamT=time;if(n.jam>1.2){n.softT=time+3;n.ghost=3;n.hitT=0;n.jam=0;continue}}}// atasco: el otro coche cede el paso
     if(a===P.car)nPeg(a,-1);else if(b===P.car)nPeg(b,1);
+    if(!am||!bm){const n=am?b:a,u=am?a:b;if(u.type==='free'&&u!==P.car&&Math.abs(u.vx)+Math.abs(u.vz)<.6){// el tráfico que roza a un aparcado lo aparta de lado, no se lo lleva por delante hasta el cruce
+      const c=Math.cos(n.a),s=Math.sin(n.a),l=(s*nx-c*nz)*(am?-ov:ov),x=u.x,z=u.z;u.x+=s*l;u.z-=c*l;if(insideB(u.x,u.z)){u.x=x;u.z=z}u.vx=u.vz=0;continue}}
     const wm=am&&bm?phy(b).m/(phy(a).m+phy(b).m):am,wa=wm,wb=1-wm;
     const ax=a.x,az=a.z,bx=b.x,bz=b.z;a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb;
     if(a.type==='free'&&a!==P.car&&insideB(a.x,a.z)){a.x=ax;a.z=az}if(b.type==='free'&&b!==P.car&&insideB(b.x,b.z)){b.x=bx;b.z=bz}// el empujón no mete en una casa al que está arrimado a la pared
