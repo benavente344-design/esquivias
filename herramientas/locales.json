@@ -1,5 +1,5 @@
 {
- "nota": "Contraste de los locales del juego con la guía comercial municipal, CartoCiudad, OpenStreetMap y directorios (dic. 2026). Solo entran en el mapa los confirmados.",
+ "nota": "Contraste de los locales del juego con la guía comercial municipal, CartoCiudad, OpenStreetMap y directorios (dic. 2026). Solo entran en el mapa los confirmados. Repasado con Google Maps en dic. 2026: no salir en Google no se toma como prueba de cierre.",
  "locales": [
   {
    "nombre": "Hayana Garden Pet",
@@ -46,9 +46,13 @@
   {
    "nombre": "Stulz",
    "decision": "se mueve",
-   "direccion": "Calle Overa 20",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada; estaba a 192 m"
+   "direccion": "Camino de Azaña, s/n",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 235 m de donde estaba",
+   "antes": [
+    -423.1,
+    443.9
+   ]
   },
   {
    "nombre": "Bandas Toledo S.l.",
@@ -87,10 +91,14 @@
   },
   {
    "nombre": "Talleres Yepes",
-   "decision": "se queda",
-   "direccion": "Carretera de Serranillos s/n",
-   "fuente": "https://empresite.eleconomista.es/localidad/ESQUIVIAS-TOLEDO/",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "CM-4010, km 6 (CP de Yeles)",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 38 m de donde estaba",
+   "antes": [
+    -699.9,
+    -1121.7
+   ]
   },
   {
    "nombre": "Talleres V12",
@@ -100,11 +108,11 @@
    "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
   },
   {
-   "nombre": "Locoex Ascoel S.a.l.",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "nombre": "Ascoel Locoex",
+   "decision": "se añade",
+   "direccion": "Polígono, Sector 9, 5",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "Muelles Toledo",
@@ -172,24 +180,36 @@
   },
   {
    "nombre": "Armarios Trialux 2000 S.l.",
-   "decision": "se queda",
-   "direccion": "Camino de Toledo 1",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Cataluña, 21",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 334 m de donde estaba",
+   "antes": [
+    -675.2,
+    653.3
+   ]
   },
   {
    "nombre": "DOS x DOS",
-   "decision": "se queda",
-   "direccion": "Calle Islas Baleares 20",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "mismo polígono",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 25 m de donde estaba",
+   "antes": [
+    -775,
+    262
+   ]
   },
   {
    "nombre": "Floorquimia",
-   "decision": "se queda",
-   "direccion": "Camino de Toledo 1",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Cataluña, 25",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 344 m de donde estaba",
+   "antes": [
+    -675.2,
+    653.3
+   ]
   },
   {
    "nombre": "Redama Soluciones Energéticas",
@@ -223,15 +243,15 @@
    "nombre": "Aceites El Amigo",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "De otro municipio o sin dirección en Esquivias"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ctra. Illescas-Esquivias km 7, CP de Yeles"
   },
   {
    "nombre": "Campa Automoción",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "decision": "se añade",
+   "direccion": "Paseo de los Cosillos",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "Cobra Safes",
@@ -271,9 +291,9 @@
   {
    "nombre": "De Marpisan Alimentación Animal",
    "decision": "fuera",
-   "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Duplicado de otro local ya confirmado"
+   "direccion": "Calle Pedro Chicote, 1",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google: cerrado permanentemente"
   },
   {
    "nombre": "Stoianov Electric",
@@ -285,9 +305,13 @@
   {
    "nombre": "Cafetería La Fuente",
    "decision": "se mueve",
-   "direccion": "Plaza Mayor 5",
-   "fuente": "https://www.esquivias.es/lugares/donde-comer/cafeteria-la-fuente",
-   "motivo": "Dirección confirmada; estaba a 38 m"
+   "direccion": "Plaza Mayor, 5",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 47 m de donde estaba",
+   "antes": [
+    250,
+    -19
+   ]
   },
   {
    "nombre": "Academia EnseñArte",
@@ -307,8 +331,8 @@
    "nombre": "Talleres Chiri",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Sin ficha propia; Google devuelve Auto Talleres Esquivias"
   },
   {
    "nombre": "Esquivias Doner Kebab",
@@ -319,10 +343,14 @@
   },
   {
    "nombre": "Centro de Estética Esther Díaz",
-   "decision": "se queda",
-   "direccion": "Plaza de Don Quijote 2",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Carrascal, 5",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 393 m de donde estaba",
+   "antes": [
+    -50.8,
+    -161.1
+   ]
   },
   {
    "nombre": "Aceites Hermida",
@@ -340,10 +368,14 @@
   },
   {
    "nombre": "Embasur Embalajes De Madera S.l.u.",
-   "decision": "se queda",
-   "direccion": "Avenida de Castilla-La Mancha 11",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Polígono, según ficha",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 43 m de donde estaba",
+   "antes": [
+    442.5,
+    747.8
+   ]
   },
   {
    "nombre": "Terrazos San Sebastián",
@@ -374,18 +406,18 @@
    "motivo": "Duplicado de otro local ya confirmado"
   },
   {
-   "nombre": "Alucohi Fernando Martín Fernández",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "nombre": "Alucohi",
+   "decision": "se añade",
+   "direccion": "Polígono, 12P",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "Trucks & Bus Esquivias 2016 S.L.",
-   "decision": "se mueve",
+   "decision": "se queda",
    "direccion": "Camino de Madrid 40",
    "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada; estaba a 1370 m"
+   "motivo": "Guía municipal: Camino de Madrid, 40. Google: polígono 8, parcela 85 (204,512), sin edificio en el mapa: sin decidir"
   },
   {
    "nombre": "Clínica Podológica",
@@ -431,10 +463,14 @@
   },
   {
    "nombre": "Sandra PM Fotografía",
-   "decision": "se queda",
-   "direccion": "Calle Juan de Austria 9",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Plaza Mayor, 6",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 166 m de donde estaba",
+   "antes": [
+    103.5,
+    -63.5
+   ]
   },
   {
    "nombre": "Supermercados Sánchez García",
@@ -490,7 +526,7 @@
    "decision": "se queda",
    "direccion": "Calle Juan de Austria 2",
    "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "motivo": "Google la da por cerrada permanentemente; se queda porque la usa una misión"
   },
   {
    "nombre": "MAPFRE",
@@ -522,10 +558,14 @@
   },
   {
    "nombre": "El Despacho de Inma",
-   "decision": "se queda",
-   "direccion": "Calle Cura Pero Pérez 2",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "mismo edificio",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 14 m de donde estaba",
+   "antes": [
+    156.8,
+    -62.5
+   ]
   },
   {
    "nombre": "Materiales Fernando Martín",
@@ -560,7 +600,7 @@
    "decision": "se queda",
    "direccion": "Plaza de España 4",
    "fuente": "https://www.tripadvisor.es/Restaurants-g1078702-Esquivias_Province_of_Toledo_Castile_La_Mancha.html",
-   "motivo": "Dirección confirmada"
+   "motivo": "Sin ficha en Google; lo usa una misión"
   },
   {
    "nombre": "Soliss Seguros",
@@ -570,11 +610,11 @@
    "motivo": "Dirección confirmada"
   },
   {
-   "nombre": "Club de Boxeo Daniel Fadina",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "nombre": "Escuela de Boxeo Daniel Fadina",
+   "decision": "se añade",
+   "direccion": "Paseo de los Álamos, 6",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "(profesional autónomo)",
@@ -599,10 +639,14 @@
   },
   {
    "nombre": "Unicaja Banco",
-   "decision": "se queda",
-   "direccion": "Calle Cura Pero Pérez 1",
-   "fuente": "https://www.cylex.es/esquivias/",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "mismo tramo",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 12 m de donde estaba",
+   "antes": [
+    131,
+    -62
+   ]
   },
   {
    "nombre": "Casino Rock Bar",
@@ -753,17 +797,21 @@
   },
   {
    "nombre": "M R Estilistas",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "decision": "se añade",
+   "direccion": "Calle Doctor Pedro Recio, 13",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "Tris Tras",
-   "decision": "se queda",
-   "direccion": "Calle Luisa Biaggi 16",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Luisa Biaggi, 12",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 110 m de donde estaba",
+   "antes": [
+    100.2,
+    260.8
+   ]
   },
   {
    "nombre": "Clínica Dental Esquivias",
@@ -776,15 +824,19 @@
    "nombre": "Aceitunas Simón",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Es de Vicolozano (Ávila)"
   },
   {
    "nombre": "Farmacia Fátima Nebot",
-   "decision": "se queda",
-   "direccion": "Plaza de Don Quijote 5",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Plaza Don Quijote, 6",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 20 m de donde estaba",
+   "antes": [
+    -24.7,
+    -151.8
+   ]
   },
   {
    "nombre": "Reformas Y Construcciones Jnr",
@@ -825,8 +877,8 @@
    "nombre": "El Patio Lounge",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Es de Yeles (C. Don Quijote, 1)"
   },
   {
    "nombre": "Gaper",
@@ -923,8 +975,8 @@
    "nombre": "Complejo Hh",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google: cerrado temporalmente (P. Galatea, 27)"
   },
   {
    "nombre": "Peluquería Líos De Liar",
@@ -970,10 +1022,14 @@
   },
   {
    "nombre": "Recambios Luma",
-   "decision": "se queda",
-   "direccion": "Paseo de la Galatea 16",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Paseo de la Galatea, 32",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 226 m de donde estaba",
+   "antes": [
+    -77.7,
+    -328.9
+   ]
   },
   {
    "nombre": "Weberp",
@@ -1020,24 +1076,28 @@
   },
   {
    "nombre": "Tienda-Cooperativa El Quijote",
-   "decision": "se queda",
-   "direccion": "Calle Rinconete y Cortadillo 8",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Rinconete y Cortadillo, 8",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 73 m de donde estaba",
+   "antes": [
+    -282.7,
+    -425.6
+   ]
   },
   {
    "nombre": "Bar Asador Genesis",
-   "decision": "se queda",
-   "direccion": "Paseo de la Galatea 40",
-   "fuente": "https://www.paginasamarillas.es/f/esquivias/bar-asador-genesis_230621898_000000001.html",
-   "motivo": "Dirección confirmada"
+   "decision": "fuera",
+   "direccion": "Paseo de la Galatea, 40",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google: cerrado permanentemente"
   },
   {
    "nombre": "Hexagon the Club",
    "decision": "se queda",
    "direccion": "Paseo de la Galatea 33",
    "fuente": "https://www.facebook.com/hexagontheclub/",
-   "motivo": "Dirección confirmada"
+   "motivo": "Sin ficha en Google; dirección P. Galatea, 33"
   },
   {
    "nombre": "Supercor Stop & Go",
@@ -1223,10 +1283,14 @@
   },
   {
    "nombre": "Abc Sweetcake Tartas",
-   "decision": "se queda",
-   "direccion": "Calle Chile 8",
-   "fuente": "https://www.miltartas.com",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Chile, 8",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 27 m de donde estaba",
+   "antes": [
+    546.5,
+    -104.8
+   ]
   },
   {
    "nombre": "Covaz Promociones S L",
@@ -1337,8 +1401,8 @@
    "nombre": "Alfombras Mas",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "La ficha es de Madrid"
   },
   {
    "nombre": "Alimentación Torrejón",
@@ -1440,10 +1504,14 @@
   },
   {
    "nombre": "Coaliment",
-   "decision": "se queda",
-   "direccion": "Calle Valdemigas 2",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "mismo tramo",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 16 m de donde estaba",
+   "antes": [
+    490.1,
+    120.6
+   ]
   },
   {
    "nombre": "Comercial MG-Clean",
@@ -1496,10 +1564,14 @@
   },
   {
    "nombre": "Fábrica de Hielos Eurohielo",
-   "decision": "se queda",
-   "direccion": "Avenida de Castilla-La Mancha 1",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Polígono, según ficha",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 153 m de donde estaba",
+   "antes": [
+    424.2,
+    676.7
+   ]
   },
   {
    "nombre": "Frutas Javier Ocaña",
@@ -1552,17 +1624,21 @@
   },
   {
    "nombre": "Gráficas Cervantes",
-   "decision": "se queda",
-   "direccion": "Carretera de Borox 29",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Calle Borox, 14",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 97 m de donde estaba",
+   "antes": [
+    300.1,
+    377.3
+   ]
   },
   {
    "nombre": "Colchones Hermida",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Sin ficha en Google"
   },
   {
    "nombre": "Transportes",
@@ -1664,10 +1740,14 @@
   },
   {
    "nombre": "Master Panel",
-   "decision": "se queda",
-   "direccion": "Calle Toledo 4",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Pol. La Cárdena, Camino de Toledo, s/n",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 960 m de donde estaba",
+   "antes": [
+    -284.7,
+    -7.8
+   ]
   },
   {
    "nombre": "(profesional autónomo)",
@@ -1699,10 +1779,14 @@
   },
   {
    "nombre": "Palets Rempal",
-   "decision": "se queda",
-   "direccion": "Calle Asturias 24",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "decision": "se mueve",
+   "direccion": "Polígono, según ficha",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google lo sitúa a 26 m de donde estaba",
+   "antes": [
+    555.5,
+    788.4
+   ]
   },
   {
    "nombre": "Peluquería Pauli",
@@ -1730,7 +1814,7 @@
    "decision": "se queda",
    "direccion": "Plaza Mayor 8",
    "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Dirección confirmada"
+   "motivo": "Guía municipal: Pl. Mayor, 8. Google la pone en C. Caballeros, 21, con ficha sin reseñas ni horario: sin decidir"
   },
   {
    "nombre": "Prisca Projects",
@@ -1785,8 +1869,8 @@
    "nombre": "UDACO Supermercados",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Las fichas de Google son de otros municipios; no prueba que falte en Esquivias"
   },
   {
    "nombre": "(profesional autónomo)",
@@ -1818,17 +1902,17 @@
   },
   {
    "nombre": "Café Bar Ático",
-   "decision": "se queda",
-   "direccion": "Paseo de la Galatea 26",
-   "fuente": "https://www.tripadvisor.es/Restaurants-g1078702-Esquivias_Province_of_Toledo_Castile_La_Mancha.html",
-   "motivo": "Dirección confirmada"
+   "decision": "fuera",
+   "direccion": "Paseo de la Galatea, 26",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google: cerrado permanentemente"
   },
   {
    "nombre": "Churrería En Roscate",
-   "decision": "fuera",
-   "direccion": "",
-   "fuente": "",
-   "motivo": "Sin ficha en las fuentes consultadas (guía municipal, directorios, mapa)"
+   "decision": "se añade",
+   "direccion": "Calle Lepanto",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
   },
   {
    "nombre": "Frutería Miguel Ángel Mateo",
@@ -1848,8 +1932,8 @@
    "nombre": "Electrocasión",
    "decision": "fuera",
    "direccion": "",
-   "fuente": "https://www.esquivias.es/guia-comercial-empresas",
-   "motivo": "Existe, pero no hay dirección fiable"
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Google: cerrado permanentemente (C. Islas Baleares, 21)"
   },
   {
    "nombre": "Peluquería Centro de Día",
@@ -1935,6 +2019,118 @@
    "direccion": "Parque Ruta del Quijote",
    "fuente": "https://www.esquivias.es/mapas/parador-ruta-quijote",
    "motivo": "Dirección confirmada"
+  },
+  {
+   "nombre": "Luna Lounge",
+   "decision": "se añade",
+   "direccion": "Calle Juan de Austria, 6",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Cafetería La Plazita 25",
+   "decision": "se añade",
+   "direccion": "Calle Juan de Ávalos, 19",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Beli Cafetería & Pastelería",
+   "decision": "se añade",
+   "direccion": "Calle Juan de Ávalos, 6",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Barbero Shop",
+   "decision": "se añade",
+   "direccion": "Calle Lepanto, 9",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Begoña de Diego",
+   "decision": "se añade",
+   "direccion": "Calle Juan de Austria, 9",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Muebles de Cocina Jiménez Salas",
+   "decision": "se añade",
+   "direccion": "Plaza del Carril",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Alimentación Alhambra",
+   "decision": "se añade",
+   "direccion": "junto al Paseo de la Galatea",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "La Habana Decoración",
+   "decision": "se añade",
+   "direccion": "Calle Carranque, s/n",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Araq Muebles",
+   "decision": "se añade",
+   "direccion": "CM-4010",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Ferretería Hermida Polígono",
+   "decision": "se añade",
+   "direccion": "Calle Castilla-La Mancha, 1",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Jindouzi",
+   "decision": "se añade",
+   "direccion": "Polígono, nave 28",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Generación X Import",
+   "decision": "se añade",
+   "direccion": "Polígono, nave 52",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Furgoneting",
+   "decision": "se añade",
+   "direccion": "Paseo de la Galatea, 30",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Ficha abierta con dirección en Esquivias"
+  },
+  {
+   "nombre": "Mesón El Quijote",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "C. Tahona, 9: sin ficha en Google"
+  },
+  {
+   "nombre": "Cervecería Dalton",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Sin ficha en Google"
+  },
+  {
+   "nombre": "Bar San Agustín",
+   "decision": "fuera",
+   "direccion": "",
+   "fuente": "Google Maps (ficha y foto, dic. 2026)",
+   "motivo": "Sin ficha en Google"
   }
  ]
 }
