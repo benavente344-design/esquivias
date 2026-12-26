@@ -4,9 +4,9 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 **Común:** una sola función aislada en su propio bloque `// ---------- nombre`, con el gancho justo en `update`/`drawHUD`; guardar en `S` o en `localStorage` (prefijo `esq`) sin romper partidas viejas; ajustes en el menú (`UI`, `#gar`); misiones intactas; nada por fotograma si no se usa; dibujar solo cerca. Acabar en unas 30 órdenes. Informe de 10 líneas.
 
 ## APK 17: como es de verdad
-- [ ] 1 locales · [ ] 2 callejero · [x] 3 coches y motos · [ ] 4 muñeco y vecinos · [ ] 5 fichas de edificios
-- [ ] 6 Aplicar el guion del callejero (único que toca el mapa).
-- [ ] 7 Edificios: aplicar las diferencias de `w/edificios.json`. Anclas: `RFC`, `estilo`, `TEJ`.
+- [ ] 1 locales · [x] 2 callejero · [x] 3 coches y motos · [ ] 4 muñeco y vecinos · [x] 5 fichas de edificios
+- [ ] 6 Aplicar `herramientas/callejero17.py CARPETA --dudas` al juntar locales, y borrarlo (único que toca el mapa).
+- [ ] 7 Edificios: aplicar las diferencias de `herramientas/edificios.json`. Anclas: `RFC`, `estilo`, `TEJ`.
 - [ ] 8 Tráfico y policía: solapes en (-500,-52), persecución creíble. Anclas: `npcStep`, `npcPa`, `polParte`.
 
 ## APK 18: coche

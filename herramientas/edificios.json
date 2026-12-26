@@ -1,0 +1,610 @@
+[
+ {
+  "nombre": "Cementerio municipal",
+  "pos": [
+   -355,
+   216
+  ],
+  "edificio": 186,
+  "plantas": "1",
+  "fachada": "tapia y capilla blancas, recercos grises",
+  "zocalo": "",
+  "tejado": "capilla: piramidal de teja con remate; alas: teja",
+  "planta_baja": "puerta de madera con medio punto encima; verjas y porches grises",
+  "rotulo": "CEMENTERIO MUNICIPAL",
+  "rasgos": "cipreses altos, murete de piedra en el acceso",
+  "fuente": "foto de Google Maps (w/g/cementerio_v.jpg)",
+  "en_juego": "vivienda baja alargada con puertas de garaje, sin rotulo (foto del juego)",
+  "diferencia": "hacer capilla de entrada, tapia, verja, rotulo y cipreses",
+  "prioridad": 1
+ },
+ {
+  "nombre": "Biblioteca Municipal",
+  "pos": [
+   -26,
+   -155
+  ],
+  "edificio": 3527,
+  "plantas": "2",
+  "fachada": "mamposteria clara abajo, ladrillo claro arriba",
+  "zocalo": "piedra",
+  "tejado": "teja",
+  "planta_baja": "puerta con placa; ventanas de madera marron, las de abajo enrejadas",
+  "rotulo": "BIBLIOTECA MUNICIPAL, con escudo",
+  "rasgos": "barandilla negra de aspas en la acera, farol",
+  "fuente": "foto de Google Maps (w/g/biblio_v.jpg); huella asignada por cercania: probable",
+  "en_juego": "casa blanca con balcones; el rotulo de biblioteca esta en (-148,-52)",
+  "diferencia": "fachada propia y mover el rotulo",
+  "prioridad": 2
+ },
+ {
+  "nombre": "IES Alonso Quijada",
+  "pos": [
+   731,
+   22
+  ],
+  "edificio": 1679,
+  "plantas": "2",
+  "fachada": "ladrillo ocre amarillento liso",
+  "zocalo": "ladrillo mas oscuro",
+  "tejado": "",
+  "planta_baja": "puertas blancas acristaladas bajo marquesina blanca",
+  "rotulo": "",
+  "rasgos": "ventanas pequenas apaisadas con persiana blanca; cesped y arboles",
+  "fuente": "foto de Google Maps (w/g/ies_v.jpg)",
+  "en_juego": "ladrillo rojo, pilares crema, paneles azules y amarillos (foto y tCole)",
+  "diferencia": "ladrillo ocre, sin paneles de color, marquesina blanca",
+  "prioridad": 3
+ },
+ {
+  "nombre": "Hostal Dulcinea",
+  "pos": [
+   -59,
+   -555
+  ],
+  "edificio": 2892,
+  "plantas": "2",
+  "fachada": "ladrillo visto en pilares",
+  "zocalo": "murete claro con verja",
+  "tejado": "alero con vigas de madera",
+  "planta_baja": "porche cerrado con vigas de madera oscura",
+  "rotulo": "negro, letras blancas: HOSTAL** Dulcinea",
+  "rasgos": "terraza superior con macetas de geranios; numero 20",
+  "fuente": "foto de Google Maps (w/g/dulcinea_v.jpg) (origen Tripadvisor)",
+  "en_juego": "una planta con escaparate azul (foto; altura 4,4)",
+  "diferencia": "subir a 2 plantas, porche, terraza y rotulo",
+  "prioridad": 4
+ },
+ {
+  "nombre": "Mayorazgo de los Quijada",
+  "pos": [
+   -69,
+   35
+  ],
+  "edificio": 677,
+  "plantas": "2",
+  "fachada": "encalada blanca",
+  "zocalo": "",
+  "tejado": "alero de teja",
+  "planta_baja": "puerta de madera tallada con farol; ventana enrejada",
+  "rotulo": "",
+  "rasgos": "escudo grande de piedra entre dos puertas-balcon marrones con reja negra; la izquierda mas ancha",
+  "fuente": "foto de Google Maps (w/g/mayorazgo_v.jpg); la foto municipal ensena otra portada de piedra en rincon: no coinciden",
+  "en_juego": "casa blanca con muro casi ciego (foto)",
+  "diferencia": "escudo, dos balcones y puerta",
+  "prioridad": 5
+ },
+ {
+  "nombre": "Ayuntamiento",
+  "pos": [
+   -34,
+   -127
+  ],
+  "edificio": 2172,
+  "plantas": "2",
+  "fachada": "mamposteria ocre calida entre verdugadas de ladrillo claro",
+  "zocalo": "sillares de caliza",
+  "tejado": "teja, alero de madera",
+  "planta_baja": "porton de madera marron en cubo de piedra",
+  "rotulo": "AYUNTAMIENTO DE ESQUIVIAS, letras negras, y escudo",
+  "rasgos": "ventanas con marco de madera marron; mastiles",
+  "fuente": "foto de Google Maps (w/g/ayto_v.jpg); esquivias.es, fotos municipales (/lugares/ayuntamiento-de-esquivias; copia en w/web)",
+  "en_juego": "forma correcta; mamposteria gris blanca y ventanas verde azulado (foto)",
+  "diferencia": "cambiar tono de piedra y color de carpinteria",
+  "prioridad": 6
+ },
+ {
+  "nombre": "Iglesia de la Asuncion",
+  "pos": [
+   -6,
+   126
+  ],
+  "edificio": 769,
+  "plantas": "",
+  "fachada": "mamposteria tostada calida con cadenas de ladrillo",
+  "zocalo": "",
+  "tejado": "teja",
+  "planta_baja": "cuerpo bajo de mamposteria con ventanas blancas enrejadas",
+  "rotulo": "",
+  "rasgos": "torre con campanario de ladrillo y reloj en el remate; valla de reja con pilares de ladrillo; setos; luz nocturna calida",
+  "fuente": "foto de Google Maps (w/g/iglesia_v.jpg); esquivias.es, fotos municipales (/lugares/iglesia-parroquial-de-ntra-sra-de-la-asuncion-0; copia en w/web)",
+  "en_juego": "mamposteria gris fria y cadenas crema; cuerpo bajo y valla no vistos en el unico lado fotografiado",
+  "diferencia": "calentar el tono; comprobar y anadir cuerpo bajo y valla",
+  "prioridad": 7
+ },
+ {
+  "nombre": "Cafeteria La Fuente",
+  "pos": [
+   202,
+   17
+  ],
+  "edificio": 1033,
+  "plantas": "",
+  "fachada": "crema",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "puerta con dos hojas de reja abiertas, escalones, ventana enrejada",
+  "rotulo": "negro, letras blancas CAFETERIA LA FUENTE, dibujo de la fuente",
+  "rasgos": "toldo verde oscuro; banderola San Miguel",
+  "fuente": "foto de Google Maps (w/g/fuente_v.jpg)",
+  "en_juego": "puesta en (187.5,-14), unos 35 m al norte (data.json)",
+  "diferencia": "mover y poner toldo y rotulo",
+  "prioridad": 8
+ },
+ {
+  "nombre": "Ahorramas",
+  "pos": [
+   -222,
+   -464
+  ],
+  "edificio": 1975,
+  "plantas": "",
+  "fachada": "ladrillo ocre salmon",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "entrada de aparcamiento; persianas de lamas grises",
+  "rotulo": "franja amarilla, AHORRAMAS rojo y verde",
+  "rasgos": "bolardos negros, vallas blancas",
+  "fuente": "foto de Google Maps (w/g/ahorramas_v.jpg)",
+  "en_juego": "paneles amarillos y crema con luna negra corrida (foto)",
+  "diferencia": "muro de ladrillo salmon y entrada de aparcamiento",
+  "prioridad": 9
+ },
+ {
+  "nombre": "Policia Local",
+  "pos": [
+   -36,
+   -175
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion leida en captura de Google Maps (w/gm*.jpg), aproximada; sin foto de fachada: vacio a proposito",
+  "en_juego": "en (-45,-118) (data.json)",
+  "diferencia": "mover unos 55 m",
+  "prioridad": 10
+ },
+ {
+  "nombre": "Guardia Civil",
+  "pos": [
+   -16,
+   -173
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "ficha de Google Maps (P.o Galatea 10); sin foto de fachada: vacio a proposito",
+  "en_juego": "no existe",
+  "diferencia": "anadir solo el punto; fachada sin datos",
+  "prioridad": 10
+ },
+ {
+  "nombre": "Convento de Capuchinos",
+  "pos": [
+   -19,
+   -133
+  ],
+  "edificio": 2419,
+  "plantas": "",
+  "fachada": "ladrillo claro con cajones blancos",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "tres portones de madera marron rojiza",
+  "rotulo": "",
+  "rasgos": "aletones curvos, fronton con oculo, espadana, hornacina con santo, dos oculos ovales",
+  "fuente": "foto de Google Maps (w/g/convento_v.jpg); esquivias.es, fotos municipales (/que-ver/convento-de-capuchinos-0: 1719-1725; copia en w/web)",
+  "en_juego": "hecho; ladrillo mas oscuro y cajones poco visibles (vista oblicua)",
+  "diferencia": "aclarar ladrillo y blanquear cajones",
+  "prioridad": 11
+ },
+ {
+  "nombre": "La Torrecilla",
+  "pos": [
+   -26,
+   -35
+  ],
+  "edificio": 2157,
+  "plantas": "3 y torreon",
+  "fachada": "ladrillo claro",
+  "zocalo": "bajo revocado gris beige",
+  "tejado": "alero de madera",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "impostas; balcon en la primera; barroco s. XVIII",
+  "fuente": "foto de Google Maps (w/g/torrecilla_v.jpg); esquivias.es, fotos municipales (/lugares/la-torrecilla-0; copia en w/web)",
+  "en_juego": "bien resuelta; ladrillo rojo naranja y sin bajo revocado (foto)",
+  "diferencia": "aclarar ladrillo y revocar el bajo",
+  "prioridad": 12
+ },
+ {
+  "nombre": "Ermita de Santa Barbara",
+  "pos": [
+   115,
+   -288
+  ],
+  "edificio": 2735,
+  "plantas": "1",
+  "fachada": "blanca",
+  "zocalo": "",
+  "tejado": "rojizo, a dos aguas",
+  "planta_baja": "frente abierto cerrado por una gran reja oscura, casi de lado a lado",
+  "rotulo": "",
+  "rasgos": "fronton rojizo; cruz sobre pedestal de piedra; pinos; poyos blancos",
+  "fuente": "foto de Google Maps (w/g/stabarbara_v.jpg)",
+  "en_juego": "puerta de madera de 1,9 m, espadana y rotulo (solo codigo, chapel k=1; no fotografiada)",
+  "diferencia": "cambiar la puerta por la reja ancha; quitar espadana, que en la foto no se ve",
+  "prioridad": 13
+ },
+ {
+  "nombre": "Casa de los Avalos",
+  "pos": [
+   122,
+   19
+  ],
+  "edificio": 927,
+  "plantas": "",
+  "fachada": "blanca",
+  "zocalo": "",
+  "tejado": "alero de madera",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "reja y balcon volado de hierro de dos alturas en esquina",
+  "fuente": "esquivias.es, fotos municipales (/lugares/casa-de-los-avalos-0; copia en w/web); huella probable",
+  "en_juego": "casa generica (foto)",
+  "diferencia": "anadir la reja volada en la esquina",
+  "prioridad": 14
+ },
+ {
+  "nombre": "CEE Reino de Tule",
+  "pos": [
+   825,
+   121
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "muro de hormigon gris con mural de manos de colores",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "mural: CEE Reino de Tule 2018",
+  "rasgos": "",
+  "fuente": "foto de Google Maps (w/g/tule_v.jpg)",
+  "en_juego": "placa blanca y verde (foto)",
+  "diferencia": "mural en el muro",
+  "prioridad": 15
+ },
+ {
+  "nombre": "DIA",
+  "pos": [
+   -73,
+   139
+  ],
+  "edificio": null,
+  "plantas": "2 visibles",
+  "fachada": "gris",
+  "zocalo": "negro en los laterales de la entrada",
+  "tejado": "",
+  "planta_baja": "puerta corredera de vidrio bajo persiana negra",
+  "rotulo": "cubo rojo a la izquierda y banderola roja",
+  "rasgos": "ventanales en la planta alta",
+  "fuente": "foto de Google Maps (w/g/dia_v.jpg), mar 2022",
+  "en_juego": "lunas y toldos rojos (codigo)",
+  "diferencia": "quitar toldos y lunas",
+  "prioridad": null
+ },
+ {
+  "nombre": "Casa Museo de Cervantes",
+  "pos": [
+   -145,
+   -26
+  ],
+  "edificio": 2117,
+  "plantas": "",
+  "fachada": "encalada blanca",
+  "zocalo": "",
+  "tejado": "teja, chimenea",
+  "planta_baja": "porton de madera bajo tejaroz",
+  "rotulo": "",
+  "rasgos": "esquina achaflanada con hornacina, escudo y lapida; patio empedrado con tinaja",
+  "fuente": "foto de Google Maps (w/g/cervantes_v.jpg)",
+  "en_juego": "hecha en codigo; fotografiada por detras",
+  "diferencia": "sin comprobar",
+  "prioridad": null
+ },
+ {
+  "nombre": "Casa de Catalina de Palacios",
+  "pos": [
+   -41,
+   -37
+  ],
+  "edificio": 2160,
+  "plantas": "2",
+  "fachada": "encalada",
+  "zocalo": "gris azulado",
+  "tejado": "",
+  "planta_baja": "portada adintelada de piedra, puerta marron",
+  "rotulo": "placa",
+  "rasgos": "escudo de piedra, balcon y reja volada",
+  "fuente": "esquivias.es, fotos municipales (casa-de-catalina-de-palacios; copia en w/web)",
+  "en_juego": "hecha en codigo hacia (-55,-34); no se distinguio en la foto",
+  "diferencia": "sin comprobar",
+  "prioridad": null
+ },
+ {
+  "nombre": "Ermita de San Roque",
+  "pos": [
+   -211,
+   -27
+  ],
+  "edificio": 2048,
+  "plantas": "1",
+  "fachada": "blanca",
+  "zocalo": "",
+  "tejado": "teja a dos aguas",
+  "planta_baja": "puerta de madera oscura retranqueada",
+  "rotulo": "ERMITA DE SAN ROQUE",
+  "rasgos": "espadana pequena con campana, azulejo, farol, cruz",
+  "fuente": "foto de Google Maps (w/g/sanroque_v.jpg); esquivias.es, fotos municipales (/lugares/ermita-de-san-roque-0; copia en w/web)",
+  "en_juego": "hecha en codigo; solo se vio la trasera",
+  "diferencia": "sin diferencia vista",
+  "prioridad": null
+ },
+ {
+  "nombre": "Hotel Hidalgo",
+  "pos": [
+   318,
+   461
+  ],
+  "edificio": 1365,
+  "plantas": "",
+  "fachada": "bajo de aplacado gris claro, ladrillo encima",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "puerta corredera de vidrio",
+  "rotulo": "Hotel Hidalgo, letras plateadas",
+  "rasgos": "voladizo de lamas marron; cesped artificial con mesas; placa azul H",
+  "fuente": "foto de Google Maps (w/g/hotel_v.jpg)",
+  "en_juego": "seccion propia con aplacado y ladrillo (codigo); no fotografiado",
+  "diferencia": "sin comprobar",
+  "prioridad": null
+ },
+ {
+  "nombre": "Asador Genesis",
+  "pos": [
+   -185,
+   -425
+  ],
+  "edificio": 1966,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "terraza de cesped artificial, mesas grises, sombrilla blanca, valla negra, pilar de ladrillo",
+  "fuente": "foto de Google Maps (w/g/genesis_v.jpg)",
+  "en_juego": "no comparado",
+  "diferencia": "sin comprobar",
+  "prioridad": null
+ },
+ {
+  "nombre": "Ballenoil",
+  "pos": [
+   -419,
+   431
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "marquesina blanca y azul",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "totem azul y blanco",
+  "rasgos": "",
+  "fuente": "foto de Google Maps (w/g/ballenoil_v.jpg)",
+  "en_juego": "hecha segun foto (codigo)",
+  "diferencia": "ninguna vista",
+  "prioridad": null
+ },
+ {
+  "nombre": "Plaza de toros",
+  "pos": [
+   -292,
+   -90
+  ],
+  "edificio": 1725,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "interior: gradas claras, barrera roja, albero",
+  "fuente": "foto de Google Maps (w/g/toros_v.jpg), solo interior",
+  "en_juego": "coincide en lo visto",
+  "diferencia": "ninguna vista",
+  "prioridad": null
+ },
+ {
+  "nombre": "Parador Ruta del Quijote",
+  "pos": [
+   706,
+   155
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "merendero: mesas de madera, muro de mampuesto, valla de madera, aparcabicis rojos",
+  "fuente": "foto de Google Maps (w/g/parador_v.jpg)",
+  "en_juego": "no comparado",
+  "diferencia": "sin comprobar",
+  "prioridad": null
+ },
+ {
+  "nombre": "CEIP Catalina de Palacios",
+  "pos": [
+   818,
+   107
+  ],
+  "edificio": 1682,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "CEIP Miguel de Cervantes",
+  "pos": [
+   -77,
+   345
+  ],
+  "edificio": 648,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "Centro de Salud",
+  "pos": [
+   90,
+   174
+  ],
+  "edificio": 899,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "Sancho Panza",
+  "pos": [
+   234,
+   262
+  ],
+  "edificio": 1104,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "Casa de Cultura",
+  "pos": [
+   -142,
+   -53
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "Polideportivo",
+  "pos": [
+   -105,
+   425
+  ],
+  "edificio": 586,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ },
+ {
+  "nombre": "Repsol",
+  "pos": [
+   -200,
+   -411
+  ],
+  "edificio": null,
+  "plantas": "",
+  "fachada": "",
+  "zocalo": "",
+  "tejado": "",
+  "planta_baja": "",
+  "rotulo": "",
+  "rasgos": "",
+  "fuente": "posicion: Google Maps; sin foto de fachada: vacio a proposito",
+  "en_juego": "no comparado",
+  "diferencia": "sin dato",
+  "prioridad": null
+ }
+]
