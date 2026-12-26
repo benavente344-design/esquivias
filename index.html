@@ -5389,14 +5389,14 @@ function initAudio(){
 // eq: tres resonancias fijas [Hz,Q,dB] · lp: corte [base, por vueltas, por carga] · me: mecánica [al ralentí, a plena carga] · ig: admisión · co: escape en retención · tb: turbo · pop: petardeo · v: nivel · ro: aspereza entre ciclos
 const E4=[0,.25,.5,.75],H4=[0,.55,.35,.9],ENG={
  gti:{lo:820,hi:6800,of:E4,hd:[0,.16,.07,.24],am:[1,.88,.97,.84],L:2.1,g:.55,res:[[92,2.2,1.2],[185,2.6,1],[430,3,.75],[980,3.5,.5]],ns:.34,dr:2.3,it:[340,820,1],kn:[.12,3600,5200],eq:[[220,1,5],[640,.9,7],[1800,1,5]],lp:[700,2100,3900],me:[.10,.42],ig:.7,co:.7,tb:1,pop:1,v:1.06,ro:.05},
- gas:{lo:780,hi:6300,of:E4,hd:[0,.22,.1,.32],am:[1,.9,.97,.87],L:3.1,g:.32,res:[[118,2,1.1],[255,2.4,.65],[560,3,.3]],ns:.18,dr:1.5,it:[300,690,.8],kn:[.22,4200,6100],eq:[[270,.8,5.5],[720,.8,8],[2100,1.1,4]],lp:[800,1800,2300],me:[.3,.55],ig:.75,co:.5,tb:0,pop:0,v:1.3,ro:.05},
+ gas:{lo:780,hi:6300,of:E4,hd:[0,.26,.12,.4],am:[1,.82,.95,.77],L:3.1,g:.32,res:[[118,2,1.1],[255,2.4,.65],[560,2.6,.5],[1250,3,.25]],ns:.22,dr:1.5,it:[300,690,.8],kn:[.22,4200,6100],eq:[[270,.8,5.5],[720,.8,8],[2100,1.1,4]],lp:[800,1800,2300],me:[.3,.55],ig:.75,co:.5,tb:0,pop:0,v:1.3,ro:.05},
  // tres cilindros de poca cilindrada: una explosión cada 240 grados, ronco abajo y con un ronroneo de orden 1,5
  tri:{lo:830,hi:6100,of:[0,.3333,.6667],hd:[0,.2,.36],am:[1,.86,.94],L:2.7,g:.4,res:[[104,2.1,1.1],[228,2.5,.9],[610,3,.4]],ns:.24,dr:1.9,it:[280,640,1],kn:[.28,3900,5700],eq:[[250,.9,5.5],[680,.8,8],[1950,1.1,4]],lp:[820,1800,2300],me:[.4,.6],ig:.85,co:.55,tb:.3,pop:0,v:.96,ro:.07},
  die:{lo:770,hi:4700,of:E4,hd:[0,.3,.16,.42],am:[1,.86,.95,.88],L:3.2,g:.35,res:[[86,2.2,1.1],[205,2.6,.75],[520,2.5,.4]],ns:.25,dr:1.9,it:[260,560,.4],kn:[1,1500,2750],eq:[[200,.8,4],[700,.8,7.5],[1600,1.2,4]],lp:[900,1600,1500],me:[1.4,1.25],ig:.35,co:.5,tb:.45,pop:0,v:1.04,ro:.07},
  // la patrulla: dos litros diésel, golpeteo más fino y turbo que se oye
  tdi:{lo:800,hi:5000,of:E4,hd:[0,.2,.1,.28],am:[1,.9,.96,.9],L:2.6,g:.4,res:[[80,2.2,1.2],[190,2.6,.9],[470,2.6,.5]],ns:.26,dr:2.1,it:[270,600,.5],kn:[.7,1750,3100],eq:[[185,.8,3.5],[620,.8,8],[1700,1.1,4]],lp:[820,1700,1900],me:[.95,.95],ig:.45,co:.55,tb:.75,pop:0,v:.94,ro:.06},
  van:{lo:730,hi:4300,of:E4,hd:H4,am:[1,.7,.9,.76],L:3.9,g:.42,res:[[68,2,1.1],[160,2.4,1],[390,2.4,.5]],ns:.3,dr:2.2,it:[210,450,.4],kn:[1,1180,2200],eq:[[205,1,7],[640,1.1,7],[1300,1.4,5]],lp:[850,1400,1400],me:[1.5,1.3],ig:.4,co:.55,tb:.7,pop:0,v:1.18,ro:.08},
- s600:{lo:860,hi:5200,of:E4,hd:[0,.3,.2,.5],am:[1,.62,.9,.7],L:.95,g:.5,res:[[165,2.6,1],[350,3,.8],[760,3.5,.5]],ns:.42,dr:2.1,it:[420,980,.5],kn:[.6,2300,3700],eq:[[270,1,5.5],[720,1,8],[1500,1.1,5]],lp:[1000,1600,1700],me:[.8,.85],ig:.45,co:.7,tb:0,pop:.25,v:.86,ro:.11},
+ s600:{lo:860,hi:5200,of:E4,hd:[0,.3,.2,.5],am:[1,.62,.9,.7],L:.95,g:.5,res:[[165,2.6,1],[350,3,.8],[760,3.5,.5]],ns:.42,dr:2.1,it:[420,980,.5],kn:[.6,2300,3700],eq:[[270,1,5.5],[720,1,8],[1500,1.1,5]],lp:[1000,1600,1700],me:[.8,.85],ig:.45,co:.7,tb:0,pop:0,v:.86,ro:.11},
  naked:{lo:1270,hi:9600,of:[0,.375],hd:[0,.3],am:[1,.86],L:1.15,g:.6,res:[[128,2.2,1.1],[290,2.6,.95],[690,3,.7],[1550,3,.35]],ns:.36,dr:2.7,it:[520,1150,1],kn:[.2,3900,5600],eq:[[270,1,6],[740,1.2,6],[2100,1.1,3]],lp:[1000,2100,3600],me:[.25,.6],ig:.8,co:.6,tb:0,pop:.8,v:.9,ro:.06},
  // cuatro en línea: explosiones parejas, suave abajo y aullido arriba
  naked4:{lo:1300,hi:12400,of:E4,hd:[0,.05,.03,.08],am:[1,.95,.98,.93],L:1.3,g:.5,res:[[190,2.2,1],[420,2.6,.9],[960,3,.8],[2100,3,.45]],ns:.28,dr:2.3,it:[640,1500,1.1],kn:[.18,4300,6400],eq:[[320,.9,3.5],[900,.9,7],[2500,1,5]],lp:[1100,3000,3800],me:[.3,.6],ig:.9,co:.55,tb:0,pop:.6,v:.68,ro:.05},
@@ -5405,7 +5405,7 @@ const E4=[0,.25,.5,.75],H4=[0,.55,.35,.9],ENG={
  scoot:{lo:1600,hi:8300,of:[0],hd:[0],am:[1],L:.8,g:.4,res:[[170,2,1],[410,2.6,.8],[1000,3,.4]],ns:.3,dr:1.8,it:[600,1400,.6],kn:[.45,3000,4700],eq:[[320,1.2,6],[860,1.2,7],[2000,1.3,3]],lp:[1200,1800,1900],me:[.6,.75],ig:.5,co:.6,tb:0,pop:0,v:1.12,ro:.07},
  trail:{lo:1400,hi:9000,of:[0],hd:[0],am:[1],L:1.05,g:.62,res:[[98,2.4,1.1],[230,2.6,1],[560,3,.7],[1250,3,.35]],ns:.4,dr:3,it:[430,980,.9],kn:[.4,2700,4300],eq:[[235,1,6],[600,1.2,6],[1650,1.1,4]],lp:[900,1900,3100],me:[.4,.6],ig:.75,co:.65,tb:0,pop:.6,v:1,ro:.07},
 tractor:{lo:620,hi:2500,of:[0,.3333,.6667],hd:[0,.4,.2],am:[1,.82,.93],L:4.4,g:.4,res:[[52,2.2,1.2],[130,2.4,1],[330,2.4,.55]],ns:.32,dr:2.3,it:[170,380,.35],kn:[1.2,980,1900],eq:[[120,1,6],[420,1.1,7],[1000,1.4,4]],lp:[760,1200,1200],me:[1.7,1.2],ig:.5,co:.5,tb:.25,pop:0,v:1.12,ro:.12},
-quad:{lo:1300,hi:7600,of:[0],hd:[0],am:[1],L:.8,g:.6,res:[[84,2.4,1.1],[195,2.6,1],[470,2.8,.65],[1020,3,.3]],ns:.42,dr:2.8,it:[390,860,.8],kn:[.5,2300,3900],eq:[[190,1,6],[520,1.2,6],[1450,1.1,4]],lp:[820,1700,2700],me:[.5,.7],ig:.7,co:.7,tb:0,pop:.35,v:1,ro:.08}};
+quad:{lo:1300,hi:7600,of:[0],hd:[0],am:[1],L:.8,g:.6,res:[[84,2.4,1.1],[195,2.6,1],[470,2.8,.65],[1020,3,.3]],ns:.42,dr:2.8,it:[390,860,.8],kn:[.5,2300,3900],eq:[[190,1,6],[520,1.2,6],[1450,1.1,4]],lp:[820,1700,2700],me:[.5,.7],ig:.7,co:.7,tb:0,pop:0,v:1,ro:.08}};
 for(const k in ENG){const E=ENG[k];E.bd={scoot:.17,trail:.13,naked:.1,naked4:.1,r6:.12,s600:.12,die:.09,tdi:.07,van:.11,tractor:.15,quad:.13}[k]||.05;E.nz={gti:1.2,r6:1.15,gas:.6,tri:.7,die:.7,tdi:.8,van:.7}[k]||.9;E.n=E.of.length;E.r=[0,1,2,3,4].map(i=>E.lo*Math.pow(E.hi/E.lo,i/4))}
 const EBUF={},ESR=24000,JOBS=[];
 // cuentas puras, sin tocar nada de fuera: corren en un hilo aparte (Worker) y, si no se puede, de una en una entre fotogramas
@@ -5414,7 +5414,7 @@ function engCalc(E,rpm,sr,one){const T=120/rpm,cy=Math.max(8,Math.round((one?1:r
  for(let c=0;c<cy;c++){const cv=1+(RD()-.5)*2*E.ro*(1.6-rl);for(let j=0;j<E.n;j++){const o=(c+E.of[j]+(RD()-.5)*.005)*P+E.hd[j]*.001*sr+n,a=E.am[j]*cv*(1+(RD()-.5)*E.ro*2);
    pul(o,tau,a,x,.32);
    // sin gas la mezcla prende mal: explosiones flojas, desiguales y más largas, y alguna que falla
-   const mis=RD()<.24*rl?.15:1;pul(o+(RD()-.5)*.012*P,tau*(1.25+.5*RD()),E.am[j]*(.72+RD()*(.35+.5*rl))*mis,y,.5);
+   const mis=RD()<.24*rl?.15:1;pul(o+(RD()-.5)*.012*P,tau*(.62+.34*RD()),E.am[j]*(.72+RD()*(.35+.5*rl))*mis,y,.5);
    pul(o+P*.47,tau*1.5,-a*(.8+RD()*.4),it,.6);
    const i0=o|0,ka=a*(.6+RD()*.8);for(let i=0;i<lk;i++)kn[(i0+i)%n]+=(RD()*2-1)*ka*Math.min(1,i/kr)*Math.exp(-i/(sr*.0011));
    for(const q of [.31,.56]){const p=(i0+q*P/Math.max(1,E.n*.5))|0,b=.16+RD()*.1;for(let i=0;i<lk/2;i++)kn[(p+i)%n]+=(RD()*2-1)*b*Math.min(1,i/kr)*Math.exp(-i/(sr*.0007))}}}
@@ -5427,6 +5427,9 @@ function engCalc(E,rpm,sr,one){const T=120/rpm,cy=Math.max(8,Math.round((one?1:r
  const d=nrm(pipe(x,E.ns,E.g),.3,.5*E.dr),co=nrm(pipe(y,E.ns*1.5,E.g*1.15),.3,.6),z=W0(),h=W0(),ad=new Float32Array(n),me=new Float32Array(n);
  {let nl=0,env=0;for(let i=0;i<N0+n;i++){const q=(i+n-N0)%n,v=it[q];nl+=(RD()*2-1-nl)*.5;env+=(Math.abs(v)-env)*.02;z[i]=(v+nl*env*1.6)*E.it[2];h[i]=kn[q]}}
  res(z,E.it[0],1.6,1,ad);res(z,E.it[1],2,.8,ad);res(h,E.kn[1],2.2,E.kn[0]*2.2+.25,me);res(h,E.kn[2],2.6,E.kn[0]*1.54+.15,me);nrm(ad,.2,.8);nrm(me,.2,.7);
+ // cada pista empieza en el mismo punto del ciclo: al fundir dos capas suman, en vez de anularse a medio régimen
+ const fas=a=>{const M=128,f=new Float32Array(M),g=new Float32Array(M);for(let i=0;i<n;i++)f[(i/P%1*M)|0]+=a[i];for(let m=1;m<=E.n*3;m++){let A=0,B=0;for(let i=0;i<M;i++){const w=6.28318*m*i/M;A+=f[i]*Math.cos(w);B+=f[i]*Math.sin(w)}for(let i=0;i<M;i++){const w=6.28318*m*i/M;g[i]+=(A*Math.cos(w)+B*Math.sin(w))/m}}let b=0;for(let i=1;i<M;i++)if(g[i]>g[b])b=i;const k=Math.round(b/M*P);if(!k)return;const c=a.slice(0,k);a.copyWithin(0,k);a.set(c,n-k)};
+ if(!one&&E.n>1){fas(d);fas(co);fas(ad)}
  const R=cy*120*sr/n;if(one){for(let i=0;i<n;i++)d[i]=d[i]*.62+co[i]*.4+ad[i]*.25+me[i]*(.25+.5*Math.min(1,E.kn[0]));// de lejos no llega lo más grave
   for(let k=0;k<2;k++){let lp=d[n-1];for(let j=0;j<2;j++)for(let i=0;i<n;i++){lp+=(d[i]-lp)*.032;if(j)d[i]-=lp}}return[[d],R]}return[[d,co,ad,me],R]}
 // el resto de sonidos grabados, también en el hilo aparte
@@ -5519,7 +5522,7 @@ function audioTick(dt,nf){
     {const a=E.me[0]*(1-q*.4);set(SND.mg.gain,(a+(E.me[1]-a)*ld)*(.7+q*.4)*(1+.45*cw)*(1+wob*.06),t,.04)}set(SND.mf.frequency,2300+ld*2400+q*1300,t,.05);
     set(SND.inf.frequency,190+q*(c.moto?900:620),t,.05);set(SND.ing.gain,ld*cf*(.008+q*q*(E.pop>.5?.06:.03)),t,.05);
     const rv=(c.pf||0)<-.6;set(SND.wh.frequency,rv?180+Math.abs(c.pf)*95:140+spd*(e.g>2?17:26),t,.05);set(SND.whg.gain,c.moto?0:rv?clamp(-c.pf/6,0,1)*.028:clamp(spd/30,0,1)*(SND.ek==='van'||SND.ek==='s600'?.007:.0022)*(1+ld),t,.08);
-    set(SND.ef.frequency,(E.lp[0]*(.62+.38*ld+.3*ql*co)*(1+wob*.05)+q*E.lp[1]*(.55+.45*ld)+ld*E.lp[2]*(.3+q)+kick*450)*(camMode?.75:1),t,.035);
+    set(SND.ef.frequency,(E.lp[0]*(.74+.26*ld+.18*ql*co)*(1+wob*.05)+q*E.lp[1]*(.85+.15*ld)+ld*E.lp[2]*(.3+q)+kick*450)*(camMode?.75:1),t,.035);
     set(SND.eg.gain,off?0:E.v*cf*(.155+ld*.045+q*.033+kick*.03),t,.035);
     set(SND.trg.gain,E.tb*e.b*(.3+.7*q)*.04*cf,t,.06);if(E.tb)set(SND.trf.frequency,(E.tb===1?3000:2300)+e.b*(1600+q*2200),t,.08);
     // al soltar: descarga del turbo y petardeo, solo en los que van abiertos
@@ -5559,7 +5562,7 @@ function soundCars(t,c,set){
     const ac=clamp((s-v.sp)/D/2.5,-1,1);v.sp=s;v.ac+=(ac-v.ac)*.3;const dp=clamp(343/(343+v.vr*1.7),.8,1.3),fd=clamp((60-d)/14,0,1),far=1/(1+d*.028),gas=Math.max(0,v.ac),o=mCar(k),M=o.D,V=o.V;
     let x;if(M.cvt)x=s<.6?M.id/M.cut:.36+.4*Math.min(1,s/o.mx)+gas*.1;else{const u=.36+.22*gas;while(v.g0<M.n&&s/V[v.g0]>u)v.g0++;while(v.g0>1&&s/V[v.g0-1]<u*.72)v.g0--;x=Math.max(M.id/M.cut,s/V[v.g0]+(s<4&&gas>.2?.12:0))}
     const rp=x*M.cut/v.s.buffer.rpm;set(v.s.playbackRate,clamp(rp,.3,2)*dp,t,.09);set(v.wf.frequency,(640+s*34)*dp*(.55+.45*far),t,.09);set(v.wg.gain,clamp((s-3)/18,0,1)*(.15+wet*.18)*sld*(1-.75*v.oc)/(1+d*d*.018)*fd,t,.08);
-    set(v.f.frequency,(520+x*1900+gas*1300)*(k.moto?1.5:1)*(.35+.9*far)*(1-.55*v.oc),t,.12);set(v.g.gain,(s<.6?.18:.3+gas*.13)*(k.moto?1.15:1)*sld*(1-.5*v.oc)/(1+d*d*.011)*fd,t,.1);if(v.pn.pan)set(v.pn.pan,clamp((dx*camR.x+dz*camR.z)/d,-1,1)*.85*clamp(d/4,.3,1),t,.08)}
+    set(v.f.frequency,(520+x*1900+gas*1300)*(k.moto?1.5:1)*(.35+.9*far)*(1-.55*v.oc)*(sld<1?.68:1),t,.12);set(v.g.gain,(s<.6?.18:.3+gas*.13)*(k.moto?1.15:1)*sld*(1-.5*v.oc)/(1+d*d*.011)*fd,t,.1);if(v.pn.pan)set(v.pn.pan,clamp((dx*camR.x+dz*camR.z)/d,-1,1)*.85*clamp(d/4,.3,1),t,.08)}
   // sirena con doppler, lado y distancia
   if(pc&&pd<260){SND.sv=(SND.sv||0)+(clamp(SND.sd?(pd-SND.sd)/D:0,-45,45)-(SND.sv||0))*.4;SND.sd=pd;set(SND.sf.frequency,500+3800/(1+pd*.022),t,.2);if(SND.sp.pan)set(SND.sp.pan,clamp(((pc.x-r.x)*camR.x+(pc.z-r.z)*camR.z)/(pd||1),-1,1)*.7*clamp(pd/8,0,1),t,.12)}else SND.sd=0;
   set(SND.sg.gain,pd<260?clamp(1-pd/260,0,1)**1.6*.12:0,t,.15);{const w=wanted>=3&&pd<70?.5+.5*Math.sin(time*13):(time*.55%1)<.5?0:1;set(SND.so.frequency,(560+w*220+(wanted>=3?120:0))*clamp(343/(343+(SND.sv||0)*1.4),.85,1.18),t,.02)}
@@ -5780,9 +5783,9 @@ function motoFall(c,o,rel){const e=c.e,v=Math.max(3,rel);c.type='free';c.vx=o.vx
 // atascado contra algo con el gas pisado: vuelve a la calzada más cercana
 // ---------- físicas: carácter de cada vehículo, choques con masa y giro, y objetos sueltos que se pueden llevar por delante ----------
 // max m/s · acc · g agarre · br frenada · m masa (t) · st dirección · tr tracción trasera · lo soltura de la zaga (0-1). El pueblo está al 75 %: aceleración, frenada y agarre son los reales por 1,33, y así todo ocupa lo mismo que en la calle
-const PHY={golf:{max:60,acc:8.8,g:1.08,br:11.2,m:1.4,st:1.05,tr:0,lo:.6},leon:{max:52,acc:7,g:1.03,br:10.9,m:1.35,st:1,tr:0,lo:.5},focus:{max:50,acc:6.6,g:1.0,br:10.5,m:1.35,st:1.02,tr:0,lo:.65},megane:{max:50,acc:6.5,g:0.98,br:10.4,m:1.35,st:1,tr:0,lo:.45},c4:{max:48,acc:6.2,g:0.94,br:10,m:1.35,st:.96,tr:0,lo:.3},
- p208:{max:46,acc:6.5,g:0.99,br:10.4,m:1.15,st:1.05,tr:0,lo:.65},ibiza:{max:46,acc:6.5,g:0.99,br:10.4,m:1.15,st:1.05,tr:0,lo:.6},clio:{max:46,acc:6.3,g:0.97,br:10.3,m:1.15,st:1.04,tr:0,lo:.6},sandero:{max:43,acc:5.8,g:0.91,br:9.8,m:1.1,st:.98,tr:0,lo:.4},
- berlingo:{max:41,acc:5.4,g:0.82,br:9.2,m:1.5,st:.9,tr:0,lo:.45},kangoo:{max:41,acc:5.3,g:0.82,br:9.2,m:1.5,st:.9,tr:0,lo:.45},transporter:{max:42,acc:5.2,g:0.76,br:8.7,m:2.1,st:.84,tr:0,lo:.4},tractor:{max:11.5,acc:2.7,g:.84,br:6.5,m:3,st:.8,tr:1,lo:.3,dirt:.98},bus:{max:25,acc:2.9,g:.8,br:7.2,m:9,st:.7,tr:1,lo:.15},quad:{max:26,acc:7.4,g:.93,br:9.6,m:.42,st:1.08,tr:1,lo:.75,dirt:.95},master:{max:38,acc:4.5,g:0.68,br:8,m:2.4,st:.76,tr:0,lo:.35},seat600:{max:30,acc:3.4,g:0.74,br:8,m:.65,st:1.08,tr:1,lo:1}},PHD={max:44,acc:6.4,g:.97,br:10.4,m:1.3,st:1,tr:0,lo:.5},PHM={g:1,br:18,m:.32,st:1};
+const PHY={golf:{max:60,acc:8.8,g:1.08,br:12.8,m:1.4,st:1.05,tr:0,lo:.6},leon:{max:52,acc:7,g:1.03,br:12.6,m:1.35,st:1,tr:0,lo:.5},focus:{max:50,acc:6.6,g:1.0,br:12.6,m:1.35,st:1.02,tr:0,lo:.65},megane:{max:50,acc:6.5,g:0.98,br:12.4,m:1.35,st:1,tr:0,lo:.45},c4:{max:48,acc:6.2,g:0.94,br:12.2,m:1.35,st:.96,tr:0,lo:.3},
+ p208:{max:46,acc:6.5,g:0.99,br:12.4,m:1.15,st:1.05,tr:0,lo:.65},ibiza:{max:46,acc:6.5,g:0.99,br:12.4,m:1.15,st:1.05,tr:0,lo:.6},clio:{max:46,acc:6.3,g:0.97,br:12.2,m:1.15,st:1.04,tr:0,lo:.6},sandero:{max:43,acc:5.8,g:0.91,br:11.4,m:1.1,st:.98,tr:0,lo:.4},
+ berlingo:{max:41,acc:5.4,g:0.82,br:11.2,m:1.5,st:.9,tr:0,lo:.45},kangoo:{max:41,acc:5.3,g:0.82,br:11,m:1.5,st:.9,tr:0,lo:.45},transporter:{max:42,acc:5.2,g:0.76,br:10.9,m:2.1,st:.84,tr:0,lo:.4},tractor:{max:11.5,acc:2.7,g:.84,br:6.5,m:3,st:.8,tr:1,lo:.3,dirt:.98},bus:{max:25,acc:2.9,g:.8,br:7.2,m:9,st:.7,tr:1,lo:.15},quad:{max:26,acc:7.4,g:.93,br:9.6,m:.42,st:1.08,tr:1,lo:.75,dirt:.95},master:{max:38,acc:4.5,g:0.68,br:10.2,m:2.4,st:.76,tr:0,lo:.35},seat600:{max:30,acc:3.4,g:0.74,br:8,m:.65,st:1.08,tr:1,lo:1}},PHD={max:44,acc:6.4,g:.97,br:12.2,m:1.3,st:1,tr:0,lo:.5},PHM={g:1,br:18,m:.32,st:1};
 // suspensión: f frecuencia (Hz), z amortiguación, k balanceo por m/s² lateral, p cabeceo por m/s² de frenada o gas. GTI firme y plano; furgonetas altas y lentas; el 600 blando y botón
 const SUS={golf:[2.1,.4,.0032,.0025],leon:[1.95,.38,.0041,.0031],seat600:[1.55,.2,.0088,.0062],berlingo:[1.4,.27,.0084,.0054],kangoo:[1.35,.26,.0088,.0056],tractor:[2.3,.32,.0035,.003],bus:[1.25,.3,.0052,.003],quad:[1.7,.24,.0075,.0068],transporter:[1.35,.28,.0084,.005],master:[1.2,.27,.0092,.005]},SUSD=[1.7,.33,.0055,.004];
 // suelo bajo cada rueda. WHR es lo que se ve (asfalto, bordillo, acera, tierra) y la función devuelve además lo que se nota sin verse: adoquín, baches y roderas (el relieve grande ya lo pone el terreno)
@@ -6131,12 +6134,12 @@ for(const k in PHY)mCar({car:k,gti:k==='golf'});mCar({car:'leon',wasPolice:true}
 // La dirección pide fuerza lateral, no ángulo: con el volante recto las ruedas siguen a la trayectoria, así que el contravolante sale solo. Con la zaga ya suelta (c.dA) el ángulo lo gobierna el volante
 const CDY={};
 const stX=c=>(c.moto?1:1.06)+.42*Math.min(1,Math.hypot(c.vx,c.vz)/28);
-function carK(c){const k=c.gti?'golf':c.car||'_';let o=CDY[k];if(o)return o;const p=phy(c),B=CB[c.car],L=B?B.kd[4]-B.kd[1]:2.5,ws=.36,a=L*.64,b=L*.36,R={seat600:3.05,golf:3.2,berlingo:3.85,kangoo:3.85,transporter:4.2,master:4.6,bus:7.4,tractor:3,quad:2.5}[k]||3.6;
+function carK(c){const k=c.gti?'golf':c.car||'_';let o=CDY[k];if(o)return o;const p=phy(c),B=CB[c.car],L=B?B.kd[4]-B.kd[1]:2.5,ws=.36,a=L*.64,b=L*.36,R={seat600:2.65,golf:3.2,leon:3.2,focus:3.35,megane:3.4,c4:3.3,p208:3.15,ibiza:3.25,clio:3.15,sandero:3.25,berlingo:3.35,kangoo:3.5,transporter:3.65,master:4.05,bus:7.4,tractor:3,quad:2.5}[k]||3.4;
   return CDY[k]={L,ws,a,b,k2:a*b*(1+.22*Math.max(0,p.m-1.2)),R,ky:clamp(9-2.6*(p.m-1),4.5,9.5),lock:Math.atan(L/R),us:p.tr?-.05:Math.max(.02,.16-.2*p.lo+.06*Math.max(0,p.m-1.35)),ap:.08+.08*clamp((1.15-p.g)/.37,0,1)}}
 const tyF=q=>q<1?q*(2-q):Math.max(.8,1-.07*(q-1)),tyI=q=>q<1?1-Math.sqrt(1-q):1+(q-1)*1.6;// goma: agarre según la deriva, y al revés
 function carDyn(c,inp,dt,ph,gas,push,S,sf,off,air,sH,fwd,lat,broken,gx,gz,mx){// sH pendiente hacia delante, gx y gz tirón de la cuesta
   const D=carK(c);
-  const lo=ph.lo===undefined?.5:ph.lo,aS=Math.abs(S),wet=WX.wet||0,cob=window.__isCob&&sf>.8&&(c.cbT=(c.cbT||0)+dt)>.1?(c.cbT=0,c.cob=__isCob(c.x,c.z)?1:0):c.cob||0,sfK=(.32+.68*sf)*(cob?.91-.13*wet:1),G=15*(1+(.45+.8*Math.max(0,.95-ph.g))*clamp((14.5-Math.hypot(fwd,lat))/4.5,0,1))*ph.g*sfK*(1-.22*off);
+  const lo=ph.lo===undefined?.5:ph.lo,aS=Math.abs(S),wet=WX.wet||0,cob=window.__isCob&&sf>.8&&(c.cbT=(c.cbT||0)+dt)>.1?(c.cbT=0,c.cob=__isCob(c.x,c.z)?1:0):c.cob||0,sfK=(.32+.68*sf)*(cob?.91-.13*wet:1),G=15*(1+(.45+.8*Math.max(0,.95-ph.g))*clamp((14.5-Math.hypot(fwd,lat))/4.5,0,1))*ph.g*sfK*(1-.08*off);
   let r=c.yr||0,sp=Math.hypot(fwd,lat),fu=c.fu||0;const lt=inp.down?c.lt||0:Math.max(-.45,c.lt||0),kS=c.kS>0?.4:1,rec=c.rec||0,wC=c.cT>0?1-.95*clamp(1.4-sp/5,0,1):1;// rozando un muro despacio las gomas ceden: el coche resbala a lo largo en vez de clavarse
   // la zaga se va cediendo, no de golpe: volantazo de lado a lado, o volante a tope con gas un rato
   const FW=!ph.tr&&!(c.fkG>0)&&off<.4,lkM=clamp(.62-.24*lo-.16*wet-.22*off+(ph.tr?.3-.42*Math.max(wet,off):0)-(c.fkG>0?.3:0)+.16*(ph.m-1.3),.1,.9),sl=clamp((c.lk-lkM)*1.8,0,1)*(FW?.12:1);// tracción delantera a fondo en curva: se abre de morro; de zaga solo con latigazo, freno o tierra
@@ -6154,7 +6157,7 @@ function carDyn(c,inp,dt,ph,gas,push,S,sf,off,air,sH,fwd,lat,broken,gx,gz,mx){//
     if(!air){fwd+=(gx*fx+gz*fz)*h;lat+=(gz*fx-gx*fz)*h;
       if(gas)fwd=fwd<-.3?fwd+13*h:Math.max(0,fwd)+push*(c.dA?1-(ph.tr?0:.42)*c.dA:Math.sqrt(1-Math.min(.6,fu*fu*(ph.tr?.3:.45))))*h;
       else if(inp.down&&!broken){if(fwd>.2){fwd=Math.max(0,fwd-bA*(fwd<2.2?.5+.5*fwd/2.2:1)*h);c.stT=.22}else if((c.stT=Math.max(0,(c.stT||0)-h))<=0)fwd=Math.min(0,fwd)-Math.min(6,2.2-fwd*1.1)*(inp.fv||1)*h;else if(fwd>-1)fwd=0}
-      else{fwd*=1-Math.min(1,.2*c.eg.eb*h);if(Math.abs(fwd)<.7&&Math.abs(sH)<.3){fwd-=Math.sign(fwd)*Math.min(Math.abs(fwd),9*h)}}}// frenado por el motor; ya parado, se queda puesto el freno
+      else{fwd-=Math.sign(fwd)*Math.min(Math.abs(fwd),(.4+.075*c.eg.eb*Math.abs(fwd))*h);if(Math.abs(fwd)<.7&&Math.abs(sH)<.3){fwd-=Math.sign(fwd)*Math.min(Math.abs(fwd),9*h)}}}// frenado por el motor; ya parado, se queda puesto el freno
     fwd=fwd<-9?Math.min(-9,fwd+12*h):fwd>mx?Math.max(mx,fwd-14*h):fwd;
     sp=Math.hypot(fwd,lat);const u=Math.max(Math.abs(fwd),2.5),sg=fwd<0?-1:1,v2=sp*sp;
     // ruedas delanteras: despacio mandan por ángulo (radio de giro real); deprisa, por la fuerza que se les pide
@@ -6205,7 +6208,7 @@ function driveP(c,inp,dt){
   for(let i=0;i<(mo?1:2);i++){const q=mo?0:i?-1.3:1.3,kb=nearRoad(c.x+Math.cos(c.a)*q,c.z+Math.sin(c.a)*q,.15),k0=i?c.kr:c.kb;if(k0!==undefined&&kb!==k0&&sp>5&&!air){const k=Math.min(1,sp/24)*(mo?mo.dirt?.25:.45:.6);c.sv=(c.sv||0)+(kb?-.35:.5)*k;if(!c.drift){fwd-=fwd*.025*k;c.vx*=1-.025*k;c.vz*=1-.025*k;c.rec=Math.max(c.rec||0,.22*k)}}if(i)c.kr=kb;else c.kb=kb}
   // direccion: analogica con joystick, progresiva con teclado
   if(!cam.rv||mo)c.rvS=0;else if(Math.abs(K.sx||0)<.15)c.rvS=1;const an=c.rvS&&K.tq?-K.sx:K.sx||0,st=an?mo?an:Math.sign(an)*Math.pow(Math.abs(an),stX(c)):(inp.right?1:0)-(inp.left?1:0);// en coche el centro del mando se afina con la velocidad; el tope no cambia
-  c.steer=(c.steer||0)+(st-(c.steer||0))*(mo?Math.min(1,dt*(an?28:10-3*sF)):1-Math.exp(-dt*ph.st*(Math.abs(st)<Math.abs(c.steer||0)||st*c.steer<0?34:an?34:11-4*sF)));const S=clamp(c.steer,-1,1),aS=Math.abs(S);
+  c.steer=(c.steer||0)+(st-(c.steer||0))*(mo?Math.min(1,dt*(an?28:10-3*sF)):1-Math.exp(-dt*ph.st*(Math.abs(st)<Math.abs(c.steer||0)||st*c.steer<0?34:an?34:11-4*sF)*(mo||!an?1:1-.25*clamp((sp-12)/20,0,1))));const S=clamp(c.steer,-1,1),aS=Math.abs(S);
   // marchas: pequeno corte de empuje al cambiar
   let mM=1;
   {const sl=c.drift?.1+.3*Math.max(0,c.b||0):gas&&fwd<7&&acc>(mo?9:8)&&(c.lnT||0)>0&&(c.lnT||0)<.6?.25:0,q=mtr(c,gas,inp.down?1:0,fwd<0?fwd:Math.max(fwd,c.drift?sp:0),sl,air||c.bo>0?1:0,dt);mM=inp.nitro?.5+.5*q:q;c.gear=c.eg.g;c.shift=Math.max(0,c.eg.sh)}// coches y motos, el mismo cambio que se oye

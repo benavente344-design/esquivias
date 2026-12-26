@@ -45,7 +45,7 @@ Fuentes: ortofoto PNOA del IGN (`https://www.ign.es/wms-inspire/pnoa-ma`, capa `
 - [ ] 79 Plaza de España peatonal por dentro, con pivotes; solo residentes (lo dice el usuario). Excepción: el lado pegado al bar Casino sí es calzada abierta. Va con el 72.
 - [ ] 71 Motor de la segunda zona: terreno ampliado, carretera, carga por cercanía, tráfico, choque, mapa grande y GPS.
 - [ ] 72 Esquivias calcado: todo el término contra la ortofoto (edificios que faltan o sobran, calles, aparcamientos, arbolado, parcelas, solares).
-- [ ] 73 Sonido de motor y manejo de los coches.
+- [x] 73 Sonido de motor y manejo de los coches.
 - [ ] 74 Diseño de los coches. Leer antes las skills `threejs-materials-lighting` y `shader-programming`.
 - [ ] 75 Muñecos: cuerpo, cara, ropa, andar, correr, girar y subir al coche. Leer antes `physics-tuning` y `threejs-materials-lighting`.
 - [ ] 76 Fachadas y edificios singulares de Borox (iglesia, ayuntamiento, plaza…) y sus locales.

@@ -1,0 +1,7 @@
+module.exports=async p=>{const r=await p.evaluate(()=>{const E=__esq,{P,cars,K,edges}=E,W=__zau.WX;W.set('sol',true);W.mode='fija';window.__pista=null;const c=cars.find(c=>c.gti);cars.length=0;cars.push(c);const o={};
+const L=edges.filter(e=>e.w>=6&&e.len>20);
+for(const f of[18,39,60]){let n=0,paso=0,dentro=0,muro=0,tope=0,vm=0;const mal=[];for(let i=0;i<420;i++){const e=L[(i*37)%L.length],q=e.pts,j=2*((q.length/4)|0),x=(q[j]+q[(j+2)%q.length])/2,z=(q[j+1]+q[(j+3)%q.length])/2,a=i*2.399;if(E.insideB(x,z)||E.wallNear(x,z,1.6))continue;n++;
+for(const k in K)K[k]=(k=='sx'||k=='sy')?0:false;const v=57;Object.assign(c,{x,z,a,vx:v*Math.cos(a),vz:v*Math.sin(a),dmg:0,drift:0,steer:0,yr:0,lat:0,pf:v,air:0,vy:0,inT:0,rec:0,dl:0,ok:null,jt:null,eg:null,cT:0,gl:undefined,bo:0});P.car=c;P.x=x;P.z=z;E.wanted=0;K.up=true;let t=0,cr=0,w=0,hit=0;const d=1/f,m=Math.ceil(d/.026);
+while(t<1.2){for(let s=0;s<m;s++){const x0=c.x,z0=c.z,s0=c.dmg;E.step(d/m);const D=Math.hypot(c.x-x0,c.z-z0);vm=Math.max(vm,D*m/d);if(c.dmg>s0)hit=1;if(D<3)for(let u=1;u<=8;u++){const X=x0+(c.x-x0)*u/8,Z=z0+(c.z-z0)*u/8;if(E.insideB(X,Z))cr=1;if(E.wallNear(X,Z,.02))w=1}}c.dmg=0;P.car=c;t+=d}
+tope+=hit;if(cr){paso++;mal.push([x|0,z|0,+(a%6.283).toFixed(2)])}if(w)muro++;if(E.insideB(c.x,c.z))dentro++}
+o['fps '+f]={n,chocan:tope,cruza_edificio:paso,acaba_dentro:dentro,cruza_muro:muro,vmax:vm|0,mal:mal.slice(0,5)}}return o});for(const k in r)console.log(k,JSON.stringify(r[k]).replace(/"/g,''))}
