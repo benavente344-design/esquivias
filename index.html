@@ -536,7 +536,7 @@ for(const [c,ni,p] of D.roads.concat(EXT)){const w=p.w;for(let i=0;i+3<p.length;
   for(let ix=x0;ix<=x1;ix++)for(let iz=z0;iz<=z1;iz++)addCell(rgrid,cellKey(ix,iz),s)}}
 const segD2=(x,z,s)=>{const ex=s[2]-s[0],ez=s[3]-s[1],L2=ex*ex+ez*ez||1;let t=((x-s[0])*ex+(z-s[1])*ez)/L2;t=t<0?0:t>1?1:t;return(s[0]+ex*t-x)**2+(s[1]+ez*t-z)**2};
 // parcelas reservadas [x,z,giro,medio ancho,v0,v1]: mientras se construye el mundo cuentan como calzada para que no caigan arboles, vallas ni farolas
-const HIZ=[[...WP(-539.5,573.5),.611,14.6,-12,18.6],[...WP(-215,-460.5),2.443,11.6,-12,10.6],[...WP(-236,-633.8),3.0513,12*MK,-19.5,0],[...WP(-236,-633.8),3.0513,45*MK,-19,-9]],HZ={on:true};
+const HIZ=[[...WP(-539.5,573.5),.611,14.6,-12,18.6],[...WP(-215,-460.5),2.443,11.6,-12,10.6]],HZ={on:true};
 // glorietas con adorno real: su centro sale de los vértices del anillo en D.roads (circunferencia ajustada). t 1 = tierra (Camino de Azaña), 2 = cuadros de césped y losa (Carretera de Borox), 3 = césped con cerco de piedra (Miguel Delibes)
 const GLO=[];for(const [gx,gz,t] of [[-515,515,1],[372,567,2],[1131,197,3]]){let [x,z]=WP(gx,gz),R=0,q=[];for(const r of D.roads)if(t<3?r[2].rm:r[3]&&r[2].w===6)for(let i=0;i<r[2].length;i+=2)if(Math.hypot(r[2][i]-x,r[2][i+1]-z)<26)q.push([r[2][i],r[2][i+1]]);
  if(q.length<6)continue;const m=Math.min(...q.map(p=>Math.hypot(p[0]-x,p[1]-z)));q=q.filter(p=>Math.hypot(p[0]-x,p[1]-z)<m+(t<3?3.5:2));for(let k=0;k<60;k++){R=0;for(const p of q)R+=Math.hypot(p[0]-x,p[1]-z)/q.length;let a=0,b=0;for(const p of q){const d=Math.hypot(p[0]-x,p[1]-z)||1;a+=(d-R)/d*(p[0]-x);b+=(d-R)/d*(p[1]-z)}x+=a/q.length*1.6;z+=b/q.length*1.6}
@@ -1332,7 +1332,7 @@ function winDo(T,x1,z1,tx,tz,nx,nz,l,nb,o,fi,h,vs,hs,npl,cw,sd,kk){if(sd===undef
       if(L[7]&&!((fi===1||fi===2||fi===4)&&hueco(kk||17,0,0,5)<80)){const r0=Sx(wx-7),r1=Sx(wx+ww+8),D=.14,A=P(r0,D),B=P(r1,D),y0=Y(wy+wh+7),y1=Y(wy-9);cpC.set(FORJA[hueco(kk||17,0,0,6)%7]);cpQ=cpT.r[hueco(kk||17,0,0,7)%3];fqT(T,A,B,y0,y1,0,1,0,1);fqT(T,P(r0,0),A,y0,y1,0,.12,0,1);fqT(T,B,P(r1,0),y0,y1,0,.12,0,1);wdS.rej++}}}}}}
 // huecos de paso (portales, cocheras y portones de nave): delante no se planta mobiliario ni farolas
 // locales en naves: su frente se reserva antes de dibujar la nave, y donde va no hay portón, puerta, cuadro, bajante, valla, acopio ni árbol. LCF: puerta elegida a mano (la más cercana daba a otra calle)
-const LCR=new Map(),LCF={'Farmacia Fátima Nebot':[-4.6,-116.6],'M R Estilistas':[.6,-106],'Sara Peluquería y Estética':[-.5,-111],'Escuela de Boxeo Daniel Fadina':[31.4,78.7],'Ferretería Hermida':[36.5,75.3],'Recambios Luma':[-160.6,-378.3],'Hitoil, S.L.':[-165.7,-384.5],'DOS x DOS':[-579.5,180.2],'Parador Ruta Quijote':[706.9,147],'Magon Aceros':[-171,-199.7],'Sentidos Logopedia':[-186.1,-373],'Comercial MG-Clean':[331.7,555.8],'Subzero':[166.4,-10.2],'Pan Luismi':[145.3,-17.9],'Mercería Mari Carmen':[221.8,5.6],'La Flor de Esquivias':[106,-110.4],'Clínica Podológica':[151.4,163.8],'Salón de Estética':[-148,91],'Panificadora Esquiviana':[67.8,-70]},
+const LCR=new Map(),LCF={'Farmacia Fátima Nebot':[-4.6,-116.6],'M R Estilistas':[.6,-106],'Sara Peluquería y Estética':[-.5,-111],'Escuela de Boxeo Daniel Fadina':[31.4,78.7],'Ferretería Hermida':[36.5,75.3],'Recambios Luma':[-160.6,-378.3],'Hitoil, S.L.':[-165.7,-384.5],'DOS x DOS':[-579.5,180.2],'Parador Ruta Quijote':[706.9,147],'Magon Aceros':[-171,-199.7],'Sentidos Logopedia':[-186.1,-373],'Comercial MG-Clean':[331.7,555.8],'Subzero':[166.4,-10.2],'Pan Luismi':[145.3,-17.9],'Mercería Mari Carmen':[221.8,5.6],'La Flor de Esquivias':[106,-110.4],'Clínica Podológica':[151.4,163.8],'Salón de Estética':[-148,91],'Panificadora Esquiviana':[67.8,-70],'Lápiz y Color':[14.1,-59.5],'Joyería Relojería May':[-47.5,-225.9],'Frutas Javier Ocaña':[-207,-444.6],'Regalos Yoli':[-198,-447.2]},
  LCI=/^(mapfre|seguros|yepes|hermisan|autoesc|jarama|viajes|gestioland|foto|cdiego|publico|asesoria|guardia|graficas|nave|alfombras|atesq|fullgo|gallardo|marsan|magon|mpanel|dosxdos|embasur|gaper|indeca|floorq|cobra|hitoil|banco|servicio|taller|otro)$/;
 function lcFij(name){const q=LCF[name];if(!q)return null;let r=null,bd=9;const [x,z]=q,I=Math.floor(x/CS),J=Math.floor(z/CS);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const e of grid.get(cellKey(I+i,J+j))||[]){if(e[4]<3)continue;const ex=e[2]-e[0],ez=e[3]-e[1],L=Math.hypot(ex,ez);if(L<3.2)continue;const t=clamp(((x-e[0])*ex+(z-e[1])*ez)/L/L,1.6/L,1-1.6/L),px=e[0]+ex*t,pz=e[1]+ez*t,d=(px-x)**2+(pz-z)**2;if(d<bd){let ux=-ez/L,uz=ex/L;if(insideB(px+ux*.6,pz+uz*.6)){ux=-ux;uz=-uz}if(insideB(px+ux*.6,pz+uz*.6))continue;bd=d;r={e,px,pz,L,ex,ez,ux,uz}}}return r}
 const GATE=new Map(),gatePush=(x,z,tx,tz,nx,nz,w)=>{const k=Math.floor(x/8)+','+Math.floor(z/8),g=[x,z,tx,tz,nx,nz,w/2],l=GATE.get(k);l?l.push(g):GATE.set(k,[g])},
@@ -1616,7 +1616,7 @@ await paso(44);
  {const R0=[];for(const [name,sx,sz,kind,sty] of D.shops||[]){if(/^(colegio|campa|puntolimpio)$/.test(sty)||name==='Hidalgo Hotel Esquivias')continue;const b=lcFij(name)||pickShopWall(sx,sz,R0,[]);if(!b)continue;const {e,L,ux,uz}=b;R0.push({x:b.px,z:b.pz,ux,uz});if(e[4]>5&&LCI.test(sty||kind))continue;
   const n=NV.find(n=>pip(b.px-ux*.6,b.pz-uz*.6,n.out));if(!n)continue;n.rv=n.rv||[];
   // sitio a lo largo del muro: junto a su punto, sin partir una puerta pintada ni pisar a otro local
-  const tx=(e[2]-e[0])/L,tz=(e[3]-e[1])/L,w=Math.min(4.7,L-.5),lo=w/2+.2,hi=L-w/2-.2,u0=clamp((sx-e[0])*tx+(sz-e[1])*tz,lo,hi),dr=[];for(const [ax,az,ex,ez,o0,l] of n.w){const vx=(ex-ax)/l,vz=(ez-az)/l;if(Math.abs(vx*tx+vz*tz)>.99&&Math.abs((ax-e[0])*ux+(az-e[1])*uz)<.4)for(let p=10.6-o0;p<l;p+=12.8)if(p>0)dr.push((ax+vx*p-e[0])*tx+(az+vz*p-e[1])*tz)}
+  const tx=(e[2]-e[0])/L,tz=(e[3]-e[1])/L,w=Math.min(4.7,L-.5),lo=w/2+.2,hi=L-w/2-.2,[fx,fz]=LCF[name]||[sx,sz],u0=clamp((fx-e[0])*tx+(fz-e[1])*tz,lo,hi),dr=[];for(const [ax,az,ex,ez,o0,l] of n.w){const vx=(ex-ax)/l,vz=(ez-az)/l;if(Math.abs(vx*tx+vz*tz)>.99&&Math.abs((ax-e[0])*ux+(az-e[1])*uz)<.4)for(let p=10.6-o0;p<l;p+=12.8)if(p>0)dr.push((ax+vx*p-e[0])*tx+(az+vz*p-e[1])*tz)}
   let u=u0,bs=1e9;for(let i=-10;i<11;i++){const v=u0+i*.3;if(i&&(v<lo||v>hi))continue;const X=e[0]+tx*v,Z=e[1]+tz*v,s=Math.abs(i)*.3+(dr.some(p=>Math.abs(Math.abs(p-v)-w/2)<.62)?3:0)+(n.rv.some(r=>(r.px-X)**2+(r.pz-Z)**2<(w/2+r.w/2+.3)**2)?50:0);if(s<bs){bs=s;u=v}}
   const r={e,L,ux,uz,px:e[0]+tx*u,pz:e[1]+tz*u,w};n.rv.push(r);LCR.set(name,r);gatePush(r.px,r.pz,tx,tz,ux,uz,w)}LCR.fr=R0}
  const rvT=(n,x,z,m)=>!!n.rv&&n.rv.some(r=>{const a=x-r.px,b=z-r.pz;return Math.abs(a*r.ux+b*r.uz)<.6&&Math.abs(a*r.uz-b*r.ux)<r.w/2+m});
@@ -3200,49 +3200,35 @@ await paso(72);
   for(const u of [-2.6,2.6]){b(D,'#8a9094',u,1.2,-9.4,.06,2.2,.06);sg(u,2.1,-9.45,1.1,.55,PI,R.ent,1)}for(const e of [-3.2,3.2])for(const u of [-6.3,6.3])bol(s,u+e,-9.6);b(D,'#1f5fb4',10.3,.8,1.6,.5,1.4,.4);b(D,'#fff',10.04,1.1,1.6,.02,.4,.3);rect(10.3,1.6,.3,.25);papel(s,-8.4,sv-2.6,'#3d5a45');
   fle(-6.3,-8.9,PI/2,'#f4f2ea',.095);fle(6.3,-8.7,-PI/2,'#f4f2ea',.095);for(const u of [-4.4,4.4]){fle(u,cv-2.7,0,'#f4f2ea',.095);fle(u,cv+2.7,0,'#f4f2ea',.095)}for(let i=0;i<5;i++)gr(-10.7,2.9+0*i,-10.6,3,'#fff',.09);for(const u of [-10.8,-8.1])gr(u,3.2,u+.1,7.6,'#f4f2ea',.092);
   PL.push([-4.4,cv,13,12],[4.4,cv,13,12],[0,sv-4,14,7]);s.cierra();const p=s.wp(-9.4,5.6);__pk.push([p[0],p[1],HIZ[1][2]+PI,'sedan']);__gas.push({NM:'REPSOL',x:s.X,z:s.Z})}catch(e){console.error('repsol',e)}
- // ---- AHORRAMAS: ladrillo salmon, franja amarilla con rotulo rojo y verde, persianas grises y boca de aparcamiento; frente al Paseo de Galatea y entrada con aparcamiento al este ----
+ // ---- AHORRAMAS (P.º Galatea 48): todo da al paseo, como en su ficha de Google; de norte a sur, boca del aparcamiento cubierto, muro con dos persianas y entrada con marquesina. Al este no hay nada. EL CORTE CHINO (46): frente blanco con alero de teja de la nave de al lado ----
  const muro=(a,z)=>{const L=Math.hypot(z[0]-a[0],z[1]-a[1]);let nx=-(z[1]-a[1])/L,nz=(z[0]-a[0])/L,mx=(a[0]+z[0])/2,mz=(a[1]+z[1])/2;if(insideB(mx+nx*.8,mz+nz*.8)){nx=-nx;nz=-nz}return{L,an:Math.atan2(-nz,-nx),x:mx,z:mz,nx,nz,a,b:z}};
- try{const NV=NAV.find(n=>Math.abs(n.out[0]+301.9)<.1),H=(NV?NV.h:8)+1.5,AM='#eeb01f',CR='#e6cb95',DK='#23272e';
-  const cara=(m,L,s,paseo)=>{const {B,D,b,sg,luz}=s,yv=3.3,yc=yv+1.1,SA='#d39a72',S2='#c08a64',GP='#9aa0a3',GO='#83898c';
-   // ladrillo salmón con impostas; franja amarilla con el rótulo y persianas grises de lamas encima
-   const cuerpo=(a,z,h,d)=>{b(B,SA,(a+z)/2,h/2,-d/2,z-a,h,d);b(B,S2,(a+z)/2,h+.05,-d/2,z-a+.08,.12,d+.1);b(B,'#cfc5b4',(a+z)/2,.35,-d/2-.02,z-a,.7,d)},persiana=(u,y,w,h,d)=>{b(B,GP,u,y,-d,w,h,.06);for(let q=.16;q<h;q+=.32)b(D,GO,u,y-h/2+q,-d-.04,w,.05,.04)};
-   if(paseo){// entrada de aparcamiento a la izquierda según se mira, como en la foto
-    const G=8,g0=L/2-G,uc=L/2-G/2;b(B,'#17191c',uc,1.6,-.2,G,3.2,.4);for(const e of [-1,1])b(B,SA,uc+e*(G/2-.4),yv/2,-.35,.8,yv,.7);b(B,AM,uc,(yv+yc)/2,-.36,G+.1,yc-yv,.74);b(B,SA,uc,(yc+H)/2,-.33,G,H-yc,.64);persiana(uc,yc+1,G-.9,1.5,.68);b(B,AM,uc,H-1.15,-.38,G+.1,1.9,.8);b(B,DK,uc,H-.14,-.38,G+.16,.12,.86);
-    sg(uc,H-1.15,-.79,6,1.71,PI,R.aho);sg(uc,(yv+yc)/2,-.74,3.6,1.03,PI,R.aho);b(B,'#1b4f91',uc-G/2+.5,(yv+yc)/2,-.75,.5,.6,.03);
-    for(let i=0;i<12;i++)b(D,i%2?'#f4f4f0':'#c5201c',uc-2.94+i*.53,1.0,-.62,.53,.12,.07);for(const [e,k] of [[-1.7,'#c5201c'],[-.5,'#c5201c'],[.7,'#c5201c'],[1.9,'#1b4f91']]){D.push([CY(.3,.05,12),k,uc+e,2.78,-.45,PI/2]);D.push([CY(.2,.06,12),k==='#1b4f91'?'#1b4f91':'#f4f4f0',uc+e,2.78,-.46,PI/2])}
-    const n=3,w=(L-G)/n;for(let i=0;i<n;i++){const a=-L/2+w*i,h=H-2.6+i*.9;cuerpo(a,a+w,h,.4+i*.06);if(i!==1){b(B,'#e9e7e1',a+w/2,1.5,-.45-i*.06,Math.min(2.8,w-.9),3,.08);for(let q=.5;q<3;q+=.5)b(D,'#c9c7c0',a+w/2,q,-.5-i*.06,Math.min(2.8,w-.9),.03,.02)}else{b(B,AM,a+w/2,1.9,-.48,.9,1.2,.04);sg(a+w/2,2.1,-.51,.8,.23,PI,R.aho,1)}b(D,'#3a4046',a+w/2,h-1.1,-.5-i*.06,.3,.2,.16)}
-    return}
-   cuerpo(-L/2,L/2,H,.3);b(B,DK,0,yv/2,-.2,L-1.2,yv,.4);b(B,AM,0,(yv+yc)/2,-.33,L+.06,yc-yv,.68);b(B,AM,0,H-1.2,-.3,Math.min(L,11),2.1,.64);for(const e of [-1,1])persiana(e*L*.27,yc+.95,L*.36,1.3,.34);
-   const main=true,n=Math.floor((L-3)/2.6),w=(L-2.4)/n;for(let i=0;i<n;i++){const u=-L/2+1.2+w*(i+.5),dr=main&&(i===1||i===2);sg(u,dr?1.35:1.6,-.42,w-.12,dr?2.6:2.5,PI,dr?R.puer:R.gls);b(B,'#14171b',u-w/2,1.55,-.45,.11,2.9,.12);if(!dr){b(B,'#3a3f46',u,.2,-.43,w,.36,.08);if(i%4===3)sg(u-.5,1.5,-.44,1,1.3,PI,i%8===3?R.of1:R.of2,1)}}
-   sg(0,H-1.2,-.63,7,2,PI,R.aho);if(L>16)sg(main?-L/2+3:-L/2+4,yc+(H-yc)*.5,-.69,3.6,1.6,PI,R.abr);for(let u=-L/2+2;u<L/2-1;u+=3)luz(u,yv-.02,-.52,1.2,.12)};
-  // cara al paseo: solo el tramo sur, el resto sigue siendo de los otros negocios de la nave
-  const g0=muro(WP(-333.1,-641.1),WP(-301.9,-603.3)),f=t=>[g0.a[0]+(g0.b[0]-g0.a[0])*t,g0.a[1]+(g0.b[1]-g0.a[1])*t],m=muro(f(.4),f(.992)),s=site(m.x,m.z,m.an);cara(m,m.L,s,true);s.PL.push([-7,-2,13,7],[7,-2,13,7]);s.cierra();
-  const m2=muro(WP(-235,-623.6),WP(-236.9,-644.1)),L=m2.L,t=site(m2.x,m2.z,m2.an),{B,D,b,sg,gr,fle,luz,rect,PL}=t;cara(m2,L,t,false);
-  // marquesina de la entrada, aparcamiento, carros y mobiliario. u crece hacia un extremo y v negativo sale del edificio
-  const w0=(X,Z)=>{const dx=X-m2.x,dz=Z-m2.z;return[Math.sin(m2.an)*dx-Math.cos(m2.an)*dz,Math.cos(m2.an)*dx+Math.sin(m2.an)*dz]},[ue]=w0(...WP(-222,-600)),sd=Math.sign(ue);
-  const ud=-L/2+1.2+(L-2.4)/Math.floor((L-3)/2.6)*2;b(B,DK,ud,3.12,-1.5,6.2,.22,2);b(B,AM,ud,3.12,-2.52,6.3,.3,.06);for(const e of [-2.9,2.9])b(B,DK,ud+e,1.5,-2.3,.12,3,.12);luz(ud,2.99,-1.5,2.4,.3);gr(ud-2,-2.6,ud+2,-.7,'#4c5055',.115);
-  gr(-L/2-1,-19,L/2+1,-4.2,'#77787a',.08);gr(-L/2-1,-4.3,L/2+1,-.3,'#cfc9bd',.1);b(B,'#b7b2a6',0,.06,-4.25,L+2,.13,.14);
-  // acceso desde la calle sin salida
-  {const a=sd*(L/2+1),z=sd*(L/2+31*MK);gr(Math.min(a,z),-18.6,Math.max(a,z),-9.4,'#77787a',.08);for(let k=2;k<28*MK;k+=4)gr(a+sd*k,-13.7,a+sd*(k+1.8),-13.58,'#e8e6de',.1);fle(a+sd*8,-11.4,sd>0?PI:0,'#f4f2ea',.1);fle(a+sd*8,-16,sd>0?0:PI,'#f4f2ea',.1)}
-  const N=Math.floor((L+1)/2.6);for(let i=0;i<=N;i++)gr(-L/2-.4+i*2.6,-18.9,-L/2-.3+i*2.6,-14.2,'#f4f2ea',.1);gr(-L/2-.3,-18.8,-L/2+2.2,-14.3,'#3f6f9c',.09);gr(-L/2+2.3,-18.8,-L/2+4.8,-14.3,'#5a8f62',.09);sg(-L/2+1,1.9,-18.95,.6,.6,0,[704,160,40,40],1);
-  fle(2.4,-7,0,'#f4f2ea',.1);fle(7,-7,0,'#f4f2ea',.1);fle(2.4,-11.5,PI,'#f4f2ea',.1);fle(7,-11.5,PI,'#f4f2ea',.1);for(let k=0;k<7;k++)gr(ud-1.75+k*.6,-13.8,ud-1.4+k*.6,-4.4,'#f4f2ea',.1);
-  for(let u=-L/2+1;u<L/2;u+=1.7)if(Math.abs(u-ud)>2.4)bol(t,u,-3.9);
-  // cobertizo de carros
-  {const u=L/2-4.4;for(const a of [-1.9,1.9])for(const e of [-3.2,-1])b(D,DK,u+a,1.15,e,.06,2.2,.06);b(B,'#9fb6bf',u,2.3,-2.1,4.1,.07,2.6);b(B,AM,u,2.36,-3.42,4.15,.2,.05);for(let r=0;r<3;r++)for(let i=0;i<4;i++)carro(t,u-1.25+r*1.2,-2.9+i*.34,'#cf2331');rect(u,-2.1,1.95,1.1)}
-  papel(t,ud+3.7,-1.4,'#3d5a45');for(let i=0;i<4;i++)D.push([TOR,'#8a9296',L/2-9.4+i*.7,.1,-3,0,PI/2,0,1.2,2.6,1]);{const u=ud+5;b(D,'#6b4a2c',u,.48,-1.3,1.7,.07,.45);b(D,'#2c2f33',u-.7,.24,-1.3,.07,.45,.4);b(D,'#2c2f33',u+.7,.24,-1.3,.07,.45,.4)}
-  {const u=sd*(L/2+27*MK);b(B,DK,u,1.7,-7.8,.2,3.2,.2);b(B,AM,u,4.2,-7.8,.3,2,3.4);for(const e of [-1,1])sg(u+e*.17,4.45,-7.8,3.3,.95,e*PI/2,R.aho);b(B,'#9c0c24',u,2.72,-7.8,.3,.72,3.1);for(const e of [-1,1]){sg(u+e*.17,2.72,-7.8,3,.64,e*PI/2,R.chi);sg(u+e*.17,3.6,-7.8,1.2,.6,e*PI/2,R.ent)}rect(u,-7.8,.2,.2)}
-  // farolas del aparcamiento
-  for(const u of [-L/2+3,L/2-3]){B.push([CY(.08,6,6),'#3a4046',u,3,-14]);b(B,'#3a4046',u,6,-14,.2,.1,2.4);for(const e of [-1,1])luz(u,5.93,-14+e*1,.3,.7);rect(u,-14,.12,.12);PL.push([u,-14,15,14])}PL.push([0,-3,18,8]);
-  t.cierra();for(const [i,k] of [[3,'hatch'],[5,'sedan'],...(LITE?[]:[[6,'van']])]){const p=t.wp(-L/2+.95+i*2.6,-16.6);__pk.push([p[0],p[1],m2.an+(i%2?0:PI),k])}
-  {const p=t.wp(ud,0);__hf.Ahorramas={px:p[0],pz:p[1],nx:m2.nx,nz:m2.nz}}__hf.muros=[[...m.a,...m.b],[...m2.a,...m2.b]];// El Corte Chino: mismo edificio y misma fachada que Ahorramas, con su propia entrada y rotulo; delante, el aparcamiento comun
-  try{const mc=muro(f(.012),f(.392)),c=site(mc.x,mc.z,mc.an),L=mc.L,{B,D,b,sg,luz}=c,RJ='#9c0c24',yv=3.3,yc=4.9;
-   b(B,DK,0,yv/2,-.2,L,yv,.4);b(B,RJ,0,(yv+yc)/2,-.34,L,yc-yv,.68);b(B,'#d8d3c6',0,(yc+H)/2,-.3,L,H-yc,.6);b(B,DK,0,H+.06,-.33,L+.06,.14,.72);for(let i=1;i<5;i++)b(B,'#b9b3a4',-L/2+L*i/5,(yc+H)/2,-.61,.04,H-yc,.02);
-   sg(0,(yv+yc)/2,-.69,Math.min(6.6,L*.55),1.4,PI,R.chi);
-   const n=Math.floor((L-1.6)/2.4),w=(L-1.2)/n,d=n>>1;for(let i=0;i<n;i++){const u=-L/2+.6+w*(i+.5),dr=i===d||i===d-1;sg(u,dr?1.35:1.6,-.42,w-.12,dr?2.6:2.5,PI,dr?R.puer:R.gls);b(B,RJ,u-w/2,1.6,-.45,.12,3.2,.12);if(!dr)b(B,'#3a3f46',u,.2,-.43,w,.36,.08)}
-   for(let u=-L/2+2;u<L/2-1;u+=3)luz(u,yv-.02,-.55,1.2,.12);
-   // genero a la puerta: cubos, cestos y macetas
-   const ud=-L/2+.6+w*d;for(const [i,k] of [[0,'#2f7fc8'],[1,'#d8322a'],[2,'#e8b820'],[3,'#2f9e49']])D.push([CY(.17,.34,9),k,ud+w+.7+i*.42,.2,-.85]);b(D,'#8a5f3a',ud-w-1.2,.35,-.85,1.5,.06,.5);for(const e of [-.6,.6])b(D,'#6b4a2c',ud-w-1.2+e,.18,-.85,.06,.34,.45);for(let i=0;i<4;i++)D.push([SPH,['#e0406a','#4aa53a','#f0a818','#4aa53a'][i],ud-w-1.75+i*.37,.52,-.85,0,0,0,.16,.18,.16]);
-   c.PL.push([0,-2,13,7]);
+ try{const NC=D.b[1974],AM='#eeb01f',DK='#23272e',SA='#d39a72',S2='#c08a64',GP='#9aa0a3',GO='#83898c',WH='#e9e7e1',H=8.6,yv=3.3,yc=yv+1.1;
+  const g0=muro(WP(-333.1,-641.1),WP(-301.9,-603.3)),f=t=>[g0.a[0]+(g0.b[0]-g0.a[0])*t,g0.a[1]+(g0.b[1]-g0.a[1])*t],m=muro(f(.012),f(.992)),m2=muro(WP(-235,-623.6),WP(-236.9,-644.1)),L=m.L,s=site(m.x,m.z,m.an),{B,D:Q,b,sg,luz,PL}=s;
+  // u crece hacia el norte (izquierda según se mira) y v negativo sale a la acera. alto: el cuerpo sobresale de la cubierta con su fondo, no como un cartel
+  const cuerpo=(a,z,h,d,alto)=>{b(B,SA,(a+z)/2,h/2,-d/2,z-a,h,d);b(B,S2,(a+z)/2,h+.05,alto?2.2:-d/2,z-a+.08,.12,alto?4.7+d:d+.1);b(B,'#cfc5b4',(a+z)/2,.35,-d/2-.02,z-a,.7,d);if(alto)b(B,SA,(a+z)/2,(h+4.5)/2,2.2,z-a-.02,h-4.5,4.6)},persiana=(u,y,w,h,d)=>{b(B,GP,u,y,-d,w,h,.06);for(let q=.16;q<h;q+=.32)b(Q,GO,u,y-h/2+q,-d-.04,w,.05,.04)};
+  const G=8,uc=L/2-G/2,u1=L/2-G,u2=u1-5.4,u3=-7.2,u4=-15,ud=-11;
+  b(B,'#17191c',uc,1.6,-.2,G,3.2,.4);for(const e of [-1,1])b(B,SA,uc+e*(G/2-.4),yv/2,-.35,.8,yv,.7);b(B,AM,uc,(yv+yc)/2,-.36,G+.1,yc-yv,.74);b(B,SA,uc,(yc+H)/2,-.33,G,H-yc,.64);b(B,SA,uc,(4.5+H)/2,2.2,G-.02,H-4.5,4.6);persiana(uc,yc+1,G-.9,1.5,.68);b(B,AM,uc,H-1.15,-.38,G+.1,1.9,.8);b(B,DK,uc,H-.14,-.38,G+.16,.12,.86);
+  sg(uc,H-1.15,-.79,6,1.71,PI,R.aho);sg(uc,(yv+yc)/2,-.74,3.6,1.03,PI,R.aho);b(B,'#1b4f91',uc-G/2+.5,(yv+yc)/2,-.75,.5,.6,.03);
+  for(let i=0;i<12;i++)b(Q,i%2?'#f4f4f0':'#c5201c',uc-2.94+i*.53,2.4,-.62,.53,.12,.07);for(const [e,k] of [[-1.7,'#1b4f91'],[-.5,'#c5201c'],[.7,'#c5201c'],[1.9,'#c5201c']]){Q.push([CY(.3,.05,12),k,uc+e,2.88,-.66,PI/2]);Q.push([CY(.2,.06,12),k==='#1b4f91'?k:'#f4f4f0',uc+e,2.88,-.67,PI/2])}
+  // muro ciego con salida de emergencia, y dos persianas de carga
+  cuerpo(u2,u1,H-.5,.4,1);{const u=u1-1.7;b(B,WH,u,1.1,-.43,1.3,2.2,.06);b(Q,AM,u,1.75,-.47,.9,.7,.03);for(const e of [0,.7])b(Q,'#8b8f90',u-1.6-e,5.9,-.42,.45,.6,.04)}
+  cuerpo(u3,u2,6.7,.4);const up=[u2-2.1,u2-5.7];for(const u of up)persiana(u,1.75,2.9,3.5,.42);b(B,AM,up[1],3.72,-.5,3.1,.5,.2);sg(up[1],3.72,-.62,1.6,.45,PI,R.aho,1);
+  // vallas blancas pegadas al muro
+  for(const [a,z] of [[u1-3.2,u1-.3],[up[0]-1.5,up[0]+1.5],[up[1]-1.5,up[1]+1.5]]){const v=-.57;for(const y of [.18,.95])b(B,'#eceeee',(a+z)/2,y,v,z-a,.05,.05);for(let u=a;u<=z+.01;u+=.29)b(Q,'#eceeee',u,.55,v,.03,.8,.03)}
+  // entrada: marquesina amarilla, puertas y el rótulo grande arriba
+  cuerpo(u4,u3,H-.4,.5,1);for(const e of [-1,1]){sg(ud+e*1.08,1.35,-.54,2.1,2.6,PI,R.puer);sg(ud+e*2.9,1.6,-.54,1.4,2.5,PI,R.gls)}b(B,DK,ud,3.1,-.85,6.4,.2,.8);b(B,AM,ud,3.32,-.87,6.5,.6,.88);sg(ud,3.32,-1.33,1.9,.54,PI,R.aho,1);luz(ud,2.98,-.9,3,.3);
+  b(B,AM,ud,H-1.1,-.6,6.6,1.9,.3);sg(ud,H-1.1,-.77,6,1.71,PI,R.aho);sg(u4+.9,1.9,-.55,1,1.3,PI,R.of1,1);
+  cuerpo(-L/2,u4,6.2,.4);{const w=u4+L/2;sg((u4-L/2)/2,1.7,-.43,w-.7,2.3,PI,R.gls);b(B,AM,(u4-L/2)/2,3.15,-.44,w-.5,.4,.1)}
+  PL.push([uc,-2,11,7],[ud,-2,11,7]);s.cierra();{const p=s.wp(ud,0);__hf.Ahorramas={px:p[0],pz:p[1],nx:m.nx,nz:m.nz}}__hf.muros=[[...m.a,...m.b],[...m2.a,...m2.b]];
+  try{const q=NC[2][0],mc=muro([q[0],q[1]],[q[2],q[3]]),c=site(mc.x,mc.z,mc.an),L=mc.L,{B,D,b,sg,luz}=c,RJ='#8d1a24',BL='#f1efe9',H=NC[3]+.15,ud=-L/2+1.9;
+   b(B,BL,0,H/2,-.15,L,H,.3);b(B,'#a9623f',0,H+.1,-.3,L+.3,.18,.9);for(let u=-L/2;u<=L/2;u+=.36)D.push([CY(.1,.5,6),'#b56a44',u,H+.16,-.62,PI/2]);
+   sg(.2,H-1.45,-.34,8.2,1.76,PI,R.chi);b(B,'#b3202c',-.1,3.75,-.33,2.3,3.5,.07);for(let i=0;i<8;i++)b(D,'#f0dca0',-.1,5.15-i*.4,-.38,1.9-(i%3)*.3,.17,.02);
+   for(const u of [2.4,4.5]){b(B,'#3b4248',u,4.3,-.31,1.4,1.1,.05);for(let i=0;i<6;i++)b(D,'#e4e2dc',u-.6+i*.24,4.3,-.37,.03,1.1,.03);sg(u,1.45,-.33,1.7,2.1,PI,R.gls)}
+   // entrada en la esquina sur, bajo el vuelo de la planta alta
+   sg(ud,3.3,-.33,3.1,1.3,PI,R.gls);sg(ud,1.3,-.34,2.3,2.5,PI,R.puer);b(B,BL,ud,4.15,-.6,3.6,.25,.7);luz(ud,4,-.65,1.6,.3);
+   // verja granate delante del resto de la fachada
+   {const a=ud+1.9,z=L/2-.1,v=-1.5;for(const y of [.3,1.25])b(B,RJ,(a+z)/2,y,v,z-a,.06,.06);for(let u=a;u<=z;u+=.3)b(D,RJ,u,.75,v,.04,1.5,.04);b(B,'#cdc7ba',a+.5,.65,v,.9,1.3,.4);b(B,RJ,a+.5,1.34,v,1,.1,.5);c.pared(a,v,z,v)}
+   c.PL.push([ud,-2,9,7]);
    c.cierra();{const p=c.wp(ud,0);__hf['El Corte Chino']={px:p[0],pz:p[1],nx:mc.nx,nz:mc.nz}}__hf.muros.push([...mc.a,...mc.b])}catch(e){console.error('corte chino',e)}}catch(e){console.error('ahorramas',e)}
  // ---- DIA (C/ Finados 20): fachada gris sin lunas ni toldos, cubo rojo y banderola; la entrada, con persiana negra, en el lateral, donde hay acera ----
  try{const NG='#22252a',RJ='#e2121f';
