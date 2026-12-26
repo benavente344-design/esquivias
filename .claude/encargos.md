@@ -21,7 +21,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [ ] 24 Avisos del centro de la pantalla que se pisan: consejo de policía, «Estilo +50 €», «SALTO…» y «Hacer misión» sobre el cartel del local. Una cola, un sitio cada uno.
 
 ## APK 20: vehículos (uno cada vez)
-- [x] 30 furgoneta · [x] 31 tractor · [x] 32 quad · [ ] 33 bici · [ ] 34 autobús. Anclas: `CB`, `CBART`, `cbGeo`, `cbLejos`, `carDyn`; quad y bici, `MOTO_DEF`.
+- [x] 30 furgoneta · [x] 31 tractor · [x] 32 quad · [x] 33 bici · [ ] 34 autobús. Anclas: `CB`, `CBART`, `cbGeo`, `cbLejos`, `carDyn`; quad y bici, `MOTO_DEF`.
 
 ## APK 21: pueblo vivo
 - [x] 40 Gente según la hora y animales · [ ] 41 Feria, verbena y fuegos · [ ] 42 Partido de fútbol
