@@ -2469,7 +2469,7 @@ const haloMat=new THREE.MeshBasicMaterial({map:haloTex,color:'#ffd58a',transpare
  const o=new THREE.Object3D(),mk=(g,L,cast)=>{if(!L.length)return;const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({vertexColors:true}),L.length);
   L.forEach((q,i)=>{o.position.set(q[0],0,q[1]);o.rotation.set(0,q[2],0);o.scale.set(1,1,1);o.updateMatrix();m.setMatrixAt(i,o.matrix);if(g!==gO)m.setColorAt(i,cN.set(q[3]?'#8f959c':'#ffffff'))});m.castShadow=cast;m.receiveShadow=true;scene.add(m)},cN=new THREE.Color();
  // el banco mira hacia la calzada (su eje largo es el X local)
- mk(gB,Bn,true);mk(gN,Nn,false);mk(gO,On,false);window.__furn=[Bn.length,Nn.length,On.length,Bn];
+ mk(gB,Bn,true);mk(gN,Nn,false);mk(gO,On,false);window.__furn=[Bn.length,Nn.length,On.length,Bn,Nn,On];
  // centro de la glorieta de la carretera de Borox: basa escalonada de ladrillo, como la mancha cuadrada de la foto aérea
  for(const g of window.__glo||[])if(g.t===2){const a=-.175,m=new THREE.Mesh(mergeParts([[BX,'#a8664e',0,.55,0,0,a,0,3,.34,3],[BX,'#96573f',0,.86,0,0,a,0,2.1,.32,2.1],[BX,'#cfc6b4',0,1.06,0,0,a,0,2.2,.09,2.2],[BX,'#a8664e',0,1.36,0,0,a,0,1.15,.56,1.15],[BX,'#cfc6b4',0,1.68,0,0,a,0,1.32,.1,1.32]]),new THREE.MeshLambertMaterial({vertexColors:true}));m.position.set(g.x,0,g.z);m.castShadow=m.receiveShadow=true;scene.add(m);
   const c=Math.cos(a)*1.5,d=Math.sin(a)*1.5,Q=[[-c-d,-d+c],[c-d,d+c],[c+d,d-c],[-c+d,-d-c]].map(q=>[g.x+q[0],g.z+q[1]]);for(let i=0;i<4;i++){const A=Q[i],B=Q[(i+1)%4];for(const k of new Set([A,B].map(q=>cellKey(Math.floor(q[0]/CS),Math.floor(q[1]/CS)))))addCell(grid,k,[A[0],A[1],B[0],B[1],0])}}
@@ -3467,7 +3467,7 @@ BARS.forEach((b,bi)=>{if(/Club/.test(b.s.name))return;const s=b.s,lx=-s.nz,lz=s.
     for(const d of [-1,1]){const q=at(a,l+d*.71),m=at(a,l);(s.ch=s.ch||[]).push([q[0],q[1],m[0],m[1]]);add(chS,col,a,l+d*.7,.45);add(chB,col,a,l+d*.89,.66);for(const e of [-.17,.17])for(const h of [.54,.87])add(chL,barDark,a+e,l+d*h,.225)}
     if(a>1){add(parP,barDark,a,l,1.3);add(parG,parM[bi%3],a,l,2.45)}}
   // dos toneles junto a la puerta donde la acera es estrecha
-  if(!n)for(const l of [-hw-.4,hw+.4])if(ok(.75,l,.05)&&ok(.35,l,.05)){n++;barrilG.forEach((g,i)=>add(g,barrilM[i],.4,l,.475));{const m=at(.4,l);for(const e of [-1,1]){const q=at(.82,l+e*.5);if(!insideB(q[0],q[1])&&!calz(q[0],q[1],.05))(s.br=s.br||[]).push([q[0],q[1],m[0],m[1]])}}add(barBottleG,barBotG,.4,l+.08,1.07)}
+  if(!n)for(const l of [-hw-.4,hw+.4])if(ok(.75,l,.05)&&ok(.35,l,.05)){n++;barrilG.forEach((g,i)=>add(g,barrilM[i],.4,l,.475));{const m=at(.4,l);for(const e of [-1,1]){const q=at(.82,l+e*.5);if(!insideB(q[0],q[1])&&!calz(q[0],q[1],.05))(s.br=s.br||[]).push([q[0],q[1],m[0],m[1]])}(s.mb=s.mb||[]).push([m[0],m[1],.32])}add(barBottleG,barBotG,.4,l+.08,1.07)}
   __bars.push([s.x,s.z,n,s.nx,s.nz])});
 // tick de bares: aviso al llegar a pie a la puerta
 function barTick(dt,ref){
@@ -4659,6 +4659,8 @@ function hAnim(L,A,x,z,a,down,dt,dc){
   if(L.dog&&dc<110&&!down&&!sit)hDog(L,A,x,z,a,dt)}
 const HGL=[.32,.3,.28],HPH=[.05,.05,.07],HCG=[.9,.88,.84],HWD=[.16,.08,.04];
 // con lluvia la gente se pone el chubasquero o las plumas; solo se cambia al recolocarse, fuera de la vista
+// abrigo: con lluvia todos los que tienen; de noche, algo más de la mitad
+function hAbr(p){return RNW>.2||NF>.5&&hsh((p.rank||0)*97,(p.slot||0)*7.3,5.1)<.6?1:0}
 function hRopa(L,k){if(!L.w||L.wi===k)return;const w=L.w[k];L.wi=k;L.tc=w[0];L.ua=w[1];L.fa=w[2];L.sst=w[3];L.xo=w[4];L.fx=w[5];L.hem=w[6]}
 function hDog(L,A,x,z,a,dt){const G=HM.G,fx=Math.cos(a),fz=Math.sin(a),dsd=L.gA?-.6:.6,tx=x+fx*.95-fz*dsd,tz=z+fz*.95+fx*dsd;let D=A.dog;if(!D)D=A.dog={x:tx,z:tz,a,ph:0,sp:0};
   const dx=tx-D.x,dz=tz-D.z,k=Math.min(1,dt*3),nx=D.x+dx*k,nz=D.z+dz*k,d=Math.hypot(nx-D.x,nz-D.z);D.sp+=((dt>0?d/dt:0)-D.sp)*Math.min(1,dt*8);
@@ -4678,7 +4680,7 @@ let RNW=0;const tramo=(T,h)=>{let i=0;while(i<T.length-2&&h>=T[i+2])i+=2;const j
  pedLvl=nf=>tramo(HGEN,hour)*(1-.15*nf)*(1-.55*RNW),
  // niños: en clase por la mañana y en casa de noche; mayores: se recogen antes. Los que pasean al perro salen a primera hora y al anochecer
  HSAL=()=>hour>13.75&&hour<14.6||hour>8.55&&hour<9.1,edadF=L=>{const h=hour;if(L.age==='k')return HSAL()?1.4:h>=9.1&&h<13.75||h>=22.2||h<8?0:1;if(L.age==='o')return h>=22.5||h<7?.25:1;return L.dog&&(h>7&&h<9.5||h>19.5&&h<23.6)?1.8:1},
- pedFuera=(p,nf)=>(p.mem||p.lead)&&hour>1.2&&hour<6||p.rank>pedLvl(nf)*edadF(p.L);
+ pedFuera=(p,nf)=>p.L&&p.L.role==='obra'&&(hour<6.5||hour>20.5)||(p.mem||p.lead)&&hour>1.2&&hour<6||p.rank>pedLvl(nf)*edadF(p.L);
 // misma persona, otra edad: solo se cambia al recolocarla lejos o a la espalda. El aspecto se guarda, no se crea dos veces
 function pedEdad(p,k){if(p.lead||p.mem||p.bar)return;const L0=p.L0||(p.L0=p.L);if(L0.dog||L0.role&&k)return;let L=L0;if(k&&L0.age!==k){const q='L'+k;L=p[q]||(p[q]=hLook(false,k));if(L.dog){L.dog=false;HM.dogs--}}if(L!==p.L){p.L=p.mesh.L=L;p.A.F=null;p.A.ff=0}}
 // sitios con su hora: compras por la mañana, terraza a mediodía y por la tarde, colegio a la entrada y a la salida, iglesia a la hora de misa y bancos al sol
@@ -4720,8 +4722,8 @@ function hCands(ref,r0,r1){hSpots();const out=[],c0=Math.floor((ref.x-r1)/HCS),c
   for(let i=c0;i<=c1;i++)for(let j=d0;j<=d1;j++){const l=HSG.get(i+','+j);if(l)for(const sp of l){const d2=(sp.x-ref.x)**2+(sp.z-ref.z)**2;if(d2>=r0*r0&&d2<=r1*r1)out.push(sp)}}return out}
 function hPick(c,ref,noView){for(let t=0;t<20;t++){const sp=c[(Math.random()*c.length)|0];if(Math.random()*6>vidaW(sp))continue;if(noView&&(sp.x-ref.x)**2+(sp.z-ref.z)**2<85*85&&pedInView(sp.x,sp.z))continue;return sp}return null}
 function hPlace(p,sp){const dir=Math.random()<.5?1:-1,s=clamp(sp.s+(Math.random()-.5)*16,1,sp.e.len-1),ss=dir>0?s:sp.e.len-s,sd0=Math.random()<.5?1:-1,side=swAt(sp.e,ss,dir,sd0)&&swQ(sp.e,dir,sd0)>=.5?sd0:-sd0;if(!(swAt(sp.e,ss,dir,side)&&swQ(sp.e,dir,side)>=.5&&swQ(sp.e,dir,side)*sp.e.len>22))return false;{let run=0;for(const k of [1,-1])for(let i=1;i<=5;i++){const t=ss+k*i*3;if(t<0||t>sp.e.len||!swAt(sp.e,t,dir,side))break;run+=3}if(run<12)return false}for(const o of peds)if(!o.hid&&o!==p&&o.e===sp.e){const dx=o.x-sp.x,dz=o.z-sp.z;if(dx*dx+dz*dz<9&&Math.random()<.7)return false}
-  const o0=[p.e,p.dir,p.s,p.side];p.e=sp.e;p.dir=dir;p.s=ss;p.side=side;const q=pedPt(p,false);if(insideB(q.x,q.z)){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}if(p.of<.3&&sp.w<9&&Math.random()<.85){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}p.cz=-1;p.xt=undefined;p.pe=null;p.sdT=0;p.trap=p.bn=0;p.x=q.x;p.z=q.z;p.a=Math.atan2(q.tz,q.tx);p.flee=0;p.down=0;pedActEnd(p);p.os=p.of>-5?p.of:-.35;p.ot=0;p.dg=0;if(p.A){p.A.lx=p.x;p.A.lz=p.z;p.A.spd=0;p.A.ff=0;hRopa(p.L,RNW>.2?1:0)}
-  if(p.mem)for(const m of p.mem){const lg=m.lag||.4,s2=Math.max(0,p.s-lg),q2=1;m.e=p.e;m.dir=p.dir;m.s=s2;m.side=p.side;const r=pedPt(m,false);m.x=r.x;m.z=r.z;m.a=p.a;m.flee=0;m.down=0;m.hid=p.hid||pedFuera(m,NF);if(m.A){m.A.lx=m.x;m.A.lz=m.z;m.A.spd=0;m.A.ff=0;hRopa(m.L,RNW>.2?1:0)}}
+  const o0=[p.e,p.dir,p.s,p.side];p.e=sp.e;p.dir=dir;p.s=ss;p.side=side;const q=pedPt(p,false);if(insideB(q.x,q.z)){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}if(p.of<.3&&sp.w<9&&Math.random()<.85){p.e=o0[0];p.dir=o0[1];p.s=o0[2];p.side=o0[3];return false}p.cz=-1;p.xt=undefined;p.pe=null;p.sdT=0;p.trap=p.bn=0;p.x=q.x;p.z=q.z;p.a=Math.atan2(q.tz,q.tx);p.flee=0;p.down=0;pedActEnd(p);p.os=p.of>-5?p.of:-.35;p.ot=0;p.dg=0;if(p.A){p.A.lx=p.x;p.A.lz=p.z;p.A.spd=0;p.A.ff=0;hRopa(p.L,hAbr(p))}
+  if(p.mem)for(const m of p.mem){const lg=m.lag||.4,s2=Math.max(0,p.s-lg),q2=1;m.e=p.e;m.dir=p.dir;m.s=s2;m.side=p.side;const r=pedPt(m,false);m.x=r.x;m.z=r.z;m.a=p.a;m.flee=0;m.down=0;m.hid=p.hid||pedFuera(m,NF);if(m.A){m.A.lx=m.x;m.A.lz=m.z;m.A.spd=0;m.A.ff=0;hRopa(m.L,hAbr(m))}}
   return true}
 function pedReloc(ref,nf){let c=null,n=0,cu=0,qm=.45;if(HSAL()&&RNW<.5)for(const s of HCOL)if((s[0]-ref.x)**2+(s[1]-ref.z)**2<170*170){qm=.8;for(const p of peds)if(!p.hid&&!p.bar&&p.rank<.8&&p.L.age!=='k'&&(p.x-s[0])**2+(p.z-s[1])**2<110*110&&!pedInView(p.x,p.z))pedEdad(p,'k')}for(const p of peds)if(!p.hid&&!p.bar&&(p.x-ref.x)**2+(p.z-ref.z)**2<120*120)cu++;
   for(const p of peds){if(p.bar||p.lead||p.rank===undefined||p.flee>0||p.down>0)continue;const d2=(p.x-ref.x)**2+(p.z-ref.z)**2;if(p.trap?pedInView(p.x,p.z):d2<120*120||(d2<155*155&&pedInView(p.x,p.z)))continue;
@@ -4769,16 +4771,22 @@ function pedTurn(p){let b=null,bd=1e9;for(const s of [1,-1]){p.side=s;const q=pe
 // giro del cuerpo con velocidad maxima: media vuelta en ~0,7 s, no de un latigazo
 function pedGiro(p,a,k,dt){const w=(p.flee>0?11:4.6)*dt;p.a+=clamp(angDiff(p.a,a)*Math.min(1,dt*k),-w,w)}
 function pedMove(p,q,v,dt){const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);p.lagD=d;if(d<1e-4)return;if(!(p.flee>0))v*=clamp(.45+1.1*(dx*Math.cos(p.a)+dz*Math.sin(p.a))/d,.12,1);const st=Math.min(d,v*(d>.5?1.4:1.15)*dt);p.x+=dx/d*st;p.z+=dz/d*st;
-  if(insideB(p.x,p.z)){if(!insideB(q.x,q.z)&&(d<1.3||p.okx===undefined||!pedInView(p.x,p.z))){p.x=q.x;p.z=q.z}else if(p.okx!==undefined){p.x=p.okx;p.z=p.okz}return}const x1=p.x-dx/d*st,z1=p.z-dz/d*st;collide(p,.3);if(!insideB(p.x,p.z)){p.okx=p.x;p.okz=p.z}
+  if(insideB(p.x,p.z)){if(!insideB(q.x,q.z)&&(d<1.3||p.okx===undefined||!pedInView(p.x,p.z))){p.x=q.x;p.z=q.z}else if(p.okx!==undefined){p.x=p.okx;p.z=p.okz}return}const x1=p.x-dx/d*st,z1=p.z-dz/d*st;mobil(p,.2);collide(p,.3);if(!insideB(p.x,p.z)){p.okx=p.x;p.okz=p.z}
   {const mv=(p.x-x1)*dx/d+(p.z-z1)*dz/d;p.ox=d>.3&&mv<st*.35?Math.min(2.6,(p.ox||0)+1.8*dt):Math.max(0,(p.ox||0)-.6*dt);p.blk=mv<st*.35}
   if(d>.8&&p.blk||d>14){p.stk=(p.stk||0)+dt;if(p.stk>3.5){p.stk=0;if(!pedInView(p.x,p.z)||d>9){p.x=q.x;p.z=q.z;p.ox=0}else if(!p.lead){p.dir=-p.dir;p.side=-p.side;p.s=p.e.len-p.s;p.cz=-1;/* y retoma la calle por donde está, no por donde debería ir */{const s0=p.s;let b=1e9;for(let u=-12;u<=12;u+=.8){const s=clamp(s0+u,0,p.e.len),o=pointOn(p.e,s,p.dir,0),k=(o.x-p.x)**2+(o.z-p.z)**2;if(k<b){b=k;p.s=s}}}p.xt=undefined;pedPlan(p)}}}else p.stk=0}
 function pedFollow(p){const L=p.lead;if(!L||L.down>0||L.flee>0||p.flee>0||p.down>0){p.lead=null;return false}p.v=L.v;if(L.e!==p.e){p.e=L.e;p.dir=L.dir;p.side=L.side}p.s=Math.max(0,L.s-p.lag);return true}
 
 // ---- caminar sin engancharse: el carril lateral se elige mirando un poco adelante, cambia poco a poco y esquiva coches quietos y peatones
 let STC=[],stT=0;
+// mobiliario que frena a quien va a pie (los coches no lo notan): farolas, papeleras, bolardos, bancos, veladores, sillas y toneles. Cada círculo se apunta en todas las casillas de 3 m que toca, y solo se mira una
+let MOB=null;function mobIni(){MOB=new Map();const add=(x,z,r,s)=>{const R=r+.45,o=[x,z,r,s||0];for(let i=Math.floor((x-R)/3);i<=Math.floor((x+R)/3);i++)for(let j=Math.floor((z-R)/3);j<=Math.floor((z+R)/3);j++){const k=i*20011+j,l=MOB.get(k);if(l)l.push(o);else MOB.set(k,[o])}},F=window.__furn||[];
+  for(const l of LAMPS)add(l[0],l[1],.11,1);for(const q of F[4]||[])add(q[0],q[1],.25,1);for(const q of F[5]||[])add(q[0],q[1],.1,1);for(const q of F[3]||[])for(const u of [-.62,-.2,.2,.62])add(q[0]+Math.cos(q[2])*u,q[1]-Math.sin(q[2])*u,.24);
+  for(const s of SHOPS){for(const q of s.mb||[])add(q[0],q[1],q[2]);if(s.ch)s.ch.forEach((q,i)=>{add(q[0],q[1],.24);if(!(i&1))add(q[2],q[3],.36)})}window.__mob=MOB}
+function mobil(o,r,g){if(!MOB)mobIni();const l=MOB.get(Math.floor(o.x/3)*20011+Math.floor(o.z/3));if(!l)return false;let h=false;for(let i=0;i<l.length;i++){const q=l[i],dx=o.x-q[0],dz=o.z-q[1],R=q[2]+r,d2=dx*dx+dz*dz;if(d2<R*R&&d2>1e-8){const d=Math.sqrt(d2);o.x=q[0]+dx/d*R;o.z=q[1]+dz/d*R;h=true;if(g&&q[3]){/* suelto y de frente: lo rodea en vez de clavarse */const c=Math.cos(o.a),s=Math.sin(o.a),f=-(dx*c+dz*s)/d,k=dx*s-dz*c<0?1:-1;if(f>.5){o.x-=s*k*g*f;o.z+=c*k*g*f}}}}return h}
+function mobEn(x,z,r){if(!MOB)mobIni();const l=MOB.get(Math.floor(x/3)*20011+Math.floor(z/3));if(l)for(let i=0;i<l.length;i++){const q=l[i],dx=x-q[0],dz=z-q[1],R=q[2]+r;if(dx*dx+dz*dz<R*R)return true}return false}
 function pedBlk(x,z,r){for(const c of STC){const dx=x-c.x,dz=z-c.z;if(dx*dx+dz*dz>9)continue;const ca=Math.cos(c.a),sa=Math.sin(c.a);if(Math.abs(dx*ca+dz*sa)<2.1+r&&Math.abs(dz*ca-dx*sa)<.9+r)return true}return false}
 const PEDO2=[1.15,.85,.55,.3,0,-.35,-.7,-1.1,-1.5,-1.9,-2.3,-2.8];
-function pedLane(p){const e=p.e,w2=e.w/2,sd=p.side,ok=(s,o,r)=>{const q=pointOn(e,clamp(s,0,e.len),p.dir,sd*(w2+o));return!insideB(q.x,q.z)&&!wallNear(q.x,q.z,r)&&!pedBlk(q.x,q.z,.3)&&(o<-.7||!nearRoad(q.x,q.z,-.8))};
+function pedLane(p){const e=p.e,w2=e.w/2,sd=p.side,ok=(s,o,r)=>{const q=pointOn(e,clamp(s,0,e.len),p.dir,sd*(w2+o));return!insideB(q.x,q.z)&&!wallNear(q.x,q.z,r)&&!pedBlk(q.x,q.z,.3)&&!mobEn(q.x,q.z,.2)&&(o<-.7||!nearRoad(q.x,q.z,-.8))};
   for(const o of PEDO2)if(w2+o>.3&&ok(p.s,o,.36)&&ok(p.s+1.1,o,.36)&&ok(p.s-.4,o,.32))return o===1.15&&p.L?1.15-.7*(p.L.seed%1):o;
   for(const o of PEDO2)if(w2+o>.3&&ok(p.s,o,.32))return o;return-Math.max(0,w2-.3)}
 function pedTrack(p,fl,dt){p.ot=(p.ot||0)-dt;if(p.ot<=0||p.oe!==p.e||p.osd!==p.side){p.ot=.22+Math.random()*.12;p.oe=p.e;p.osd=p.side;p.of=pedLane(p);p.nr=!fl&&p.of<-1.05?(p.nr||0)+1:0;if(p.nr>6&&!(p.sdT>time)){p.nr=0;swQ(p.e,p.dir,p.side);p.e.swq[p.dir*p.side>0?0:1]=.4;p.sdT=time+6;pedBack(p);p.oe=p.e;p.osd=p.side;p.of=pedLane(p)}/* fila de coches en la acera: media vuelta en vez de seguir por la calzada */if(!fl&&!(p.sdT>time)){const s1=Math.min(p.s+1.6,p.end);if(!swAt(p.e,s1,p.dir,p.side)&&swAt(p.e,Math.max(0,p.s-1),p.dir,p.side)){p.sdT=time+5;pedBack(p);p.oe=p.e;p.osd=p.side;p.of=pedLane(p)}}pedNear(p)}
@@ -4891,7 +4899,7 @@ function spawnPed(e,s){e=e||pick(townEdges);const side=rnd()<.5?1:-1,dir=rnd()<.
 // ---------- vida: corrillos en bares, sustos, coches aparcados, pitidos ----------
 let barList=null,lifeT=0,barT=0;const parked=[];window.__vida={peds,parked,nearRoad};
 function spawnBarPed(g,k){const pd=moldeP({bar:true,nob:0,g,slot:k,v:1.2,hx:0,hz:0,cx:0,cz:0,col:pick(CARCOL),skin:pick(SKIN),walk:rnd()*9,idle:true,rank:k/5+rnd()*.05,hid:true,home:null,fx:1,fz:0,fa:k===3?'o':'a',role:k?null:'waiter'});pd.mesh=pedMesh(pd);pd.mesh.visible=false;pd.L.smk=!!k&&pd.L.age==='a'&&Math.random()<.35;peds.push(pd);return pd}
-function placeBar(p,b){p.A.sit=0;p.ch=p.slot&&b.ch&&b.ch[p.slot-1]||null;if(p.ch){const c=p.ch;p.x=p.hx=c[0];p.z=p.hz=c[1];p.cx=c[2];p.cz=c[3];p.a=Math.atan2(p.cz-p.hz,p.cx-p.hx);p.home=b;p.flee=0;p.down=0;p.A.ff=0;p.A.lx=p.x;p.A.lz=p.z;p.A.spd=0;p.nob=0;p.A.sit=1;hRopa(p.L,RNW>.2?1:0);return}const an=p.slot*1.257+p.g,r=.72+.14*Math.sin(p.slot*3.7);let cx,cz,h=null;
+function placeBar(p,b){p.A.sit=0;p.ch=p.slot&&b.ch&&b.ch[p.slot-1]||null;if(p.ch){const c=p.ch;p.x=p.hx=c[0];p.z=p.hz=c[1];p.cx=c[2];p.cz=c[3];p.a=Math.atan2(p.cz-p.hz,p.cx-p.hx);p.home=b;p.flee=0;p.down=0;p.A.ff=0;p.A.lx=p.x;p.A.lz=p.z;p.A.spd=0;p.nob=0;p.A.sit=1;hRopa(p.L,hAbr(p));return}const an=p.slot*1.257+p.g,r=.72+.14*Math.sin(p.slot*3.7);let cx,cz,h=null;
   for(const [a,l] of [[2.3,0],[1.7,0],[1.7,1.5],[1.7,-1.5],[1.15,1.2],[1.15,-1.2],[.95,2.4],[.95,-2.4],[.8,.7],[.8,-.7],[.8,3.4],[.8,-3.4]]){cx=b.x+b.nx*a-b.nz*l;cz=b.z+b.nz*a+b.nx*l;const k=a<1.6?.45:1,u=Math.cos(an)*r,q={x:cx+u*(b.nx*b.nx*k+b.nz*b.nz)+Math.sin(an)*r*b.nx*b.nz*(k-1),z:cz+Math.sin(an)*r*(b.nz*b.nz*k+b.nx*b.nx)+u*b.nx*b.nz*(k-1)};if(insideB(q.x,q.z))continue;collide(q,.32);if(insideB(q.x,q.z)||calz(q.x,q.z,.2)||b.br&&b.br.some(o=>(o[0]-q.x)**2+(o[1]-q.z)**2<.4||(o[2]-q.x)**2+(o[3]-q.z)**2<.4)||peds.some(o=>o!==p&&o.bar&&o.home===b&&(o.x-q.x)**2+(o.z-q.z)**2<.3))continue;h=q;break}
   p.nob=h?0:1;if(!h){p.hid=true;h={x:cx,z:cz}}p.cx=cx;p.cz=cz;p.x=p.hx=h.x;p.z=p.hz=h.z;p.a=Math.atan2(cz-p.hz,cx-p.hx);p.home=b;p.flee=0;p.down=0;const q=p.slot&&b.br&&b.br[p.slot-1];if(q){p.nob=0;p.x=p.hx=q[0];p.z=p.hz=q[1];p.cx=q[2];p.cz=q[3];p.a=Math.atan2(p.cz-p.hz,p.cx-p.hx)}}
 function lifeSpawn(){
@@ -4925,10 +4933,10 @@ function lifeTick(dt){
     for(let i=0;i<cars.length;i++){const c=cars[i];if(c.type!=='npc'||c.kT>0||c.ghost>0)continue;let hit=null;for(let j=0;j<cars.length&&!hit;j++){const o=cars[j];if(j!==i&&o.type==='npc'&&(o.x-c.x)**2+(o.z-c.z)**2<5)hit=o}
       if(!hit){c.ovT=0;continue}c.ovT=(c.ovT||0)+.5;if(c.ovT>=1.5&&(hit.x-c.x)*Math.cos(c.a)+(hit.z-c.z)*Math.sin(c.a)<=0){c.ghost=2.5;c.block=0;c.ovT=0}}
     if(!barList||(barT-=.5)<=0){barT=4;barList=SHOPS.filter(s=>s.kind==='bar').sort((a,b)=>((a.x-ref.x)**2+(a.z-ref.z)**2)-((b.x-ref.x)**2+(b.z-ref.z)**2))}
-    for(const p of peds){if(p.rank===undefined)continue;const far=(p.x-ref.x)**2+(p.z-ref.z)**2>70*70;
+    for(const p of peds){if(p.rank===undefined)continue;const far=(p.x-ref.x)**2+(p.z-ref.z)**2>70*70;if(p.L&&p.L.w){const k=hAbr(p);if(p.L.wi!==k&&(p.hid||far||!pedInView(p.x,p.z)))hRopa(p.L,k)}
       if(p.bar){const b=barList[p.g];if(!b){p.hid=true;continue}
         if(!p.home||p.home!==b&&(far||p.hid)&&(b.x-ref.x)**2+(b.z-ref.z)**2>45*45)placeBar(p,b);
-        if(far||p.hid)p.hid=p.nob>0||p.rank>=1.02*tramo(HTER,hour)*(1-.8*RNW)}
+        /* con lluvia se van en cuanto no miras, y no vuelven a la vista */if(far||(p.hid?!(p.llu&&pedInView(p.x,p.z)):RNW>.35&&!pedInView(p.x,p.z))){p.hid=p.nob>0||p.rank>=1.02*tramo(HTER,hour)*(1-.8*RNW);p.llu=p.hid&&RNW>.35}}
       // el grupo se recoge entero: si solo se iba el primero, los demás se quedaban tiesos en la acera
       else if(pedLejos(p,ref)){if(p.lead){if(!p.lead.hid)p.hid=pedFuera(p,nf)}else{const h=pedFuera(p,nf);if(!h)p.hid=false;else if(!p.mem)p.hid=true;else if(!p.mem.some(m=>m.lead===p&&!m.hid&&!pedLejos(m,ref))){p.hid=true;for(const m of p.mem)if(m.lead===p)m.hid=true}}}}
     pedReloc(ref,nf);pedMob(ref);
@@ -7116,7 +7124,7 @@ function update(dt,dw=dt){
     const ux=Math.cos(P.va),uz=Math.sin(P.va),dg=P.a-P.va,al=clamp(tgt*Math.cos(dg)-cur,-(10+.6*cur)*dt,12.5*(1-.07*cur)*dt),lt=clamp(tgt*Math.sin(dg),-26*dt,26*dt);let vx=ux*(cur+al)-uz*lt,vz=uz*(cur+al)+ux*lt;
     const px0=P.x,pz0=P.z;P.x+=vx*dt;P.z+=vz*dt;if(!P.mesh.visible)P.walk=(P.walk||0)+dt*cur*1.8;
     collide(P,.35);
-    for(const c of cars){const dx=P.x-c.x,dz=P.z-c.z;if(dx*dx+dz*dz>9)continue;const ca=Math.cos(c.a),sa=Math.sin(c.a),lx=dx*ca+dz*sa,lz=dz*ca-dx*sa,hx=c.moto?1.25:2.4,hz=c.moto?.55:1.22;if(Math.abs(lx)>=hx||Math.abs(lz)>=hz)continue;const px=hx-Math.abs(lx),pz=hz-Math.abs(lz),a=px<pz?px*(lx<0?-1:1):0,b=px<pz?0:pz*(lz<0?-1:1);P.x+=ca*a-sa*b;P.z+=sa*a+ca*b;const v=Math.hypot(c.vx,c.vz);if(v>6&&!(P.fall>0)){P.fall=1.8;P.fvx=c.vx*.6;P.fvz=c.vz*.6;noiseHit(.3,500,.25);say('¡Te han atropellado!',1.8);if(c.type==='npc')c.hitT=2}}collide(P,.35);
+    for(const c of cars){const dx=P.x-c.x,dz=P.z-c.z;if(dx*dx+dz*dz>9)continue;const ca=Math.cos(c.a),sa=Math.sin(c.a),lx=dx*ca+dz*sa,lz=dz*ca-dx*sa,hx=c.moto?1.25:2.4,hz=c.moto?.55:1.22;if(Math.abs(lx)>=hx||Math.abs(lz)>=hz)continue;const px=hx-Math.abs(lx),pz=hz-Math.abs(lz),a=px<pz?px*(lx<0?-1:1):0,b=px<pz?0:pz*(lz<0?-1:1);P.x+=ca*a-sa*b;P.z+=sa*a+ca*b;const v=Math.hypot(c.vx,c.vz);if(v>6&&!(P.fall>0)){P.fall=1.8;P.fvx=c.vx*.6;P.fvz=c.vz*.6;noiseHit(.3,500,.25);say('¡Te han atropellado!',1.8);if(c.type==='npc')c.hitT=2}}if(!(P.fall>0)){mobil(P,.24,on?Math.min(1.6,cur+.4)*dt:0);for(let i=0;i<PSN;i++){const dx=P.x-PSX[i],dz=P.z-PSZ[i],d2=dx*dx+dz*dz;if(d2>.3||d2<1e-6)continue;const p=peds[i];if(p&&!(p.down>0)&&(p.act&&p.act.on||p.ch&&p.idle)){const d=Math.sqrt(d2);if(d<.55){P.x+=dx/d*(.55-d);P.z+=dz/d*(.55-d)}}}}collide(P,.35);
     // tras el choque queda solo la velocidad que se ha podido llevar: de frente se para, de refilón resbala; ni tiembla ni corre en el sitio
     if(dt>0){const v0=Math.hypot(vx,vz),rx=(P.x-px0)/dt,rz=(P.z-pz0)/dt;if(Math.abs(rx-vx)+Math.abs(rz-vz)>.02){const v=Math.hypot(rx,rz),k=v>v0?v0/v:1;if(rx*vx+rz*vz>0){vx=rx*k;vz=rz*k;if(v>.25){P.wl=.2;P.wa=Math.atan2(rz,rx)}}else vx=vz=0}P.sp=Math.hypot(vx,vz);if(P.sp>.05)P.va=Math.atan2(vz,vx)}
   }
@@ -7148,7 +7156,7 @@ function update(dt,dw=dt){
   lifeTick(dt);shopTick(dt);
   for(const p of peds){if(p.hid)continue;
     if(p.down>0){pedDown(p,dt);continue}
-    threat(p);{const A=p.A;if(A.wave>0)A.wave-=dt;if(A.stg>0)A.stg=Math.max(0,A.stg-dt*.7);if(A.sit>0&&!(p.act&&p.act.on)&&!(p.ch&&p.idle))A.sit=Math.max(0,A.sit-dt*2.5);if(p.dg>0){p.dg-=dt;p.x+=p.dgx*dt;p.z+=p.dgz*dt;collide(p,.3)}}
+    threat(p);{const A=p.A;if(A.wave>0)A.wave-=dt;if(A.stg>0)A.stg=Math.max(0,A.stg-dt*.7);if(A.sit>0&&!(p.act&&p.act.on)&&!(p.ch&&p.idle))A.sit=Math.max(0,A.sit-dt*2.5);if(p.dg>0){p.dg-=dt;p.x+=p.dgx*dt;p.z+=p.dgz*dt;mobil(p,.2);collide(p,.3)}}
     if(p.act)pedAct(p,dt);else if(p.bar)barStep(p,dt);else{
     const fl=p.flee>0,v=p.v*(fl?3.2:p.jg>time?2.3:1+RNW*(p.L.umb?.12:.42));if(fl&&(p.flee-=dt)<=0&&p.sus){const u=p.sus;p.sus=null;if(pedMira(p,u[0],u[1],1.8+Math.random()*2.2,Math.random()<.6?2:1))pedSay(p,'queja')}p.amp=fl?1:.6;
     let q;if(p.lead&&pedFollow(p))q=pedWith(p);else{pedPlan(p);
