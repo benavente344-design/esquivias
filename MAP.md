@@ -88,6 +88,7 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Coches aparcados a mano | `window.__park` | Aparcamientos del hotel | `lifeSpawn` |
 | Tiendas y bares | `---------- real shops`, `SHST` (estilos), `SHAT` (atlas), `window.__shp`, `---------- bares:`, `const calz`, `placeBar` (clientes; prueba `gente_bar`) | Locales y terrazas, nunca en calzada | `D.shops`, rejilla |
 | Locales reales | `herramientas/locales.json` (decisión, dirección y fuente de cada uno); `sh('local','nombre')` enlaza misiones | En `shops` solo van los confirmados; nave sin local, solo número | `D.shops` |
+| Google Maps como referencia | `herramientas/google.js` (`buscar`, `mapa X Z`, `sitio`) | Locales, calles, sentidos y fotos, ya en coordenadas del juego; Street View no llega desde la nube | Locales, sentidos |
 | Servicios y campas | `SRV`/`srvAction` (cajero, farmacia, estanco), `CAMPA`, `SPEC`, `ambul` | Se usan con el botón de acción | `SHOPS` |
 | Solares | `---------- solares del pueblo`, `function hoja` (hojas y cañizo en piezas de color liso) | Huertos, obras y aparcamientos | Rejilla de calles |
 | Paseos, parques y piscina | `const PQ=` (`PQ.S` superficies, `PQ.TR` árboles, `PQ.F` farolas) | Paseo, merendero, piscina, pistas y parques, en metros reales | `WP`, `instTrees` |
