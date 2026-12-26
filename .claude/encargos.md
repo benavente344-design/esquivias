@@ -31,9 +31,10 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
 
 ## Ronda de remates (sale en la APK 19)
-- [ ] 60 Tráfico: solape en el cruce del polígono (-500,-52), rincones donde un coche se queda ~8 s, el autobús roza la casa de (206,43).
+- [x] 60 Tráfico: solape en el cruce del polígono (-500,-52), rincones donde un coche se queda ~8 s, el autobús roza la casa de (206,43).
 - [x] 61 Locales lejos de su punto de Google: Parador Ruta Quijote 32 m, Magon Aceros 20, Sentidos Logopedia 20, MG-Clean 18, Subzero 17,6, El Quijote 16, Luma Automatismos 16, DOS x DOS 13.
-- [ ] 62 Tirón al aparecer verbena o vendimia y primera entrada en un local; velocímetro sobre el coche; ver con pruebas los logros de derrape, combo, huida, taxi, caballito y salto.
+- [x] 62 Tirón al aparecer verbena o vendimia y primera entrada en un local; velocímetro sobre el coche; ver con pruebas los logros de derrape, combo, huida, taxi, caballito y salto.
+- [ ] 64 Ahorramas: fachada y rótulo al oeste (P.º Galatea), según Google; revisar El Corte Chino, mismo edificio, y los locales a más de 10 m con hueco claro.
 - [ ] 63 Revisión general con fotos del pueblo por zonas y arreglo de lo que salga.
 
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.

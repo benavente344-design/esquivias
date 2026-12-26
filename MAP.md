@@ -137,6 +137,8 @@ Todo está en `index.html`. La columna «Buscar» lleva texto literal para `grep
 | Motos: ajuste | `MOTO_DEF` (`ent` entrada al giro, `sl` tumbada según velocidad), `driveP` `emp`/`emn` (empuje si se atasca), `camMoto` + `camFree` | Se mide con `pruebas/dedo.js` (variables en su cabecera) | Motos |
 | Avisos en pantalla | `BAN` (cartel), `msgs`, `dlgHUD`, CSS `#gpq` | Todo cabe entre el panel izquierdo y el minimapa. Se mira con `pruebas/avisos.js` (av1-3.png) | HUD |
 | Tráfico | `---- trafico:`, `function trafQueue`, `function trafReloc` | Coches del pueblo y colas | Grafo de calles |
+| Cruces del tráfico | `CRJ`/`crjInit` (cruces agrupados, `e.ci`), `crjLinea` (línea de espera), `crjOcupa` (0 libre, 1 ocupado, 2 parado) | Turno por cruce (`c.tk`), salir despacio (`c.cr`); `gtiHome` deja 14 m a los cruces | `edges` |
+| Montajes de temporada y materiales de locales | `esVendG`/`esFiestaG`/`esPartidoG` en la cola `esCo`, gasta `esTaja(ms)`; `INS.mats()` | `q.ok` montado, `q.fuera` retirado; `ES.pon` lo monta de golpe para pruebas. Velocímetro: `velX` | `ES`, `INS` |
 | Aparcados en la calle | `PKS`, `pkInit`, `pksTick`, `pkNear` | Instanciados; reales a menos de 20 m | `edges`, `gateAt` |
 | Policía | `function policeAI`, `---- policía:` | Persecución y huida | `wanted` |
 | Persecución | `PTR`, `pfAim`, `policeAI`; `npcOnc`/`c.ov` (adelantar) | La policía va por las calles o por tu rastro | `edges` |
