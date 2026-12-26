@@ -46,10 +46,10 @@ Fuentes: ortofoto PNOA del IGN (`https://www.ign.es/wms-inspire/pnoa-ma`, capa `
 - [ ] 71 Motor de la segunda zona: terreno ampliado, carretera, carga por cercanía, tráfico, choque, mapa grande y GPS.
 - [ ] 72 Esquivias calcado: todo el término contra la ortofoto (edificios que faltan o sobran, calles, aparcamientos, arbolado, parcelas, solares).
 - [ ] 73 Sonido de motor y manejo de los coches.
-- [ ] 74 Diseño de los coches.
-- [ ] 75 Muñecos: cuerpo, cara, ropa, andar, correr, girar y subir al coche.
+- [ ] 74 Diseño de los coches. Leer antes las skills `threejs-materials-lighting` y `shader-programming`.
+- [ ] 75 Muñecos: cuerpo, cara, ropa, andar, correr, girar y subir al coche. Leer antes `physics-tuning` y `threejs-materials-lighting`.
 - [ ] 76 Fachadas y edificios singulares de Borox (iglesia, ayuntamiento, plaza…) y sus locales.
-- [ ] 77 Revisión final de los dos pueblos y fluidez contra la 19.
+- [ ] 77 Revisión final de los dos pueblos y fluidez contra la 19. Con la lista de `performance-optimization`.
 
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.
 
