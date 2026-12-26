@@ -24,8 +24,8 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 30 furgoneta · [x] 31 tractor · [x] 32 quad · [x] 33 bici · [ ] 34 autobús. Anclas: `CB`, `CBART`, `cbGeo`, `cbLejos`, `carDyn`; quad y bici, `MOTO_DEF`.
 
 ## APK 21: pueblo vivo
-- [x] 40 Gente según la hora y animales · [ ] 41 Feria, verbena y fuegos · [ ] 42 Partido de fútbol
-- [ ] 43 Estaciones y vendimia · [x] 44 Mobiliario de calle real · [x] 45 Sonido ambiente · [x] 46 (solo cubiertas; alturas y parcelas ya encajaban) Polígono y campo
+- [x] 40 Gente según la hora y animales · [x] 41 Feria, verbena y fuegos · [x] 42 Partido de fútbol
+- [x] 43 Estaciones y vendimia · [x] 44 Mobiliario de calle real · [x] 45 Sonido ambiente · [x] 46 (solo cubiertas; alturas y parcelas ya encajaban) Polígono y campo
 
 ## APK 22: interiores
 - [ ] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
