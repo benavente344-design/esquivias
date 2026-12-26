@@ -42,7 +42,7 @@ Fuentes: ortofoto PNOA del IGN (`https://www.ign.es/wms-inspire/pnoa-ma`, capa `
 **Contrato de Borox:** un solo mundo con las mismas coordenadas (centro de Borox hacia (1690,2860) del juego), datos aparte en `borox.json` con las mismas claves que `data.json`, generado desde `herramientas/borox_real.json` (escala real de `mapa_real.json`, el juego a 0,75). Se carga y se dibuja solo al acercarse; en Esquivias no puede costar fluidez ni memoria apreciable.
 - [ ] 70 Datos de Borox: calles con sentido y ancho, edificios con altura, usos del suelo, relieve, locales comprobados, carretera Esquivias-Borox.
 - [ ] 78 **Lo primero: 50 fps en el OPPO.** Medido en su móvil el 26-12-2026 (calidad medio, escena al 50 %, 1193x543): 36 fps, 1 % peor 18, manda la gráfica; nítido 20 fps, al 70 % 28; lógica 2-3 ms, dibujo 9-15 ms.
-- [ ] 79 Plaza de España peatonal por dentro, con pivotes; solo residentes (lo dice el usuario). Va con el 72.
+- [ ] 79 Plaza de España peatonal por dentro, con pivotes; solo residentes (lo dice el usuario). Excepción: el lado pegado al bar Casino sí es calzada abierta. Va con el 72.
 - [ ] 71 Motor de la segunda zona: terreno ampliado, carretera, carga por cercanía, tráfico, choque, mapa grande y GPS.
 - [ ] 72 Esquivias calcado: todo el término contra la ortofoto (edificios que faltan o sobran, calles, aparcamientos, arbolado, parcelas, solares).
 - [ ] 73 Sonido de motor y manejo de los coches.
