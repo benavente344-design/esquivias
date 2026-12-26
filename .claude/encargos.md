@@ -28,7 +28,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 43 Estaciones y vendimia · [x] 44 Mobiliario de calle real · [x] 45 Sonido ambiente · [x] 46 (solo cubiertas; alturas y parcelas ya encajaban) Polígono y campo
 
 ## APK 22: interiores
-- [ ] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
+- [x] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
 
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.
 
