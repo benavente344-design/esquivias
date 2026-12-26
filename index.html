@@ -134,7 +134,7 @@ a{color:inherit}
   <button id="rcb" hidden>Recolocar</button>
   <div id="gar" role="dialog" aria-label="Menú" hidden><nav><button data-t="4" aria-pressed="false">Misiones</button><button data-t="5" aria-pressed="false">Mapa</button><button data-t="0" aria-pressed="false">Coches</button><button data-t="1" aria-pressed="false">Pintura</button><button data-t="2" aria-pressed="false">Mejoras</button><button data-t="3" aria-pressed="false">Medallas</button><button data-t="6" aria-pressed="false">Ajustes</button><button id="garx" aria-label="Cerrar">✕</button></nav><div id="garh"><p id="gart"></p><p id="garn" role="status"></p><button id="txb">🚕 Taxi</button><button id="gpx" hidden>Abandonar</button></div><div id="garl"></div>
     <div id="mpz" hidden><canvas id="mpc" aria-label="Mapa del pueblo"></canvas><div id="mpf"></div><div id="mpv"><button id="mpm" aria-label="Acercar">+</button><button id="mpn" aria-label="Alejar">−</button></div><div id="mpk" hidden><p><b></b><small></small></p><button id="mpg">Marcar</button><button id="mpi">Ir</button></div></div>
-    <div id="aju" hidden><h4>Botones</h4><div><button id="edb">Tamaño y posición</button><button id="vib">Vibración</button><button id="cmb">Cambio</button></div><h4>Conducción</h4><div><button id="seb">Volante: normal</button></div><h4>Sonido</h4><div><button id="snd">Sonido: sí</button><button id="vlm">Motor</button><button id="vla">Ambiente</button><button id="vlr">Música</button></div><h4>Imagen</h4><div><button id="gfx">Gráficos</button><button id="res">1080p</button><button id="cambtn">Cámara</button><button id="prb">Prueba de rendimiento</button><button id="wxb">Tiempo: auto</button><button id="hrb">Hora: auto</button></div><h4>Partida</h4><div><button id="rcm">Recolocar el coche</button><button id="exit">Salir al inicio</button></div></div></div>
+    <div id="aju" hidden><h4>Botones</h4><div><button id="edb">Tamaño y posición</button><button id="vib">Vibración</button><button id="cmb">Cambio</button></div><h4>Conducción</h4><div><button id="seb">Volante: normal</button><button id="gsb">Gasolina y averías</button></div><h4>Sonido</h4><div><button id="snd">Sonido: sí</button><button id="vlm">Motor</button><button id="vla">Ambiente</button><button id="vlr">Música</button></div><h4>Imagen</h4><div><button id="gfx">Gráficos</button><button id="res">1080p</button><button id="cambtn">Cámara</button><button id="prb">Prueba de rendimiento</button><button id="wxb">Tiempo: auto</button><button id="hrb">Hora: auto</button></div><h4>Partida</h4><div><button id="rcm">Recolocar el coche</button><button id="exit">Salir al inicio</button></div></div></div>
   <div id="rot" class="cover"><div><h2>Gira el móvil</h2><p>Se juega en horizontal.</p></div></div>
   <div id="ov" class="cover"><div>
     <h2>Esquivias</h2>
@@ -157,6 +157,7 @@ a{color:inherit}
       <li>Trucos en el aire con la moto: <kbd>S</kbd> mantenida, mortal atrás; <kbd>Espacio</kbd>, superman; girar, tabla. En el móvil, joystick atrás o adelante para el mortal y desliza el gas para el superman. Endereza antes de aterrizar</li>
       <li>Retos de moto: súbete a una y busca los puntos naranjas del mapa. Hay medallas y récords de caballito, salto y ruta de tierra</li>
       <li>Estilo: encadena saltos en las rampas de los caminos (puntos marrones del mapa), caballitos y pasadas rozando coches. Cada uno sube el combo, da dinero y recarga el nitro</li>
+      <li>Fuera de las misiones el coche gasta gasolina y puede pinchar: para en Repsol o en un taller y pulsa <kbd>E</kbd>. Se quita en Ajustes</li>
       <li>Si dejas tu Golf averiado o muy lejos, la grúa te lo trae reparado (punto blanco en el mapa)</li>
       <li><kbd>Espacio</kbd>: freno de mano, o correr a pie</li>
       <li><kbd>V</kbd>: recolocar el coche en la calzada si te atascas. En el móvil, el botón Recolocar</li>
@@ -4949,7 +4950,7 @@ const RICO=1,puede=n=>RICO||S.money>=n,paga=n=>{if(!RICO)S.money-=n},eurS=()=>RI
 let wanted=0,calm=0,bust=0,crimeCd=0,mission=null,msgs=[],inStart=null,time=0,shake=0,camMode=0,hour=11;
 // todos los coches (y las motos y los aparcados) nacen con los mismos campos y en el mismo orden, y lo mismo las personas: con formas distintas el motor de JavaScript reserva memoria cada vez que lee un número.
 // Un campo numérico nuevo se añade aquí con NaN (se comporta como si no existiera en ||0, > y <); si el código lo compara con undefined, con undefined
-function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.pas=null;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.est=this.esS=this.esO=this.esT=this.esD=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.cbT=this.abT=this.abF=this.dl=this.dA=this.b=this.vh=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.fS=this.fO=this.fT=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.dD=this.dT=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.rg=this.drA=this.kb=this.kr=this.eg=this.an=this.gl=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
+function Coche(){this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=NaN;this.col=null;this.pas=null;this.type='free';this.stuck=this.rev=NaN;this.emp=this.emg=this.emt=this.emx=this.emz=this.emn=NaN;this.model=null;this.spin=this.air=this.vy=this.sus=this.sv=this.ng=NaN;this.s=this.off=this.v=this.cruise=this.dir=this.block=this.ghost=this.nd=this.tn=this.hw=this.am=this.wt=this.go=this.kB=this.dgT=this.hrn=this.zt=this.honk=this.indT=this.ind=this.itP=this.inP=this.steer=this.ovT=this.sIn=this.indK=this.gx=this.gz=this.gyT=this.gy=this.lnv=this.ln=this.wh=this.ly=this.sB=this.sx0=this.sz0=this.sa0=this.sSt=this.rv=this.pv=this.spinR=this.kx=this.kz=this.kw=this.kT=this.hitT=this.lay=this.lyS=this.lyK=this.lyP=this.lyW=this.drift=this.sm=this.slT=this.est=this.esS=this.esO=this.esT=this.esD=this.thr=this.lt=this.bk=this.gear=this.shift=this.fkT=this.fkG=this.lk=this.bo=this.boP=this.boY=this.cbT=this.abT=this.abF=this.dl=this.dA=this.b=this.vh=this.tkG=this.avK=this.fu=this.yr=this.vr=this.us=this.ay=this.rec=this.kS=this.usA=this.skT=this.dg=this.vg=this.rh=this.rup=this.pr=this.vgp=this.dvA=this.ld=this.air0=this.cT=this.inT=this.lnT=this.dpA=this.cob=this.imp0=this.imp=this.lsT=this.pt=this.ri=this.gpm=this.stk=this.stkT=this.rs=this.rsv=this.fs=this.ft=this.bq=this.pA=this.fixB=this.wnx=this.wnz=this.h1=this.wnT=this.lo=this.mf=this.ml=this.ftS=this.bqP=this.cfv=this.stT=this.pvY=this.tw=this.lkP=this.pvT=this.kbT=this.kbF=this.crv=this.yk=this.fS=this.fO=this.fT=this.gp0=this.rm2=this.pAt=this.apv=this.mvy=this.wv=this.wM=this.wr=this.bd=this.wPl=this.wF=this.nb=this.wPu=this.wB=this.wX=this.wT=this.wD=this.wi=this.pT=this.rb=this.nT=this.lyT=this.dD=this.dT=this.fk=this.ejT=this.dgS=this.sk=this.mv=this.jam=this.jamT=this.softT=NaN;this.mesh=this.moto=this.e=this.nx=this.jn=this.id=this.ov=this.zb=this.brk=this.pe=this.car=this.wl=this.sq=this.wly=this.nse=this.gti=this.sf=this.rg=this.drA=this.kb=this.kr=this.eg=this.an=this.gl=this.ok=this.own=this.l1=this.l2=this.los=this.rt=this.gp=this.revL=this.role=this.ap=this.kbM=this.wu=this.wsF=this.wsR=this.r4=this.jt=this.tk=this.usP=this.h0=this.h2=this.stolen=this.bl=this.sl=this.po=this.gar=this.greeted=undefined;
  this.x=this.z=this.a=this.vx=this.vz=this.dmg=this.pf=this.lat=this.acc=this.roll=this.pitch=this.stuck=this.rev=this.spin=this.air=this.vy=this.sus=this.sv=this.ng=0}
 // el motor da por fijo todo campo que nunca ha cambiado y tira la función ya compilada la primera vez que uno cambia: se tocan todos una vez al cargar
 function domar(o){for(const k in o){const v=o[k];if(typeof v==='number'){o[k]=.5;o[k]=1.5}else if(v===undefined){o[k]=1;o[k]=null}else{o[k]={};o[k]=null}}}
@@ -5900,7 +5901,7 @@ function carDyn(c,inp,dt,ph,gas,push,S,sf,off,air,sH,fwd,lat,broken,gx,gz,mx){//
   c.rec=Math.max(0,rec-dt*2.2);c.kS=Math.max(0,(c.kS||0)-dt);
   c.vx=fx*fwd-fz*lat;c.vz=fz*fwd+fx*lat;return fwd}
 function driveP(c,inp,dt){
-  const ni=inp.nitro?1.3:1,mo=c.moto?MOTO_DEF[c.car]:null,ph=WX.phy(phy(c)),max=(mo?mo.max:ph.max)*ni,acc=(mo?mo.acc:ph.acc)+(inp.nitro?mo?9:11:0),broken=c.dmg>=100,gas=(inp.up||inp.nitro)&&!broken;c.thr=gas?Math.min(1,(c.thr||0)+dt*(inp.nitro?9:mo?2.6:4.2)):Math.max(0,(c.thr||0)-dt*7);
+  const ni=inp.nitro?1.3:1,mo=c.moto?MOTO_DEF[c.car]:null,ph=WX.phy(phy(c)),max=(mo?mo.max:ph.max)*ni,acc=((mo?mo.acc:ph.acc)+(inp.nitro?mo?9:11:0))*GAS.p,broken=c.dmg>=100,gas=(inp.up||inp.nitro)&&!broken;c.thr=gas?Math.min(1,(c.thr||0)+dt*(inp.nitro?9:mo?2.6:4.2)):Math.max(0,(c.thr||0)-dt*7);
   let fx=Math.cos(c.a),fz=Math.sin(c.a),fwd=c.vx*fx+c.vz*fz,lat=-c.vx*fz+c.vz*fx,sp=Math.hypot(fwd,lat);
   const air=(c.air||0)>(mo?.04:.09),sF=Math.min(1,sp/max);
   const sl=(hAt(c.x+fx*2,c.z+fz*2)-hAt(c.x-fx*2,c.z-fz*2))/4,gr=Math.abs(fwd)>1||gas?sl*9.8*dt*.6:0,sn=mo?0:(hAt(c.x-fz*1.2,c.z+fx*1.2)-hAt(c.x+fz*1.2,c.z-fx*1.2))/2.4;
@@ -6339,7 +6340,7 @@ let ultC=null;
 function miCoche(bd){const c=ultC;if(!c||c.dmg>=100||!cars.includes(c))return null;const d=Math.hypot(c.x-P.x,c.z-P.z);return d<4.2&&d<Math.sqrt(bd)+1.6?c:null}
 function action(){
   if(P.fall>0){if(S.bot>0&&P.fall>.6){S.bot--;P.fall=.55;save();say('Botiquín usado: arriba otra vez',1.8)}return}
-  if(barAction()||srvAction())return;
+  if(barAction()||srvAction()||gasAct())return;
   if(stAction())return;
   if(P.car){const c=P.car;if(Math.hypot(c.vx,c.vz)>5){say('Frena para bajarte');return}
     // por su puerta; si hay muro o coche al lado, por la otra, y si tampoco, por detrás o por delante
@@ -6444,7 +6445,7 @@ function taxiTick(dt){if(!TX.on)return;const c=P.car;
       S.money+=tot;TX.n++;save();cashDing();banner('CARRERA COMPLETADA','+'+tot+' €'+(tip?' · propina '+tip+' €':(clean?'':' · sin propina: ¡menudo meneo!'))+(TX.n>1?' · racha x'+TX.n:''),3.4);
       tone(523,.15);setTimeout(()=>tone(784,.3),150);TX.st=0;TX.w=2;txBeam.visible=false}}}
 window.__esqX={TX,QPG,get BAN(){return BAN}};
-function extraTick(dt,ref){if(BAN){BAN.life-=dt;if(BAN.life<=0)BAN=null}taxiTick(dt);pagesTick(ref);barTick(dt,ref);stTick(dt,ref);crTick(dt,ref)}
+function extraTick(dt,ref){if(BAN){BAN.life-=dt;if(BAN.life<=0)BAN=null}taxiTick(dt);pagesTick(ref);barTick(dt,ref);stTick(dt,ref);crTick(dt,ref);gasTick(dt)}
 addEventListener('keydown',e=>{if(e.code==='KeyT'&&running&&(P.car||TX.on)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)taxiToggle()}},true);
 $('txb').addEventListener('click',()=>{gpClose();taxiToggle()});
 function extraHUD(blip,L0,T0){pedHUD();barHUD(L0,T0);srvHUD(L0);srvBlip(blip);
@@ -6460,6 +6461,46 @@ function extraHUD(blip,L0,T0){pedHUD();barHUD(L0,T0);srvHUD(L0);srvBlip(blip);
     const fs=isMobile?Math.min(36,vw/18):Math.min(56,vw/12);const bw=isMobile?mw+36:vw,g2=hc.createLinearGradient(-bw/2,0,bw/2,0);g2.addColorStop(0,'rgba(20,14,10,0)');g2.addColorStop(.2,'rgba(20,14,10,.82)');g2.addColorStop(.8,'rgba(20,14,10,.82)');g2.addColorStop(1,'rgba(20,14,10,0)');
     hc.fillStyle=g2;hc.fillRect(-bw/2,-fs*1.1,bw,fs*2.1);hc.font='400 '+fs+'px "Alfa Slab One",Georgia,serif';hc.lineWidth=6;hc.strokeStyle='rgba(0,0,0,.6)';hc.strokeText(BAN.t,0,0,mw);hc.fillStyle='#ffc21a';hc.fillText(BAN.t,0,0,mw);
     hc.font='700 '+Math.round(fs*.38)+'px Inter,sans-serif';hc.fillStyle='#fff3dc';hc.fillText(BAN.s,0,fs*.68,mw);hc.restore()}}
+
+// ---------- gasolina, averías leves y taller: c.tkG depósito 0..1, c.avK 0 sana, 1 rueda, 2 motor. En misión, reto, carrera, taxi o prueba no cuenta nada (GAS.p=1) ----------
+// Sitios: solo los de D.shops. Una gasolinera nueva en D.shops sale sola si su nombre es el de __gas
+const GAS={on:1,p:1,l:'',c:null,x:0,z:0,d:0,n:0,m:0,w:0,k:'',av:0,q:4,F:null,T:null,near:null,KM:16e3,LT:50};window.__gasolina=GAS;
+try{GAS.on=localStorage.getItem('esqgas')==='0'?0:1}catch(_){}
+{S.tk={};try{const v=(JSON.parse(localStorage.getItem('esq3d')||'null')||{}).tk;if(v&&typeof v==='object')for(const k in v)if(Number.isFinite(v[k])&&/^\w+$/.test(k))S.tk[k]=clamp(v[k],0,1)}catch(_){}}
+const gasK=c=>c.gti?'gti':c.gar?c.gar.car:'';
+function gasIni(){GAS.F=[];GAS.T=[];for(const s of SHOPS){const g=(window.__gas||[]).find(q=>q.NM===s.name.toUpperCase());if(g)GAS.F.push({x:g.x,z:g.z,r:12,n:s.name});
+  else if(s.kind==='taller'&&/^(Autotalleres Esquivias|Gallardo Automoción|Full And Go)/.test(s.name))GAS.T.push({x:s.x+s.nx*5,z:s.z+s.nz*5,r:12,n:s.name.replace(/, S.*/,''),v:s.name.startsWith('Auto')})}}
+// en Autotalleres se venden los robados: ahí solo se repara lo propio
+const gasCerca=(L,c)=>{let b=null,d=1e9;for(const q of L){if(q.v&&c.stolen&&!c.gti)continue;const e=Math.hypot(q.x-c.x,q.z-c.z);if(e<d){d=e;b=q}}GAS.dd=d;return b};
+const gasCoste=c=>GAS.k==='f'?Math.max(1,Math.round((1-c.tkG)*(c.moto?15:GAS.LT)*1.5)):Math.round(20+c.dmg*.6+(c.avK===2?60:c.avK?30:0));
+function gasRompe(c,k){c.avK=k;c.dmg=GAS.d=Math.max(c.dmg,3);tone(k===1?120:90,.3,'sawtooth',.05,45);const q=gasCerca(GAS.T,c);say((k===1?'Pinchazo':'Falla el motor')+(q?' · taller a '+Math.round(GAS.dd/10)*10+' m':''),3.2)}
+function gasTick(dt){const c=P.car;GAS.l='';if(!GAS.F)gasIni();
+  if(!GAS.on||!c||PRUE.on||gpBusy()){GAS.p=1;GAS.c=null;GAS.w=0;return}
+  const K0=gasK(c);if(!(c.tkG>=0)){c.tkG=K0?(S.tk[K0]===undefined?1:S.tk[K0]):.4+.55*hsh(c.x,c.z,7);c.avK=0}
+  if(GAS.c!==c){GAS.c=c;GAS.x=c.x;GAS.z=c.z;GAS.d=c.dmg;GAS.w=0}
+  const sp=Math.hypot(c.vx,c.vz),ds=Math.hypot(c.x-GAS.x,c.z-GAS.z),t0=c.tkG;GAS.x=c.x;GAS.z=c.z;
+  if(ds<4&&!GAS.w){c.tkG=Math.max(0,t0-ds*(K.nitro&&K.up?2:1)/GAS.KM);if(wanted<1)GAS.m+=ds;
+    if(t0>=.15&&c.tkG<.15){const q=gasCerca(GAS.F,c);say('En reserva'+(q?' · '+q.n+' a '+Math.round(GAS.dd/10)*10+' m':''),3.2);tone(880,.12,'sine',.05)}
+    if(t0>0&&!c.tkG)say('Sin gasolina: ve despacio a repostar',3.6)}
+  if(K0&&(S.tk[K0]=c.tkG,Math.floor(t0*8)!==Math.floor(c.tkG*8)))save();
+  // un arreglo por otra vía (grúa, garaje, pintura) deja el daño a 0 y se lleva también la avería
+  if(!c.dmg)c.avK=0;const h=c.dmg-GAS.d;GAS.d=c.dmg;
+  if(!c.avK&&c.dmg<100){if(h>5&&hsh(++GAS.n,c.dmg,3)<.3)gasRompe(c,c.dmg>50?2:1);else if(GAS.m>9e3+9e3*hsh(GAS.q,1,5)&&sp>8){GAS.m=0;GAS.q++;gasRompe(c,hsh(GAS.q,2,5)<.7?1:2)}}
+  const vm=!c.tkG?8.4:c.avK===1?16.7:99;GAS.p=(c.avK===2?.55:1)*(vm<99?clamp((vm-sp)/2.5,0,1):1);
+  // servicio: parado al lado y con E; nada empieza solo
+  const f=gasCerca(GAS.F,c),fd=GAS.dd,t=gasCerca(GAS.T,c),td=GAS.dd;GAS.near=!c.tkG||c.tkG<.15?f:c.avK?t:null;
+  const k=f&&fd<f.r&&(c.tkG<.97||GAS.w)?'f':t&&td<t.r&&(c.dmg>4||c.avK)?'t':'';if(k!==GAS.k||sp>1.5)GAS.w=0;GAS.k=k;if(!k)return;
+  if(GAS.w){if(k==='f'){c.tkG=Math.min(1,c.tkG+dt/3.5);gpHint('Llenando · '+Math.round(c.tkG*100)+' %');if(c.tkG>=1){GAS.w=0;gasFin(c,'DEPÓSITO LLENO',f.n)}}
+    else{GAS.w+=dt;gpHint('Reparando · '+Math.min(99,Math.round((GAS.w-1)*40))+' %');if(GAS.w>=3.5){GAS.w=0;paga(gasCoste(c));c.dmg=0;c.avK=0;GAS.d=0;gasFin(c,'REPARADO',t.n)}}return}
+  if(sp<3){GAS.l=k==='f'?'LLENAR':'REPARAR';const e=gasCoste(c);gpHint((puede(e)?'E: '+(k==='f'?'llenar el depósito':'reparar')+' · ':'Te faltan euros: son ')+e+' €')}}
+function gasFin(c,a,n){const k=gasK(c);if(k)S.tk[k]=c.tkG;save();cashDing();banner(a,n,2.6)}
+// en action(), antes que bajarse; true si la pulsación era para esto
+function gasAct(){const c=P.car;if(!c||!GAS.l||GAS.w)return false;const e=gasCoste(c);if(!puede(e))return false;if(GAS.k==='f')paga(e);GAS.w=1;tone(330,.1,'sine',.05);return true}
+// testigo: columna de 5x40 con un surtidor encima y, si hay avería, rueda o motor en rojo más arriba. x = centro, y = pie de la columna
+function gasHUD(x,y){const c=P.car;if(!GAS.on||GAS.c!==c||!c)return;const v=c.tkG,lo=v<.15,col=lo?'#ff5a4a':'#ffc21a',h=40*Math.max(v,.04),N='rgba(31,26,23,.72)';hc.fillStyle=N;hc.fillRect(x-4,y-41,8,42);hc.fillStyle=col;hc.fillRect(x-2.5,y-h,5,h);
+  if(!lo||Math.floor(time*2.5)%2){const a=x-5.5,b=y-57;hc.fillStyle=N;hc.fillRect(a-2,b-2,15,16);hc.fillStyle=col;hc.fillRect(a,b,7,12);hc.fillStyle='#1f1a17';hc.fillRect(a+1.5,b+1.5,4,3.5);hc.strokeStyle=col;hc.lineWidth=1.5;hc.beginPath();hc.moveTo(a+7,b+6);hc.lineTo(a+9,b+6);hc.lineTo(a+9,b+10);hc.lineTo(a+11,b+10);hc.lineTo(a+11,b+3);hc.lineTo(a+9,b+1);hc.stroke()}
+  if(c.avK){const b=y-69;hc.fillStyle=N;hc.fillRect(x-8,b-8,16,16);hc.strokeStyle=hc.fillStyle='#ff5a4a';hc.lineWidth=2.5;if(c.avK===1){hc.beginPath();hc.arc(x,b,5,0,7);hc.stroke();hc.fillRect(x-5,b+4,10,2)}else{hc.fillRect(x-4,b-3,8,7);hc.fillRect(x-2,b-6,4,2);hc.fillRect(x-7,b-1,2,4);hc.fillRect(x+5,b-1,2,4)}}}
+{const b=$('gsb'),w=()=>{b.textContent='Gasolina y averías: '+(GAS.on?'sí':'no')};w();b.addEventListener('click',()=>{GAS.on=GAS.on?0:1;w();try{localStorage.setItem('esqgas',GAS.on?'1':'0')}catch(_){}})}
 
 // ---------- robo de coches: aparcados, desguace, encargo del día y taller de pintura ----------
 const ST={ok:0,pick:null,al:null,jy:null,pt:null,t:0,sell:0,cap:0,ens:0,pl:0,cop:0,warn:0,fp:0};
@@ -6547,6 +6588,7 @@ function stSell(c){
   if(enc){sub='¡ENCARGO DEL DÍA! x3 · '+sub;stNewEnc();stEnsure()}
   save();cashDing();banner('DESGUACE','+'+pay+' € · '+sub,3.8)}
 function stHUD(blip,L0,T0){
+  if(P.car&&GAS.c===P.car&&GAS.near)blip(GAS.near.x,GAS.near.z,'#ff5a4a',6,true);
   if(!ST.jy)return;
   {const g=P.car&&P.car.gti?null:cars.find(c=>c.gti);if(g)blip(g.x,g.z,'#ffffff',4,true)}blip(ST.jy.x,ST.jy.z,'#ff9a2a',5,true);blip(ST.pt.x,ST.pt.z,'#35c8ff',5,true);
   hc.textAlign='center';hc.font='700 12px Inter,sans-serif';const e=S.enc;
@@ -7839,7 +7881,7 @@ function gpsAim(c,p,dt){const G=GPS;if(!c||(p.x-c.x)**2+(p.z-c.z)**2<45*45){G.L=
   G.i=bi;G.k=bt;G.off=bd>22*22;if(G.off)return p;let l=18+Math.hypot(c.vx,c.vz)*.8,x=L[bi][0]+(L[bi+1][0]-L[bi][0])*bt,z=L[bi][1]+(L[bi+1][1]-L[bi][1])*bt;
   for(let i=bi+1;i<L.length;i++){const d=Math.hypot(L[i][0]-x,L[i][1]-z);if(d>=l){x+=(L[i][0]-x)*l/d;z+=(L[i][1]-z)*l/d;break}l-=d;x=L[i][0];z=L[i][1]}
   gpsOut.x=x;gpsOut.z=z;return gpsOut}
-let hbS='';function hbUI(){const s=(P.car?P.car.moto?2:1:0)+''+(K.hb?1:0)+(P.nc?1:0);if(s===hbS)return;const c=s[0]!==hbS[0];if(c||s[2]!==hbS[2]){const e=document.querySelector('#touch [data-k="act"] small');if(e)e.textContent=P.car?'BAJAR':P.nc?'SUBIR':'USAR'}if(c)for(const b of document.querySelectorAll('#touch .ic .on,#touch .hb.on'))if(b.classList.contains('on')){b.classList.remove('on');K[b.dataset.k]=false}hbS=s;$('hbk').classList.toggle('on',!!K.hb);
+let hbS='';function hbUI(){const s=(P.car?P.car.moto?2:1:0)+''+(K.hb?1:0)+(P.nc?1:0)+(GAS.l[0]||'-');if(s===hbS)return;const c=s[0]!==hbS[0];if(c||s[2]!==hbS[2]||s[3]!==hbS[3]){const e=document.querySelector('#touch [data-k="act"] small');if(e)e.textContent=P.car?GAS.l||'BAJAR':P.nc?'SUBIR':'USAR'}if(c)for(const b of document.querySelectorAll('#touch .ic .on,#touch .hb.on'))if(b.classList.contains('on')){b.classList.remove('on');K[b.dataset.k]=false}hbS=s;$('hbk').classList.toggle('on',!!K.hb);
   if(c){document.documentElement.classList.toggle('incar',!!P.car);if(isMobile)for(const e of document.querySelectorAll('#touch button.on'))if(e.dataset.k!=='act')e.dispatchEvent(new Event('pointercancel'));const b=document.querySelector('#touch .hb');if(b)b.innerHTML=P.car?P.car.moto?'🏍️<small>CABALLITO</small>':'(P)<small>F. MANO</small>':'🏃<small>CORRER</small>'}}
 // atascado: botón para volver a la calzada (también en el menú y con la V)
 let rcT=0,rcV=0;function recoloca(){const c=P.car;rcV=0;if(!running)return;if(!c){say('Súbete a un coche o a una moto');return}if(Math.hypot(c.vx,c.vz)>6){say('Frena para recolocarte');return}c.usP=null;c.down=0;c.lay=0;c.wh=c.wv=0;c.ln=c.lnv=0;c.air=c.vy=0;c.jt=null;c.skT=0;unstick(c)}
@@ -7947,11 +7989,11 @@ function drawHUD1(hk){
   if(coarse){let y=ry+R+22;if(P.car&&P.car.eg)tacho(P.car,velX(),vh-36-SA.b);if(street){hc.font='400 15px "Alfa Slab One",Georgia,serif';hc.strokeText(street,R0,y,R*2+60);hc.fillStyle='#fff3dc';hc.fillText(street,R0,y,R*2+60);y+=22}
     // velocidad abajo en el centro: lejos de los pulgares
     if(P.car){const kmh=Math.round(Math.hypot(P.car.vx,P.car.vz)*3.6),x=velX(),by=vh-34-SA.b;hc.textAlign='center';hc.font='400 28px "Alfa Slab One",Georgia,serif';hc.strokeText(kmh,x,by);hc.fillStyle='#ffd24a';hc.fillText(kmh,x,by);hc.lineWidth=3;hc.font='700 11px Inter,sans-serif';hc.strokeText('km/h',x,by+13);hc.fillStyle='#fff3dc';hc.fillText('km/h',x,by+13);
-      hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(x-40,by+18,80,5);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(x-40,by+18,80*(1-P.car.dmg/100),5);hc.textAlign='right'}}
+      hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(x-40,by+18,80,5);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(x-40,by+18,80*(1-P.car.dmg/100),5);gasHUD(x-57,by+13);hc.textAlign='right'}}
   else{const by=vh-16-SA.b;
     if(street){hc.font='400 19px "Alfa Slab One",Georgia,serif';const sy=P.car?by-38:by;hc.strokeText(street,R0,sy);hc.fillStyle='#fff3dc';hc.fillText(street,R0,sy)}
     if(P.car&&P.car.eg)tacho(P.car,R0-172,by-4);if(P.car){const kmh=Math.round(Math.hypot(P.car.vx,P.car.vz)*3.6);hc.font='400 30px "Alfa Slab One",Georgia,serif';hc.lineWidth=5;hc.strokeText(kmh+' km/h',R0,by);hc.fillStyle='#ffd24a';hc.fillText(kmh+' km/h',R0,by);
-      const y=by-(street?70:42);hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(R0-90,y,90,8);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(R0-90,y,90*(1-P.car.dmg/100),8)}}
+      const y=by-(street?70:42);hc.fillStyle='rgba(31,26,23,.7)';hc.fillRect(R0-90,y,90,8);hc.fillStyle=P.car.dmg>70?'#ff5a4a':'#8bc34a';hc.fillRect(R0-90,y,90*(1-P.car.dmg/100),8);gasHUD(R0-232,by+2)}}
   hc.textAlign='center';
   P.nc=!P.car&&!GP.pd&&cars.some(c=>(c.x-P.x)**2+(c.z-P.z)**2<4.2*4.2);dlgHUD(L0,T0,R0-R*2);const mdy=(DLG.length?(DLG[0].L?DLG[0].L.length:2)*18+T0+112-vh*(small?.3:.22):0)+(mission&&mission.q.kind==='paseo'?46:0);
   if(!BAN&&!GP.qz)for(let i=0;i<Math.min(2,msgs.length);i++){const m=msgs[i];hc.globalAlpha=Math.min(1,m.life*2);
