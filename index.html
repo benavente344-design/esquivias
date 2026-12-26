@@ -157,7 +157,7 @@ a{color:inherit}
       <li>Trucos en el aire con la moto: <kbd>S</kbd> mantenida, mortal atrás; <kbd>Espacio</kbd>, superman; girar, tabla. En el móvil, joystick atrás o adelante para el mortal y desliza el gas para el superman. Endereza antes de aterrizar</li>
       <li>Retos de moto: súbete a una y busca los puntos naranjas del mapa. Hay medallas y récords de caballito, salto y ruta de tierra</li>
       <li>Estilo: encadena saltos en las rampas de los caminos (puntos marrones del mapa), caballitos y pasadas rozando coches. Cada uno sube el combo, da dinero y recarga el nitro</li>
-      <li>Fuera de las misiones el coche gasta gasolina y puede pinchar: para en Repsol o en un taller y pulsa <kbd>E</kbd>. Se quita en Ajustes</li>
+      <li>Fuera de las misiones el coche gasta gasolina y puede pinchar: para en una gasolinera o en un taller y pulsa <kbd>E</kbd>. Se quita en Ajustes</li>
       <li>Si dejas tu Golf averiado o muy lejos, la grúa te lo trae reparado (punto blanco en el mapa)</li>
       <li><kbd>Espacio</kbd>: freno de mano, o correr a pie</li>
       <li><kbd>V</kbd>: recolocar el coche en la calzada si te atascas. En el móvil, el botón Recolocar</li>
@@ -6463,13 +6463,13 @@ function extraHUD(blip,L0,T0){pedHUD();barHUD(L0,T0);srvHUD(L0);srvBlip(blip);
     hc.font='700 '+Math.round(fs*.38)+'px Inter,sans-serif';hc.fillStyle='#fff3dc';hc.fillText(BAN.s,0,fs*.68,mw);hc.restore()}}
 
 // ---------- gasolina, averías leves y taller: c.tkG depósito 0..1, c.avK 0 sana, 1 rueda, 2 motor. En misión, reto, carrera, taxi o prueba no cuenta nada (GAS.p=1) ----------
-// Sitios: solo los de D.shops. Una gasolinera nueva en D.shops sale sola si su nombre es el de __gas
+// Sitios: gasolineras dibujadas (__gas) y talleres de D.shops
 const GAS={on:1,p:1,l:'',c:null,x:0,z:0,d:0,n:0,m:0,w:0,k:'',av:0,q:4,F:null,T:null,near:null,KM:16e3,LT:50};window.__gasolina=GAS;
 try{GAS.on=localStorage.getItem('esqgas')==='0'?0:1}catch(_){}
 {S.tk={};try{const v=(JSON.parse(localStorage.getItem('esq3d')||'null')||{}).tk;if(v&&typeof v==='object')for(const k in v)if(Number.isFinite(v[k])&&/^\w+$/.test(k))S.tk[k]=clamp(v[k],0,1)}catch(_){}}
 const gasK=c=>c.gti?'gti':c.gar?c.gar.car:'';
-function gasIni(){GAS.F=[];GAS.T=[];for(const s of SHOPS){const g=(window.__gas||[]).find(q=>q.NM===s.name.toUpperCase());if(g)GAS.F.push({x:g.x,z:g.z,r:12,n:s.name});
-  else if(s.kind==='taller'&&/^(Autotalleres Esquivias|Gallardo Automoción|Full And Go)/.test(s.name))GAS.T.push({x:s.x+s.nx*5,z:s.z+s.nz*5,r:12,n:s.name.replace(/, S.*/,''),v:s.name.startsWith('Auto')})}}
+function gasIni(){GAS.F=(window.__gas||[]).map(g=>({x:g.x,z:g.z,r:12,n:g.NM[0]+g.NM.slice(1).toLowerCase()}));GAS.T=[];for(const s of SHOPS){
+  if(s.kind==='taller'&&/^(Autotalleres Esquivias|Gallardo Automoción|Full And Go)/.test(s.name))GAS.T.push({x:s.x+s.nx*5,z:s.z+s.nz*5,r:12,n:s.name.replace(/, S.*/,''),v:s.name.startsWith('Auto')})}}
 // en Autotalleres se venden los robados: ahí solo se repara lo propio
 const gasCerca=(L,c)=>{let b=null,d=1e9;for(const q of L){if(q.v&&c.stolen&&!c.gti)continue;const e=Math.hypot(q.x-c.x,q.z-c.z);if(e<d){d=e;b=q}}GAS.dd=d;return b};
 const gasCoste=c=>GAS.k==='f'?Math.max(1,Math.round((1-c.tkG)*(c.moto?15:GAS.LT)*1.5)):Math.round(20+c.dmg*.6+(c.avK===2?60:c.avK?30:0));
