@@ -11,7 +11,6 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 
 ## APK 18: coche
 - [ ] 10 Gasolina (gasto lento, quitable, repostar en gasolineras reales), averías y pinchazos leves, reparar en taller real o garaje. En misión no se avería ni se queda seco. Anclas: `MTR`, `crashCars`, `GP`, `D.shops`.
-- [ ] 12 Coleccionables: ya existen las páginas del Quijote; ampliarlas con contador, pistas en el mapa y premio, no duplicar. Ancla: `---------- taxi`.
 - [ ] 14 Luces, noche y lluvia. Anclas: `WX`, `polParte`, faros.
 
 ## APK 19: jugar
@@ -32,4 +31,4 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.
 
-**Descartado por el usuario (26-12-2026), no hacer:** modo foto y repetición, mandos para zurdos, vista desde dentro del coche.
+**Descartado por el usuario (26-12-2026), no hacer:** objetos escondidos nuevos (las páginas del Quijote que ya hay se quedan), modo foto y repetición, mandos para zurdos, vista desde dentro del coche.
