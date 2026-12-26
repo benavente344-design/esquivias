@@ -25,7 +25,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 
 ## APK 21: pueblo vivo
 - [ ] 40 Gente según la hora y animales · [ ] 41 Feria, verbena y fuegos · [ ] 42 Partido de fútbol
-- [ ] 43 Estaciones y vendimia · [ ] 44 Mobiliario de calle real · [ ] 45 Sonido ambiente · [ ] 46 Polígono y campo
+- [ ] 43 Estaciones y vendimia · [x] 44 Mobiliario de calle real · [ ] 45 Sonido ambiente · [x] 46 (solo cubiertas; alturas y parcelas ya encajaban) Polígono y campo
 
 ## APK 22: interiores
 - [ ] 50 Entrar en pocos bares y tiendas y comprar; el interior solo existe al entrar. Lo que no tenga foto es inventado: decir cuáles.
