@@ -7,7 +7,7 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 1 locales · [x] 2 callejero · [x] 3 coches y motos · [x] 4 muñeco y vecinos · [x] 5 fichas de edificios
 - [x] 6 Callejero aplicado, con relieve nuevo.
 - [x] 7 Edificios: aplicar las diferencias de `herramientas/edificios.json`. Anclas: `RFC`, `estilo`, `TEJ`.
-- [ ] 8 Tráfico y policía: solapes en (-500,-52), persecución creíble. Anclas: `npcStep`, `npcPa`, `polParte`.
+- [x] 8 (el solape en (-500,-52) sigue: dos ideas probadas y descartadas) Tráfico y policía: solapes en (-500,-52), persecución creíble. Anclas: `npcStep`, `npcPa`, `polParte`.
 
 ## APK 18: coche
 - [x] 10 (entra en la 17) Gasolina (gasto lento, quitable, repostar en gasolineras reales), averías y pinchazos leves, reparar en taller real o garaje. En misión no se avería ni se queda seco. Anclas: `MTR`, `crashCars`, `GP`, `D.shops`.
