@@ -37,6 +37,18 @@ Al agente se le da: carpeta y número. Lee solo su línea y lo común. Una casil
 - [x] 64 Ahorramas: fachada y rótulo al oeste (P.º Galatea), según Google; revisar El Corte Chino, mismo edificio, y los locales a más de 10 m con hueco claro.
 - [x] 63 Revisión general con fotos del pueblo por zonas y arreglo de lo que salga.
 
+## Borox y calco con foto aérea (pedido el 26-12-2026)
+Fuentes: ortofoto PNOA del IGN (`https://www.ign.es/wms-inspire/pnoa-ma`, capa `OI.OrthoimageCoverage`, WMS 1.3.0), OSM, relieve del IGN en ArcGrid, y Google Maps solo para consultar (`google.js`). Ninguna imagen se incrusta en el juego. Sin inventar: lo que no se sepa se deja neutro y se apunta.
+**Contrato de Borox:** un solo mundo con las mismas coordenadas (centro de Borox hacia (1690,2860) del juego), datos aparte en `borox.json` con las mismas claves que `data.json`, generado desde `herramientas/borox_real.json` (escala real de `mapa_real.json`, el juego a 0,75). Se carga y se dibuja solo al acercarse; en Esquivias no puede costar fluidez ni memoria apreciable.
+- [ ] 70 Datos de Borox: calles con sentido y ancho, edificios con altura, usos del suelo, relieve, locales comprobados, carretera Esquivias-Borox.
+- [ ] 71 Motor de la segunda zona: terreno ampliado, carretera, carga por cercanía, tráfico, choque, mapa grande y GPS.
+- [ ] 72 Esquivias calcado: todo el término contra la ortofoto (edificios que faltan o sobran, calles, aparcamientos, arbolado, parcelas, solares).
+- [ ] 73 Sonido de motor y manejo de los coches.
+- [ ] 74 Diseño de los coches.
+- [ ] 75 Muñecos: cuerpo, cara, ropa, andar, correr, girar y subir al coche.
+- [ ] 76 Fachadas y edificios singulares de Borox (iglesia, ayuntamiento, plaza…) y sus locales.
+- [ ] 77 Revisión final de los dos pueblos y fluidez contra la 19.
+
 **Antes de cada APK:** un agente de fluidez (contra la anterior) y un revisor.
 
 **Descartado por el usuario (26-12-2026), no hacer:** objetos escondidos nuevos (las páginas del Quijote que ya hay se quedan), modo foto y repetición, mandos para zurdos, vista desde dentro del coche.
