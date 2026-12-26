@@ -101,7 +101,9 @@ public class MainActivity extends Activity {
     s.setAllowContentAccess(false);
     s.setSupportZoom(false);
     s.setTextZoom(100);
-    s.setUserAgentString(s.getUserAgentString() + " EsquiviasApp/1");
+    String ver = "0";
+    try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { }
+    s.setUserAgentString(s.getUserAgentString() + " EsquiviasApp/" + ver);
     web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
     web.setWebViewClient(new Cliente(this));
     setContentView(web);

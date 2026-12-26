@@ -284,7 +284,7 @@ const lk=()=>(LITE?.62:1)*(ECON>1&&isMobile?.78:1)*(MK<1?.82:1);// con el pueblo
 // 1080 líneas reales en el lado corto de la pantalla. "auto" no pasa de los píxeles que tiene la pantalla y baja si no llega a 50 fps; "fija" dibuja siempre 1080p
 let RSC=1,RSH=390,RFX=localStorage.getItem('esqres')==='fija';
 const basePR=()=>{const d=devicePixelRatio||1,k=1080/RSH;const kd=isMobile?Math.min(k,Math.max(2,d)):k;return GFX!=='alto'?1:ULTRA?Math.max(kd,Math.min(2,Math.max(1.5,d))):RFX?kd:Math.min(d,k)};// en el móvil nunca más píxeles de los que tiene la pantalla
-const shSize=()=>ULTRA&&GFX==='alto'?Math.min(isMobile?2048:4096,ren.capabilities.maxTextureSize||2048):(GFX!=='alto'?1024:LITE&&!ren.capabilities.isWebGL2?1536:isMobile?2048:3072);
+const shSize=()=>ULTRA&&GFX==='alto'?Math.min(isMobile?2048:4096,ren.capabilities.maxTextureSize||2048):(GFX!=='alto'?1024:LITE?1536:isMobile?2048:3072);
 ren.setPixelRatio(basePR());
 THREE.ShaderChunk.fog_fragment=THREE.ShaderChunk.fog_fragment.replace('gl_FragColor.rgb = mix(','fogFactor*=mix(fogFactor,1.,.25);\ngl_FragColor.rgb = mix(');
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -8031,16 +8031,20 @@ let msW=1,msH=1,PLV=+(localStorage.getItem('esqpost')||0);const mkPOST=()=>{if(P
      vec2 q=vUv-.5;c*=1.-dot(q,q)*vig;
      highp float n=fract(52.9829189*fract(dot(floor(vUv*res)+fract(time)*61.,vec2(.06711056,.00583715))));c+=(n-.5)*.008;
      gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
+  // retoque final en dos pasos: con la escena reducida se calcula con sus píxeles (0,65 Mpx al 50 %) y al lienzo de 2,5 Mpx va una copia de una sola lectura en vez de 6-8 en 16 bits
+  const mCopy=sm({t:{value:null},mk:{value:new THREE.Vector2(1,1)},mm:{value:new THREE.Vector2(1,1)}},'uniform sampler2D t;uniform highp vec2 mk,mm;void main(){gl_FragColor=vec4(texture2D(t,min(vUv*mk,mm)).rgb,1.);}');WRM.push(mCopy);let mid=null,dosP=false;
   // el resplandor se junta una vez en pequeño: a pantalla completa queda una lectura en vez de tres o cuatro
   const mSum=sm({b0:{value:null},b1:{value:null},b2:{value:null},b3:{value:null}},`uniform sampler2D b0,b1,b2,b3;void main(){gl_FragColor=vec4(${NL>3?'texture2D(b0,vUv).rgb*.35+texture2D(b1,vUv).rgb*.55+texture2D(b2,vUv).rgb*.8+texture2D(b3,vUv).rgb*1.1':'texture2D(b0,vUv).rgb*.85+texture2D(b1,vUv).rgb*.8+texture2D(b2,vUv).rgb*1.15'},1.);}`);
   const pass=(m,tg)=>{quad.material=m;ren.setRenderTarget(tg);ren.render(sc2,cam2)};
   const sz=new THREE.Vector2(),tmp=new THREE.Vector3(),fwd=new THREE.Vector3();
   let sW=0,sH=0;function size(){ren.getDrawingBufferSize(sz);let W=Math.max(2,sz.x|0),H=Math.max(2,sz.y|0);
     // el lienzo va siempre a tamaño completo; solo la escena baja de resolución y mComp la reescala. Con pocos píxeles, 4 muestras: rejas y cables sin escalones y menos memoria que 1080p con 2
-    {const w=Math.max(2,Math.round(W*RSC)),h=Math.max(2,Math.round(H*RSC));let m=msN;if(msN>1&&isMobile)m=w*h<(sceneRT.samples>msN?1.3e6:1.1e6)?Math.min(4,msM):msN;
+    {const w=Math.max(2,Math.round(W*RSC)),h=Math.max(2,Math.round(H*RSC));let m=msN;if(msN>1&&isMobile)m=!PX.m&&w*h<(sceneRT.samples>msN?1.3e6:1.1e6)?Math.min(4,msM):msN;
      // la escena ocupa una esquina del lienzo: bajar o subir un poco la resolución no reserva memoria (era un tirón cada vez). Solo se rehace si cambia la pantalla, el número de muestras o si ya no cabe
      if(W!==sW||H!==sH||msN>1&&m!==sceneRT.samples||w>cW||h>cH){if(msN>1&&m!==sceneRT.samples){sceneRT.samples=m;sceneRT.dispose()}cW=Math.min(W,w===W?w:Math.ceil(w+W*.06));cH=Math.min(H,h===H?h:Math.ceil(h+H*.06));sceneRT.setSize(cW,cH)}
-     sceneRT.viewport.set(0,0,w,h);msW=w;msH=h;uk.value.set(w/cW,h/cH);um.value.set((w-.5)/cW,(h-.5)/cH);mComp.uniforms.res.value.set(w,h);mComp.uniforms.up.value=Math.min(1,(1-RSC)*2.5)}
+     sceneRT.viewport.set(0,0,w,h);msW=w;msH=h;uk.value.set(w/cW,h/cH);um.value.set((w-.5)/cW,(h-.5)/cH);mComp.uniforms.res.value.set(w,h);mComp.uniforms.up.value=Math.min(1,(1-RSC)*2.5);
+     dosP=isMobile&&RSC<=.85;if(dosP){const mw=Math.ceil(W*.85)+1,mh=Math.ceil(H*.85)+1;if(!mid)mid=new THREE.WebGLRenderTarget(mw,mh,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false});else if(mid.width!==mw||mid.height!==mh)mid.setSize(mw,mh);
+      mid.viewport.set(0,0,w,h);mCopy.uniforms.mk.value.set(w/mw,h/mh);mCopy.uniforms.mm.value.set((w-.5)/mw,(h-.5)/mh)}}
     if(W===sW&&H===sH)return;sW=W;sH=H;
     {const q=Math.min(1,(isMobile?540:1080)/Math.min(W,H));W=W*q|0;H=H*q|0}bright.setSize(W>>1,H>>1);// el resplandor no necesita 1080p: así cuesta igual y conserva su tamaño
 
@@ -8048,9 +8052,10 @@ let msW=1,msH=1,PLV=+(localStorage.getItem('esqpost')||0);const mkPOST=()=>{if(P
     rayA.setSize(Math.max(1,W>>2),Math.max(1,H>>2));rayB.setSize(Math.max(1,W>>2),Math.max(1,H>>2));mMask.uniforms.asp.value=W/H}
   function render(){
     ren.setRenderTarget(sceneRT);msR=msN>1;try{ren.render(INS.on?INS.sc:scene,camera)}finally{msR=false}
-    mBright.uniforms.t.value=sceneRT.texture;pass(mBright,bright);
+    if(PX.c){const u=mCopy.uniforms,k=u.mk.value.clone(),m=u.mm.value.clone();u.mk.value.copy(uk.value);u.mm.value.copy(um.value);u.t.value=sceneRT.texture;pass(mCopy,null);u.mk.value.copy(k);u.mm.value.copy(m);return}
+    if(!PX.b){mBright.uniforms.t.value=sceneRT.texture;pass(mBright,bright);
     let src=bright;for(let i=0;i<NL;i++){const w=bA[i].width,h=bA[i].height;mBlur.uniforms.t.value=src.texture;mBlur.uniforms.dir.value.set(1/w,0);pass(mBlur,bB[i]);mBlur.uniforms.t.value=bB[i].texture;mBlur.uniforms.dir.value.set(0,1/h);pass(mBlur,bA[i]);src=bA[i]}
-    {const u=mSum.uniforms;u.b0.value=bA[0].texture;u.b1.value=bA[1].texture;u.b2.value=bA[2].texture;u.b3.value=NL>3?bA[3].texture:null;pass(mSum,blm)}
+    {const u=mSum.uniforms;u.b0.value=bA[0].texture;u.b1.value=bA[1].texture;u.b2.value=bA[2].texture;u.b3.value=NL>3?bA[3].texture:null;pass(mSum,blm)}}
     // sun shafts
     const sd=skyU.sunDir.value;camera.getWorldDirection(fwd);const facing=fwd.dot(sd);let rs=0;
     if(NF<.9&&facing>.1&&!INS.on){tmp.copy(sd).multiplyScalar(1000).add(camera.position).project(camera);const sx=tmp.x*.5+.5,sy=tmp.y*.5+.5;
@@ -8058,11 +8063,12 @@ let msW=1,msH=1,PLV=+(localStorage.getItem('esqpost')||0);const mkPOST=()=>{if(P
       if(rs<=.01)rs=0;else{mMask.uniforms.t.value=sceneRT.texture;mMask.uniforms.sp.value.set(sx,sy);pass(mMask,rayA);mRay.uniforms.t.value=rayA.texture;mRay.uniforms.sp.value.set(sx,sy);pass(mRay,rayB)}}
     const u=mComp.uniforms;u.t.value=sceneRT.texture;u.bl.value=blm.texture;u.rays.value=rayB.texture;
     u.rs.value=rs;u.rc.value.copy(sun.color).lerp(HX('#fff4dc'),.4);u.time.value=time;u.nf.value=NF;u.sh.value=SHARP;u.bs.value=lerp(.34,1.05,NF);u.ex.value=lerp(.9,1.35,NF);
-    pass(mComp,null)}
-  return{size,render,ms:msN,free(){for(const r of [sceneRT,bright,rayA,rayB,blm,...bA,...bB])r.dispose()}}}catch(e){console.warn('post off',e);return null}};
+    if(dosP){pass(mComp,mid);mCopy.uniforms.t.value=mid.texture;pass(mCopy,null)}else pass(mComp,null)}
+  return{size,render,ms:msN,aa:()=>sceneRT.samples|0,free(){if(mid)mid.dispose();for(const r of [sceneRT,bright,rayA,rayB,blm,...bA,...bB])r.dispose()}}}catch(e){console.warn('post off',e);return null}};
 // al resolver el antialias three copiaba también profundidad y plantilla y dejaba las muestras guardadas: en una gráfica de móvil (por baldosas) eso es leer y escribir la pantalla entera varias veces por fotograma
 let msR=false;{const g=ren.getContext();if(g.blitFramebuffer&&g.invalidateFramebuffer){const b=g.blitFramebuffer.bind(g),INV=[36064,33306];g.blitFramebuffer=(a,c,d,e,f,h,i,j,m,q)=>{if(msR&&m&16384&&m&1024){b(0,0,msW,msH,0,0,msW,msH,16384,q);g.invalidateFramebuffer(36008,INV)}else b(a,c,d,e,f,h,i,j,m,q)}}}
-let POST=mkPOST();
+// PX: c sin retoque final, b sin resplandor (solo la prueba); m deja el suavizado en 2 muestras
+const PX={c:0,b:0,m:0};let POST=mkPOST();
 // vigilante: si el posproceso sale negro y el render directo no, baja un nivel (y lo recuerda)
 let chkN=0;const chkB=new Uint8Array(4),chkRead=()=>{const g=ren.getContext(),W=g.drawingBufferWidth,H=g.drawingBufferHeight,o=[];ren.setRenderTarget(null);for(let i=0;i<5;i++)for(let j=0;j<4;j++){g.readPixels(W*(i+.5)/5|0,H*(j+.5)/4|0,1,1,g.RGBA,g.UNSIGNED_BYTE,chkB);o.push(Math.max(chkB[0],chkB[1],chkB[2]))}return o};
 // leer la pantalla obliga a esperar a que la gráfica acabe (un tirón cada 15 s): se pide la copia, se recoge fotogramas después y solo si sale negra se mira de la forma lenta
@@ -8092,7 +8098,7 @@ function uSwap(u){let k=uKin.get(u.setValue);if(k===undefined){const s=u.setValu
 let ucN=0,ucT=0;function uCache(){const L=ren.info.programs;if(L.length===ucN&&--ucT>0)return;ucN=L.length;ucT=90;const go=S=>{for(const u of S.seq){if(u.seq)go(u);else if(u.setValue&&!u._s5&&(u._s5=1)&&uSwap(u));else if(Array.isArray(u.cache)){const n=u.cache.length;if(n===2||n===3||n===4||n===9||n===16)u.cache=Float64Array.from(u.cache)}}};for(const p of L){const u=p.getUniforms();if(u&&u.seq)go(u)}}
 const IVG=(g=>g.invalidateFramebuffer&&g)(ren.getContext()),IVD=[6145,6146];
 function frame(){uCache();GRASS.tick();
-  {const n=performance.now();cubeT-=Math.min(6,(n-cubeL)*.06);cubeL=n}if(cubeT<=.2&&(cubeT<-7||!isMobile||!(__sc4.busy||__fa.busy||__sc4.req))){cubeT=(GFX==='alto'?(isMobile?LITE?19:5:2):12)*(1+ECON)+(isMobile?Math.min(0,cubeT):0);TRON.c++;updCube()}
+  {const n=performance.now();cubeT-=Math.min(6,(n-cubeL)*.06);cubeL=n}if(cubeT<=.2&&PRUE.cb!==1&&(cubeT<-7||!isMobile||!(__sc4.busy||__fa.busy||__sc4.req))){cubeT=(GFX==='alto'?(isMobile?LITE?19:5:2):12)*(1+ECON)+(isMobile?Math.min(0,cubeT):0);TRON.c++;updCube()}
   skyU.time.value=time;skyU.nf.value=NF;rainDraw(1/60);
   LX.U.lmK.value[1]=POST&&GFX==='alto'&&POST.ms>1?1:0;if(!a2C){a2C=true;scene.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])if(m.alphaTest>0&&m.map&&!m.transparent)m.alphaToCoverage=true})}
   if(POST&&GFX==='alto')POST.render();else{ren.setRenderTarget(null);ren.render(scene,camera)}
@@ -8328,7 +8334,7 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy-.5)*2.;float 
  // dynamic resolution: lower the pixel ratio when fps drops, raise it again when there is headroom
  // objetivo: 50 fps o mas. Solo baja calidad por debajo de 50, en medio segundo; sube despacio y espera el doble cada vez que subir provoca otra bajada.
  // si bajar no mejora nada (pantalla a 30/50 Hz, ahorro de bateria o limite de CPU) devuelve la calidad y acepta ese ritmo
- let drsS=1,dAcc=0,dN=0,dCool=1.5,dLast=0,dOk=0,dWait=4,dUp=99,dF=60,dPr=null,dDn=0,dBk=30,dSu=8,dG=0,dVf=0,dVer='';
+ let drsS=1,dAcc=0,dN=0,dCool=1.5,dLast=0,dOk=0,dWait=4,dUp=99,dF=60,dPr=null,dDn=0,dBk=30,dSu=8,dG=0,dVf=0,dAA=0,dVer='';
  // recuerda la nitidez que aguanta este móvil para no empezar cada partida a tirones. Solo se guarda lo que una medida demostró ('esqdrs', de versiones anteriores, podía quedarse en un valor malo y se tira)
  const dSave=()=>{try{localStorage.setItem('esqnit',drsS.toFixed(2))}catch(_){}},dRnd=s=>clamp(Math.round(s*10)/10,.3,1);
  try{localStorage.removeItem('esqdrs');const s=+localStorage.getItem('esqnit');if(!RFX&&s>=.5&&s<1)drsS=dRnd(s);SHARP=Math.min(1,.6+(1-drsS)*.8)}catch(_){}
@@ -8340,23 +8346,26 @@ float lmCasc(){vec4 c0=vDirectionalShadowCoord[0];vec2 e=abs(c0.xy-.5)*2.;float 
  function drs(now){const dt=(now-dLast)/1000;dLast=now;if(!running||paused||PRUE.ab||dt>.25||dt<=0){dAcc=dN=0;return}dUp+=dt;dDn-=dt;dSu-=dt;if((dCool-=dt)>0){dAcc=dN=0;return}dAcc+=dt;dN++;
   if(dAcc<1)return;const fps=dN/dAcc,el=dAcc;dAcc=dN=0;
   if(dPr){const q=dPr,g=fps/q.f-1;dPr=null;dF=fps;
+   if(q.k===-2){dVer=g>=.03?'gráfica':'procesador';if(g<.03){PX.m=0;POST&&POST.size();dCool=.6}return}
    if(q.k<0){if(g>=.04||fps>=57.5){dG=g;dVer='gráfica';dBk=30;dDn=0;dSu=40;dSave()}else{dG=0;dVer='procesador';setS(q.s);dCool=.4;dDn=dBk;dVf=q.f;dBk=Math.min(120,dBk*2);dSu=Math.min(dSu,4)}}
    else if(g<-.04){dVer='gráfica';setS(q.s);dCool=.4;dSu=60}else{dVer='procesador';dSu=2;dSave()}
    return}
   dF=dF>0&&Math.abs(fps-dF)<4?dF*.5+fps*.5:fps;if(dVf&&dF<dVf*.8){dVf=0;dBk=30;dDn=0}// otro sitio, mucho más lento: el veredicto anterior ya no vale
   if(fps<49.5){const E=fps<44||ECON>1?2:1;if(E>ECON){ECON=E;farT=0;return}}
+  // con la escena reducida el suavizado pasa a 4 muestras: si no se llega a 50, antes de quitar más nitidez se prueba con 2, y solo se queda si se nota
+  if(fps<49.5&&!RFX&&!dAA&&POST&&GFX==='alto'&&isMobile&&POST.aa()>2){dAA=PX.m=1;POST.size();dPr={k:-2,f:dF,s:drsS};dCool=.8;return}
   if(fps<56.5){dOk=0;if(dUp<5){dUp=99;dWait=Math.min(64,dWait*2)}if(RFX)return;
-   if(dDn<=0&&drsS>dFl()+.001)dTry(Math.max(dFl(),dRnd(drsS-.1)),-1);else if(dSu<=0&&drsS<1)dTry(Math.min(1,dRnd(drsS+.1)),1)}
+   if(dDn<=0&&drsS>dFl()+.001){if(POST&&POST.aa()<3)dAA=PX.m=1;dTry(Math.max(dFl(),dRnd(drsS-.1)),-1)}else if(dSu<=0&&drsS<1)dTry(Math.min(1,dRnd(drsS+.1)),1)}
   else if((dOk+=el)>=dWait&&(drsS<1||ECON>0)){dOk=0;dUp=0;if(drsS<1){setS(Math.min(1,dRnd(drsS+.1)));dSave();dCool=.4}else ECON--}}
  window.__drs={tick:drs,get s(){return[+drsS.toFixed(2),ECON,Math.round(dF),dVer]}};
- const f=new THREE.Vector3(),qf=new Float32Array(1),qi=new Int32Array(qf.buffer),qz=v=>{qf[0]=v;qi[0]=(qi[0]+0x4000)&~0x7fff;return qf[0]},qz3=c=>{c.r=qz(c.r);c.g=qz(c.g);c.b=qz(c.b)};let shA=false,shT=0;
- function drsReset(){drsS=1;try{localStorage.removeItem('esqnit')}catch(_){}ECON=0;SHARP=.6;dPr=null;dAcc=dN=dOk=dG=dDn=0;dCool=2;dWait=4;dBk=30;dSu=8;dF=60;dVer=''}
+ const f=new THREE.Vector3(),qf=new Float32Array(1),qi=new Int32Array(qf.buffer),qz=v=>{qf[0]=v;qi[0]=(qi[0]+0x4000)&~0x7fff;return qf[0]},qz3=c=>{c.r=qz(c.r);c.g=qz(c.g);c.b=qz(c.b)};let shA=false,shN=0,shT=0;
+ function drsReset(){drsS=1;try{localStorage.removeItem('esqnit')}catch(_){}ECON=0;SHARP=.6;dPr=null;dAA=PX.m=0;dAcc=dN=dOk=dG=dDn=0;dCool=2;dWait=4;dBk=30;dSu=8;dF=60;dVer=''}
  function frame(ref){
   if(!navigator.webdriver)drs(performance.now());
   // --- shadows framed on what the camera sees
   dV.set(sun.position.x-ref.x,sun.position.y,sun.position.z-ref.z).normalize();
   const fx=Math.cos(cam.h),fz=Math.sin(cam.h),k0=camMode===2?.1:.5;
-  if(SC.on){sun.shadow.autoUpdate=false;shA=!shA;const cx=ref.x+fx*RS*k0,cz=ref.z+fz*RS*k0,dx=cx-SC.x,dz=cz-SC.z,d2=dx*dx+dz*dz,full=shA||!SC.rt||!(LITE||ECON>0),dot=SC.d.dot(dV);
+  if(SC.on){sun.shadow.autoUpdate=false;shN=(shN+1)%(LITE&&ECON>1?3:2);shA=!shN;const cx=ref.x+fx*RS*k0,cz=ref.z+fz*RS*k0,dx=cx-SC.x,dz=cz-SC.z,d2=dx*dx+dz*dz,full=shA||!SC.rt||!(LITE||ECON>0),dot=SC.d.dot(dV);
    SC.rx=ref.x;SC.rz=ref.z;SC.fx=ref.x+fx*60;SC.fz=ref.z+fz*60;SC.part=null;if(full&&shSplit())SC.old=true;
    if(!SC.busy&&(++SC.age>240||SC.old||d2>49||dot<.99998||SC.rp&&SC.age>20)){if(SC.rp)SC.rp--;SC.req=1;SC.bx=cx;SC.bz=cz;SC.bd.copy(dV);if(!SC.rt||d2>1600||dot<.999){SC.now=true;SC.rp=2}}// tras un salto de sitio se repasa dos veces: las manzanas nuevas aún no estaban a la vista
    dV.copy(SC.d);fit(sun,RS,S0,SC.x,SC.z,D0);
@@ -8667,33 +8676,52 @@ let rawT=0;// pantallas de 120 Hz o más: se dibuja a 60 estables en vez de ir a
 function loop(t){requestAnimationFrame(loop);{const rw=t-rawT;rawT=t;if(rw>0&&rw<9.5&&t-last<12.5&&t>last)return}// se pide ya el siguiente: un error suelto no para el juego
   let dt=Math.min(.1,Math.max(0,(t-last)/1000||0));last=t;{const q=Math.max(1,Math.round(dt*120))/120,d=dt-q;if(dt<.045&&Math.abs(d)<.0012){dErr=clamp(dErr+d,-.01,.01);const k=clamp(dErr,-.0002,.0002);dErr-=k;dt=q+k}}
   const c0=performance.now();if(running&&!paused){const n=Math.max(1,Math.ceil(dt/.026)),h=dt/n,m=Math.max(1,Math.ceil(dt/.0505)),e=Math.ceil(n/m);for(let i=1,k=0;i<=n;i++){k++;const u=i===n||k===e;update(h,u?h*k:0);if(u)k=0}audioTick(dt,NF)}const c1=performance.now();if(PRUE.on)PRUE.q(1);if(!window.__noR)render(dt);const ms=performance.now()-c0;CPUm+=(ms-CPUm)*.1;if(PRUE.on){PRUE.q(0);PRUE.tick(t,ms,c1-c0)}}
-// ---------- prueba de rendimiento: cinco tramos fijos (plaza, casco, carretera, polígono y noche con lluvia), y al final el peor de ellos parado a dos nitideces, para saber si manda el procesador o la gráfica; unos 55 s. No envía nada: acaba en una tarjeta para hacerle una captura ----------
+// ---------- prueba de rendimiento: cinco tramos fijos (plaza, casco, carretera, polígono y noche con lluvia), y al final el peor de ellos parado a dos nitideces, para saber si manda el procesador o la gráfica, y lo que cuesta cada cosa; poco más de un minuto. No envía nada: acaba en una tarjeta para hacerle una captura ----------
 const PRUE={on:false,T:[['Plaza',290,-5,90,0,9,13,'sol'],['Casco',60,0,-215,20,9,13,'sol'],['Carretera',482,1190,349,697,22,13,'sol'],['Polígono',349,697,287,466,13,13,'sol'],['Noche con lluvia',290,-5,90,0,9,22.5,'tormenta']],
  lv:()=>GFX!=='alto'?'bajo':ULTRA?'ultra':LITE?'medio':'alto',
- q(i){const g=PRUE.g,X=PRUE.X;if(!X)return;if(i){if(PRUE.qq||PRUE.n++%4)return;PRUE.qq=g.createQuery();PRUE.qs=0;g.beginQuery(X.TIME_ELAPSED_EXT,PRUE.qq)}
-  else if(PRUE.qq){if(!PRUE.qs){g.endQuery(X.TIME_ELAPSED_EXT);PRUE.qs=1;PRUE.qi=PRUE.w>0?-1:PRUE.i}else if(g.getQueryParameter(PRUE.qq,g.QUERY_RESULT_AVAILABLE)){if(!g.getParameter(X.GPU_DISJOINT_EXT)&&PRUE.qi>=0)PRUE.R[PRUE.qi].g.push(g.getQueryParameter(PRUE.qq,g.QUERY_RESULT)/1e6);g.deleteQuery(PRUE.qq);PRUE.qq=null}}},
+ q(i){if(i)PRUE.hg=Math.max(PRUE.hm,performance.now()-PRUE.hl);const g=PRUE.g,X=PRUE.X;if(!X)return;if(i){if(PRUE.qq||PRUE.n++%4)return;PRUE.qq=g.createQuery();PRUE.qs=0;g.beginQuery(X.TIME_ELAPSED_EXT,PRUE.qq)}
+  else if(PRUE.qq){if(!PRUE.qs){g.endQuery(X.TIME_ELAPSED_EXT);PRUE.qs=1;PRUE.qi=PRUE.w>0?-1:PRUE.i}else if(g.getQueryParameter(PRUE.qq,g.QUERY_RESULT_AVAILABLE)){const dj=g.getParameter(X.GPU_DISJOINT_EXT);if(dj)PRUE.dj++;else if(PRUE.qi>=0)PRUE.R[PRUE.qi].g.push(g.getQueryParameter(PRUE.qq,g.QUERY_RESULT)/1e6);g.deleteQuery(PRUE.qq);PRUE.qq=null}}},
  go(){if(PRUE.on||!running)return;if(mission||wanted>0||gpBusy()){gpClose();say('Acaba lo que estás haciendo y vuelve a probar',2.6);return}
   const c=P.car||cars.find(c=>c.gti);if(!c)return;gpClose();paused=false;const g=ren.getContext();
-  Object.assign(PRUE,{on:true,c,g,X:g.getExtension('EXT_disjoint_timer_query_webgl2'),n:0,qq:null,i:-1,w:0,l:0,b:0,R:PRUE.T.map(()=>({f:[],c:[],g:[],s:[],u:[],n:[],q:0,h:0,hc:''})),ab:null,z:null,p:null,S:{f:!P.car,x:P.x,z:P.z,a:P.a,cx:c.x,cz:c.z,ca:c.a,d:c.dmg,h:hour,hf:WX.hfix,m:WX.mode}});
+  Object.assign(PRUE,{on:true,c,g,X:g.getExtension('EXT_disjoint_timer_query_webgl2'),n:0,qq:null,i:-1,w:0,l:0,b:0,R:PRUE.T.map(()=>({f:[],c:[],g:[],s:[],u:[],n:[],q:0,h:0,hc:''})),ab:null,dg:null,D:null,dj:0,hm:0,hl:performance.now(),hi:setInterval(()=>{const t=performance.now();PRUE.hm=Math.max(PRUE.hm,t-PRUE.hl);PRUE.hl=t},4),z:null,p:null,S:{f:!P.car,x:P.x,z:P.z,a:P.a,cx:c.x,cz:c.z,ca:c.a,d:c.dmg,h:hour,hf:WX.hfix,m:WX.mode}});
   if(!P.car){P.car=c;P.mesh.visible=false;c.mesh.add(headSpot,headTgt)}
   {const r=ren.render;PRUE.ll=0;PRUE.rr=r;ren.render=function(a,b){r.call(ren,a,b);PRUE.ll+=ren.info.render.calls}}
   const e=PRUE.el=document.createElement('button');e.style.cssText='position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:9;padding:10px 18px;border:0;border-radius:10px;background:rgba(31,26,23,.85);color:#fff3dc;font:700 14px Inter,sans-serif';e.onclick=()=>PRUE.end();$('frame').appendChild(e);PRUE.sig()},
  sig(){const q=PRUE.T[++PRUE.i];if(!q){PRUE.dos();return}const L=gpsRoute(q[1],q[2],0,q[3],q[4],1)||[[q[1],q[2]],[q[3],q[4]]];PRUE.L=L;PRUE.d=0;PRUE.k=0;PRUE.u=0;PRUE.t=7.5;PRUE.w=1.5;WX.hfix=hour=q[6];WX.set(q[7]);PRUE.pon(0);cam.h=cam.b=PRUE.c.a;PRUE.el.textContent=(PRUE.i+1)+' de 5 · '+q[0]+' · toca para cancelar'},
  // el peor tramo, parado, a nitidez 1 / 0,7 / 0,7 / 1: si a 0,7 va igual, bajar la nitidez no sirve
  dos(){if(!PRUE.ab){if(RFX){PRUE.end(1);return}const F=PRUE.R.map(r=>PRUE.num([r]).fps),k=F.reduce((a,v,i)=>v<F[a]?i:a,0);PRUE.i=k-1;PRUE.sig();PRUE.pon(PRUE.T[k][5]*4);PRUE.ab={i:-1,s:0,f:[[],[]],s0:LX.fij(1)};PRUE.w=2.2}
-  const A=PRUE.ab;if(++A.i>3){PRUE.end(1);return}A.k=A.i===1||A.i===2?1:0;LX.fij(A.k?.7:1);if(A.i)PRUE.w=.7;PRUE.t=1.6;PRUE.el.textContent='Procesador o gráfica · toca para cancelar'},
+  const A=PRUE.ab;if(++A.i>3){PRUE.des();return}A.k=A.i===1||A.i===2?1:0;LX.fij(A.k?.7:1);if(A.i)PRUE.w=.7;PRUE.t=1.6;PRUE.el.textContent='Procesador o gráfica · toca para cancelar'},
+ // desglose: el peor sitio, parado y al 70 %. Cada concepto se quita y se dibujan 5 imágenes seguidas sin esperar a la pantalla; leer un punto obliga a acabar. Lo que baja respecto a la base (repetida cada 3) es lo que cuesta
+ G:[['nitidez 70 a 50 %',()=>LX.fij(.5),()=>LX.fij(.7)],['suavizado de 2 a 4 (al 50 %)',()=>{PX.m=0;LX.fij(.5)},()=>{PX.m=1;LX.fij(.7)},'nitidez 70 a 50 %'],
+  ['suelo y calzadas','s'],['casas y muros','c'],['árboles, matas y rejas','v'],['gente y coches','m'],['cielo','k'],
+  ['hacer sombras',()=>{ren.shadowMap.autoUpdate=false},()=>{ren.shadowMap.autoUpdate=true}],['reflejos',()=>{PRUE.cb=2},()=>{PRUE.cb=1}],['retoque final',()=>{PX.c=1},()=>{PX.c=0}],['resplandor',()=>{PX.b=1},()=>{PX.b=0}]],
+ // reparte las mallas por conceptos: lo de la calle recibe sombra y no la da
+ cla(){const C={s:[],c:[],v:[],m:[],k:[sky]},go=(o,k)=>{if(o===sky)return;const m=Array.isArray(o.material)?o.material[0]:o.material,g=o.geometry,a=g&&g.attributes.position;
+   if(a&&m){let q=k;if(!q){if(o.isInstancedMesh)q=o.instanceMatrix.usage!==THREE.StaticDrawUsage||g.attributes.aRow?'m':'v';else if(m.alphaTest>0||o===GRASS.mesh)q='v';else q=o.receiveShadow&&!o.castShadow&&(!m.vertexColors||o.renderOrder>0)?'s':'c'}C[q].push(o)}
+   for(const c of o.children)go(c,k)},dy=new Set();for(const k of[cars,parked])for(const c of k)dy.add(c.mesh);dy.add(P.mesh);for(const o of scene.children)go(o,dy.has(o)?'m':0);return C},
+ raf(n){const g=PRUE.g,b=new Uint8Array(4),fin=()=>{ren.setRenderTarget(null);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)};render(1/60);render(1/60);fin();const t=performance.now();for(let i=0;i<n;i++){if(PRUE.cb>1)cubeT=-9;render(1/60)}const u=performance.now();fin();return[(performance.now()-t)/n,(u-t)/n]},
+ des(){const D=PRUE.dg={i:-1,C:PRUE.cla(),B:[],R:[],H:[[],[]],rf:[],m:PX.m,o:[]};PX.m=1;PRUE.cb=1;LX.fij(.7);PRUE.t=0;PRUE.w=.4;PRUE.el.textContent='Qué cuesta cada cosa · toca para cancelar';return D},
+ // un concepto por imagen; al final, medio segundo real con el marcador y medio sin él (lo junta el navegador, no se ve de otra forma)
+ des1(f){const D=PRUE.dg,G=PRUE.G,i=D.i;if(D.h!==undefined){if(D.h>.35)D.H[D.k].push(f);if((D.h+=f/1000)>.95){D.h=0;hud.style.visibility=(D.k=++D.n%2)?'hidden':'';if(D.n>3)PRUE.dfin()}return}
+  if(i<0||i%3===2&&D.B.length<=(i+1)/3){D.B.push(PRUE.raf(6));D.R.push(null);if(i<0)D.i=0;return}
+  const q=G[i];if(!q){D.B.push(PRUE.raf(6));D.h=0;D.k=D.n=0;return}
+  if(typeof q[1]==='string'){const L=D.C[q[1]];D.o=L.map(o=>[o,o.layers.mask]);for(const o of L)o.layers.mask=0}else{D.u=q[2];q[1]()}
+  try{D.R.push([q[0],PRUE.raf(6)[0],D.B.length-1,q[3]])}finally{PRUE.dres()}D.i++},
+ dres(){const D=PRUE.dg;for(const[o,m]of D.o)o.layers.mask=m;D.o=[];if(D.u){D.u();D.u=null}},
+ dfin(){const D=PRUE.dg,m=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length),R=D.R.filter(Boolean),r={},b=D.B.map(v=>v[0]);for(const q of R)r[q[0]]=q[1];
+  const real=m(D.H[0]),nr=317*(1+ECON)/Math.max(8,real);PRUE.D={b:m(b),c:m(D.B.map(v=>v[1])),e:Math.max(...b)-Math.min(...b),real,L:R.map(q=>{const a=(b[q[2]]+(b[q[2]+1]||b[q[2]]))/2;return[q[0],q[3]?q[1]-r[q[3]]:q[0]==='reflejos'?(q[1]-a)/nr:a-q[1]]}).concat([['marcador y botones',m(D.H[0])-m(D.H[1])]]).sort((a,b)=>b[1]-a[1])};PRUE.end(1)},
  // por qué se paró un fotograma: lo que duró y lo que se hizo en él
- por(f,z){const o=f-z.ms;return z.pr>0?'prepara material':z.s?'cambio de nitidez':o>f*.5?'fuera del juego':z.u>z.ms*.5?'lógica':z.w>z.ms*.35?'fachadas':z.tx>1?'texturas':z.sa?'sombras':z.c?'reflejos':'dibujo'},
+ por(f,z){const o=f-z.ms;return z.pr>0?'prepara material':z.s?'cambio de nitidez':o>f*.5?(z.hg>Math.max(12,o*.5)?'hilo parado':'espera de pantalla'):z.u>z.ms*.5?'lógica':z.w>z.ms*.35?'fachadas':z.tx>1?'texturas':z.sa?'sombras':z.c?'reflejos':'dibujo'},
  pon(d){const L=PRUE.L,c=PRUE.c;PRUE.u+=d;while(PRUE.k<L.length-2){const a=L[PRUE.k],b=L[PRUE.k+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(PRUE.u<l)break;PRUE.u-=l;PRUE.k++}
   const a=L[PRUE.k],b=L[PRUE.k+1]||a,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,v=Math.min(1,PRUE.u/l),h=Math.atan2(b[1]-a[1],b[0]-a[0]);c.x=a[0]+(b[0]-a[0])*v;c.z=a[1]+(b[1]-a[1])*v;c.a=d?c.a+angDiff(c.a,h)*Math.min(1,d*.35):h;c.vx=c.vz=c.wh=0;c.dmg=PRUE.S.d;P.x=c.x;P.z=c.z},// sin velocidad: no atropella ni choca
  tick(t,ms,lo){const f=t-PRUE.l,g=PRUE.g,I=ren.info,Z=PRUE.p;PRUE.l=t;K.up=K.down=K.left=K.right=K.hb=K.nitro=false;
-  const z={ms,u:lo,w:TRON.w,s:TRON.s,c:TRON.c,sa:__sc4.now||__fa.now,pr:I.programs.length-(PRUE.np||0),tx:I.memory.textures-(PRUE.nt||0)},ll=PRUE.ll;PRUE.np=I.programs.length;PRUE.nt=I.memory.textures;PRUE.ll=TRON.w=TRON.s=TRON.c=0;PRUE.p=z;
+  const z={hg:0,ms,u:lo,w:TRON.w,s:TRON.s,c:TRON.c,sa:__sc4.now||__fa.now,pr:I.programs.length-(PRUE.np||0),tx:I.memory.textures-(PRUE.nt||0)},ll=PRUE.ll;PRUE.np=I.programs.length;PRUE.nt=I.memory.textures;PRUE.ll=TRON.w=TRON.s=TRON.c=0;PRUE.p=z;PRUE.hm=0;PRUE.hl=performance.now();
   // ¿había acabado la gráfica con el fotograma anterior al empezar este?
   let col=0;if(PRUE.z){col=g.getSyncParameter(PRUE.z,g.SYNC_STATUS)===g.SIGNALED?0:1;g.deleteSync(PRUE.z)}PRUE.z=g.fenceSync?g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0):null;
-  if(paused||f>1000||!Z)return;if(!P.car){PRUE.end();return}const s=f/1000,A=PRUE.ab;if(!A)PRUE.pon(PRUE.T[PRUE.i][5]*s);else PRUE.pon(0);
-  if(PRUE.w>0){PRUE.w-=s;return}if(A){A.f[A.k].push(f);if((PRUE.t-=s)<=0)PRUE.dos();return}
-  const r=PRUE.R[PRUE.i];r.f.push(f);r.c.push(ms);r.u.push(lo);r.n.push(ll);r.q+=col;r.s.push(RSC);if(f>r.h){r.h=f;r.hc=PRUE.por(f,Z)}if((PRUE.t-=s)<=0)PRUE.sig()},
- end(ok){const o=PRUE.S,c=PRUE.c;PRUE.on=false;ren.render=PRUE.rr;if(PRUE.z){PRUE.g.deleteSync(PRUE.z);PRUE.z=null}if(PRUE.ab){PRUE.ab.on=0;LX.fij(PRUE.ab.s0)}const AB=PRUE.ab;PRUE.ab=null;PRUE.man=ok&&AB?PRUE.lim(AB.f):null;if(PRUE.qq){if(!PRUE.qs)PRUE.g.endQuery(PRUE.X.TIME_ELAPSED_EXT);PRUE.g.deleteQuery(PRUE.qq);PRUE.qq=null}PRUE.el.remove();c.x=o.cx;c.z=o.cz;c.a=o.ca;c.vx=c.vz=0;c.dmg=o.d;
+  if(paused||f>1000&&!PRUE.dg||!Z)return;if(!P.car){PRUE.end();return}const s=f/1000,A=PRUE.ab;if(!A)PRUE.pon(PRUE.T[PRUE.i][5]*s);else PRUE.pon(0);
+  if(PRUE.w>0){PRUE.w-=s;return}if(PRUE.dg){PRUE.des1(f);return}if(A){A.f[A.k].push(f);if((PRUE.t-=s)<=0)PRUE.dos();return}
+  const r=PRUE.R[PRUE.i];r.f.push(f);r.c.push(ms);r.u.push(lo);r.n.push(ll);r.q+=col;r.s.push(RSC);if(f>r.h){r.h=f;Z.hg=PRUE.hg;r.hc=PRUE.por(f,Z)}if((PRUE.t-=s)<=0)PRUE.sig()},
+ end(ok){const o=PRUE.S,c=PRUE.c;clearInterval(PRUE.hi);if(PRUE.dg){PRUE.dres();PX.m=PRUE.dg.m;PRUE.cb=0;hud.style.visibility='';PRUE.dg=null}PRUE.on=false;ren.render=PRUE.rr;if(PRUE.z){PRUE.g.deleteSync(PRUE.z);PRUE.z=null}if(PRUE.ab){PRUE.ab.on=0;LX.fij(PRUE.ab.s0)}const AB=PRUE.ab;PRUE.ab=null;PRUE.man=ok&&AB?PRUE.lim(AB.f):null;if(PRUE.qq){if(!PRUE.qs)PRUE.g.endQuery(PRUE.X.TIME_ELAPSED_EXT);PRUE.g.deleteQuery(PRUE.qq);PRUE.qq=null}PRUE.el.remove();c.x=o.cx;c.z=o.cz;c.a=o.ca;c.vx=c.vz=0;c.dmg=o.d;
   if(o.f&&P.car){c.mesh.remove(headSpot,headTgt);P.car=null;P.mesh.visible=true}P.x=o.x;P.z=o.z;P.a=o.a;cam.h=cam.b=P.car?c.a:P.a;WX.hfix=o.hf;hour=o.h;WX.set(o.m);if(ok)PRUE.card()},
  num(R){const m=a=>a.reduce((s,v)=>s+v,0)/a.length,f=R.flatMap(r=>r.f),w=f.slice().sort((a,b)=>b-a),n=Math.max(1,Math.round(f.length*.01)),g=R.flatMap(r=>r.g);return{fps:1000/m(f),p1:1000/m(w.slice(0,n)),cpu:m(R.flatMap(r=>r.c)),u:m(R.flatMap(r=>r.u)),n:m(R.flatMap(r=>r.n)),q:R.reduce((s,r)=>s+r.q,0)/f.length*100,gpu:g.length?m(g):0,s:m(R.flatMap(r=>r.s)),lento:f.filter(v=>v>25).length/f.length*100}},
  // g: cuánto más corre a nitidez 0,7 que a 1. q: quién manda
@@ -8703,9 +8731,10 @@ const PRUE={on:false,T:[['Plaza',290,-5,90,0,9,13,'sol'],['Casco',60,0,-215,20,9
  card(){const g=PRUE.g,x=g.getExtension('WEBGL_debug_renderer_info'),gn=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)).replace(/^ANGLE \(|\)$/g,'').slice(0,46),A=PRUE.num(PRUE.R),B=PRUE.R.map(r=>PRUE.num([r])),k=B.reduce((a,b,i)=>b.fps<B[a].fps?i:a,0),n=(v,d=0)=>v.toFixed(d).replace('.',','),M=PRUE.man,q=PRUE.rec(A,B[k],M);PRUE.last={A,B,k,q,M};
   const W=ren.domElement.width,H=ren.domElement.height,d=document.createElement('div');d.id='prbc';d.style.cssText='position:absolute;inset:0;z-index:9;background:rgba(24,19,16,.96);color:#fff3dc;font:600 13px/1.3 Inter,sans-serif;padding:8px max(30px,env(safe-area-inset-right)) 8px max(30px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y';
   const td=(v,s='')=>'<td style="padding:2px 0 2px 12px;'+s+'">'+v+'</td>',iz='text-align:left;padding-left:0;';
-  d.innerHTML='<div><b style="font-size:24px;font-weight:800;color:#ffd24a">'+n(A.fps)+' fps</b> de media · 1 % peor '+n(A.p1)+' fps · lentos '+n(A.lento)+' %'+(M?' · manda: <b style="color:#ffd24a">'+(M.q==='sobra'?'nada, va sobrado':M.q)+'</b> (nítido '+n(M.a)+' fps, al 70 % '+n(M.b)+')':'')+'</div><table style="border-collapse:collapse;text-align:right;margin:4px 0;white-space:nowrap"><tr style="color:#e8b04a">'+['tramo','fps','1 %','lógica','dibujo','gráfica','atasco','llamadas','nitidez','peor tirón'].map((v,i)=>td(v,i?i>8?'text-align:left;':'':iz)).join('')+'</tr>'+B.map((b,i)=>{const r=PRUE.R[i];return'<tr>'+td(PRUE.T[i][0],iz)+td(n(b.fps))+td(n(b.p1))+td(n(b.u,1))+td(n(b.cpu-b.u,1))+td(b.gpu?n(b.gpu,1):'-')+td(n(b.q)+' %')+td(n(b.n))+td(n(b.s*100)+' %')+td(n(r.h)+' ms, '+r.hc,'text-align:left;')+'</tr>'}).join('')+'</table><div style="font-size:12px;opacity:.85">Milisegundos por imagen. Atasco: imágenes en que la gráfica aún no había acabado la anterior.<br>Pantalla '+W+'x'+H+' · escena '+Math.round(W*A.s)+'x'+Math.round(H*A.s)+' · calidad '+PRUE.lv()+' · 1080p '+(RFX?'fija':'auto')+' · <span></span></div><div style="margin-top:4px;color:#ffd24a">'+(q?'Para no bajar de 50 conviene: calidad '+q[0]+(q[1]?' con la escena al '+Math.round(q[1]*100)+' %':''):B[k].fps<50&&M&&M.q==='procesador'?'Bajar la nitidez no lo hace más fluido: déjala como está':'El ajuste actual es el que conviene')+'</div>';d.querySelector('span:empty').textContent=gn;
+  const Q=PRUE.D,ua=navigator.userAgent,V=[(/EsquiviasApp\/([\w.]+)/.exec(ua)||[])[1],(/Chrome\/(\d+)/.exec(ua)||[])[1]],ver=(V[0]?'app '+V[0]:'navegador')+(V[1]?' · motor web '+V[1]:''),cro=A.gpu?'':PRUE.X?'La gráfica no da tiempos válidos ('+PRUE.dj+' medidas anuladas). ':'Este móvil no deja cronometrar la gráfica. ';
+  d.innerHTML='<div style="display:flex;width:max-content;gap:18px;align-items:flex-start"><div style="flex:none"><div><b style="font-size:24px;font-weight:800;color:#ffd24a">'+n(A.fps)+' fps</b> de media · 1 % peor '+n(A.p1)+' fps · lentos '+n(A.lento)+' %'+(M?' · manda: <b style="color:#ffd24a">'+(M.q==='sobra'?'nada, va sobrado':M.q)+'</b> (nítido '+n(M.a)+' fps, al 70 % '+n(M.b)+')':'')+'</div><table style="border-collapse:collapse;text-align:right;margin:4px 0;white-space:nowrap"><tr style="color:#e8b04a">'+['tramo','fps','1 %','lógica','dibujo','gráfica','atasco','llamadas','nitidez','peor tirón'].map((v,i)=>td(v,i?i>8?'text-align:left;':'':iz)).join('')+'</tr>'+B.map((b,i)=>{const r=PRUE.R[i];return'<tr>'+td(PRUE.T[i][0],iz)+td(n(b.fps))+td(n(b.p1))+td(n(b.u,1))+td(n(b.cpu-b.u,1))+td(b.gpu?n(b.gpu,1):'-')+td(n(b.q)+' %')+td(n(b.n))+td(n(b.s*100)+' %')+td(n(r.h)+' ms, '+r.hc,'text-align:left;')+'</tr>'}).join('')+'</table><div style="font-size:12px;opacity:.85">'+cro+'Milisegundos por imagen. Atasco: imágenes en que la gráfica aún no había acabado la anterior.<br>Espera de pantalla: el juego estaba libre y el sistema no pidió imagen. Hilo parado: memoria u otra tarea.<br>Pantalla '+W+'x'+H+' · escena '+Math.round(W*A.s)+'x'+Math.round(H*A.s)+' · calidad '+PRUE.lv()+' · 1080p '+(RFX?'fija':'auto')+' · '+ver+' · <span></span></div><div style="margin-top:4px;color:#ffd24a">'+(q?'Para no bajar de 50 conviene: calidad '+q[0]+(q[1]?' con la escena al '+Math.round(q[1]*100)+' %':''):B[k].fps<50&&M&&M.q==='procesador'?'Bajar la nitidez no lo hace más fluido: déjala como está':'El ajuste actual es el que conviene')+'</div></div>'+(Q?'<div style="flex:none;font-size:12px;white-space:nowrap"><b style="color:#ffd24a;font-size:13px">Qué cuesta cada cosa ('+PRUE.T[k][0]+')</b><br>Imagen '+n(Q.b,1)+' ms (al 70 %, sin esperar)<br>Procesador '+n(Q.c,1)+' · con pantalla '+n(Q.real,1)+' · error ±'+n(Q.e/2,1)+'<table style="border-collapse:collapse;text-align:right;line-height:1.15">'+Q.L.map(v=>'<tr>'+td(v[0],iz)+td(Math.abs(v[1])<=Q.e/2&&v[0]!=='reflejos'?'no se nota':n(v[1],1)+' ms',v[1]>Math.max(1,Q.e/2)?'color:#ffd24a':'')+'</tr>').join('')+'</table></div>':'')+'</div>';d.querySelector('span:empty').textContent=gn;
   const bt=(s,f)=>{const b=document.createElement('button');b.textContent=s;b.style.cssText='margin:8px 12px 0 0;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#e8b04a;color:#1f1a17;font:800 15px Inter,sans-serif';b.onclick=()=>{d.remove();paused=false;f&&f()};d.appendChild(b)};
-  if(q)bt('Aplicarlo',()=>PRUE.usa(q));bt('Cerrar');$('frame').appendChild(d);paused=true},
+  if(q)bt('Aplicarlo',()=>PRUE.usa(q));bt('Cerrar');$('frame').appendChild(d);paused=true;{const e=d.firstChild,z=Math.min(1,(d.clientWidth-60)/e.scrollWidth,(d.clientHeight-70)/e.scrollHeight);e.style.zoom=Math.max(.6,z).toFixed(3)}},
  usa([l,s]){for(let i=0;i<4&&PRUE.lv()!==l;i++)$('gfx').click();if(s){if(RFX)$('res').click();LX.esc(s);try{localStorage.setItem('esqnit',s.toFixed(2))}catch(_){}}say('Ajuste aplicado',2)}};
 window.__prb=PRUE;$('prb').addEventListener('click',()=>PRUE.go());
 
